@@ -14,6 +14,7 @@ history/              the store: assets.csv, live_listings.csv, alt_auctions.csv
                       sales/<month>.csv (1.2 GB, rewritten nightly) and alt_bids/ (2026-11-26) live on the GitHub release tagged `store`, one
                       gzip tarball per generation, pulled and pushed by history/store.py (2026-10-17)
 latest/               what the server reads: cards.csv, series/<xx>.csv, recent_sales/<xx>.csv, recent_sales_psa9/<xx>.csv, clean_sales/<month>.csv, characters.csv, tcgplayer_ids.csv, card_catalog.csv, tcgplayer_sets.csv, watchlist_listings.csv, live_auctions.csv, all_grades/{grades,sales}.csv (the Gold Star category at every PSA grade), grades/<xx>.csv + recent_sales_grades/<xx>.csv (every card at PSA 1-8.5, 2026-11-25), summary.json (with the sha256 of each)  (committed)
+                      (every sale with outliers marked: the `sale-history` release, history/sale_history.py, 2026-11-28)
 snapshots/            raw per-run output (gitignored, hundreds of MB)
 .github/workflows/    GitHub Actions cron: nightly roster candidates + vintage checklist, weekly full index
 ```
@@ -380,6 +381,37 @@ by `history/metrics.py` from the same rows as the live columns, so a card-grade'
 exactly its `live_auction_count` and the first is its `next_auction_*`. Sorted by card, grade
 (10 first), end. A snapshot like those columns: compare `end` with your own clock. Rewritten by
 every run that rebuilds `latest/` (the nightly, each listings refresh, the eBay verify).
+
+### Every sale, outliers marked: the `sale-history` release (2026-11-28)
+
+For Sid's jump check (PR #1): it judges rises itself and drops what our filter holds back on the low
+side, so it needs every sale with the filter's verdict, not `clean_sales/` (where held sales are left
+out). Too big for git (5.4M sales, ~825 MB of CSV, ~104 MB gzipped), so it lives on this repo's
+GitHub release tagged `sale-history`, written by `history/sale_history.py` right after the nightly's
+store push (and the weekly's):
+
+1. Fetch the pointer:
+   `https://github.com/samaygodika/pokemon-psa10-history/releases/download/sale-history/sale-history.json`
+   = `{"generation", "asset", "url", "sha256", "bytes", "built_at", "data_date", "rows", "cards",
+   "shards", "held_high", "held_low", "columns", "store_content"}`.
+2. Download `url` (a `.tar.gz`), check its `sha256`, extract: `sale_history/<xx>.csv` sharded by the
+   first two characters of `asset_id`, plus `sale_history/manifest.json` (columns; sha256 / bytes /
+   rows per shard, as the other shard manifests).
+
+One row per sale in the store at PSA 1, 1.5, ... 9, 10, every status (not paid, relisted, pending,
+listing price, REMOVED, FLAGGED included, with their `status`); the second copy of a PWCC lot listed
+under both PWCC hosts is left out, as everywhere. Columns, as `all_grades/sales.csv`:
+`asset_id, grade, date, price, source, sale_type, status, outlier, url`. **`outlier` is not 0/1
+here**: blank = accepted by the filter, `high` / `low` = a completed sale the filter holds back on
+that side (never confirmed), blank for any sale that is not completed. Same filter run as
+`cards.csv`: the blank-outlier completed PSA 10 sales are exactly `clean_sales/`, and a card's
+`high` + `low` count at PSA 10 is its `outliers_excluded` (checked on all 71,386 cards, 2026-11-28).
+Sorted by asset_id, grade (10 first), date, price. `url` as in `recent_sales/`.
+
+A new generation goes up under its own name before the pointer is replaced, so the pointer never
+names a partial file; the previous one stays on the release. A run that adds no sales (store and
+`history/flagged_sales.csv` unchanged) publishes nothing, so `data_date` / `built_at` move once a
+night. A failed publish leaves the previous generation current and does not fail the run.
 
 ### Who bid on Alt's own auctions: latest/alt_auctions.csv + latest/alt_bidders/ (2026-11-26, OFF)
 

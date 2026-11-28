@@ -32,6 +32,10 @@ git config user.email "nightly@users.noreply.github.com"
 msg() { $PY nightly/run_stats.py commit-message --prefix "${1:-nightly}"; }
 
 $PY history/store.py push --note "$(msg "${COMMIT_PREFIX:-nightly}")"   # history/sales + daily -> the release (see above)
+# Every PSA sale at every grade with the outlier filter's high / low verdict -> its own release (history/sale_history.py,
+# 2026-11-28, for Sid's jump check). From the store just pushed, which a re-derive below does not change; a no-op when the
+# store is what the current generation was built from. A failure leaves the previous generation current.
+$PY history/sale_history.py publish || echo "sale history: publish failed, the previous generation stays current"
 for attempt in 1 2 3; do
   $PY history/store.py stage   # latest/ + the history files that stay in git (never history/sales, history/daily)
   if git commit -q -m "$(msg "${COMMIT_PREFIX:-nightly}")"; then
