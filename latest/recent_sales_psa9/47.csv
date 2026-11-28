@@ -9,6 +9,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 47b34c01-cc65-4ba0-90cb-5c1077ac2c39,2026-10-12,270.95,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/920033153168?nordt=true
 47b34c01-cc65-4ba0-90cb-5c1077ac2c39,2026-10-09,300,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/298532595719?nordt=true
 47b34c01-cc65-4ba0-90cb-5c1077ac2c39,2026-10-05,219,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/227280220416?nordt=true
+47bd2bed-faaa-4b1c-82e2-54d528f3ff4e,2026-11-27,300,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117530670388?nordt=true
 47bd2bed-faaa-4b1c-82e2-54d528f3ff4e,2026-11-26,292.8,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=9b771e02-0a0d-4c59-93c8-57a2e3c2622d
 47bd2bed-faaa-4b1c-82e2-54d528f3ff4e,2026-11-20,340.29,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/900028411557?nordt=true
 47bd2bed-faaa-4b1c-82e2-54d528f3ff4e,2026-11-19,283.2,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=4720b34b-0158-43f4-97e4-502a9d69bfb7
@@ -18,7 +19,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 47bd2bed-faaa-4b1c-82e2-54d528f3ff4e,2026-11-12,332.4,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=cca3d24a-7136-4309-a56d-7aaf576669bb
 47bd2bed-faaa-4b1c-82e2-54d528f3ff4e,2026-11-11,311,eBay,AUCTION,ok,0,https://www.ebay.com/itm/407340865804?nordt=true
 47bd2bed-faaa-4b1c-82e2-54d528f3ff4e,2026-11-08,288,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/c7c8205c-d147-11f1-82af-02ffe91fea4d
-47bd2bed-faaa-4b1c-82e2-54d528f3ff4e,2026-11-03,360,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900042924567?nordt=true
 477de519-1ebf-4854-9d8c-3401b7144f4c,2026-11-12,366,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=efd355c8-c680-4f5f-b4cf-bb7f21104560
 477de519-1ebf-4854-9d8c-3401b7144f4c,2026-10-29,631.2,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=e8acebe5-70ce-4001-b36b-27653144dd3c
 477de519-1ebf-4854-9d8c-3401b7144f4c,2026-10-04,401,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287610502772?nordt=true
@@ -40,7 +40,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 470bb9b4-838f-464c-9743-b70c59efdae4,2026-10-31,299.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/147659493590?nordt=true
 470bb9b4-838f-464c-9743-b70c59efdae4,2026-10-28,305,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800818817277?nordt=true
 47daae86-3779-49ab-9123-52f651b4c7c1,2026-11-26,6900,Alt,AUCTION,PENDING,0,https://alt.xyz/exchange/select-listing?ids=0dd664be-a466-4d06-9d8f-8da90dc42c28
-47daae86-3779-49ab-9123-52f651b4c7c1,2026-11-26,5928,Alt,AUCTION,PENDING,0,https://alt.xyz/exchange/select-listing?ids=e0032714-eabe-4a28-a45e-417fa006f1eb
+47daae86-3779-49ab-9123-52f651b4c7c1,2026-11-26,5928,Alt,AUCTION,PAYMENT_INITIATED,0,https://alt.xyz/exchange/select-listing?ids=e0032714-eabe-4a28-a45e-417fa006f1eb
 47daae86-3779-49ab-9123-52f651b4c7c1,2026-11-22,6000,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/fb3d15bc-dcac-11f1-b1d9-06ffef9d9201
 47daae86-3779-49ab-9123-52f651b4c7c1,2026-11-16,7300,eBay,AUCTION,ok,0,https://www.ebay.com/itm/366797811758?nordt=true
 47daae86-3779-49ab-9123-52f651b4c7c1,2026-11-15,4920,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/08022a32-d8a5-11f1-ab04-0a58a9feac02
@@ -59,6 +59,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 472ff6b2-1fa8-4c80-98a5-23ee501d7a9c,2026-04-07,127,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/198176643758?nordt=true
 472ff6b2-1fa8-4c80-98a5-23ee501d7a9c,2026-03-31,129.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/395264686473?nordt=true
 472ff6b2-1fa8-4c80-98a5-23ee501d7a9c,2025-11-08,65,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/357513027274?nordt=true
+47e439ae-f29f-49f1-a549-e9982de86043,2026-11-28,52.16,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/257095393482?nordt=true
 47e439ae-f29f-49f1-a549-e9982de86043,2026-11-25,57,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/366826669551?nordt=true
 47e439ae-f29f-49f1-a549-e9982de86043,2026-11-22,49.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/188824444421?nordt=true
 47e439ae-f29f-49f1-a549-e9982de86043,2026-11-20,45,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/407365765945?nordt=true
@@ -68,7 +69,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 47e439ae-f29f-49f1-a549-e9982de86043,2026-11-15,66.14,eBay,AUCTION,ok,0,https://www.ebay.com/itm/137902509272?nordt=true
 47e439ae-f29f-49f1-a549-e9982de86043,2026-11-15,49.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/227584944448?nordt=true
 47e439ae-f29f-49f1-a549-e9982de86043,2026-11-11,50,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/406654394397?nordt=true
-47e439ae-f29f-49f1-a549-e9982de86043,2026-11-11,48,eBay,AUCTION,ok,0,https://www.ebay.com/itm/960155137973?nordt=true
+474e9f52-6a00-4c81-94f1-f3753b2f2a5f,2026-11-27,153.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307290104140?nordt=true
 474e9f52-6a00-4c81-94f1-f3753b2f2a5f,2026-11-24,71,eBay,AUCTION,ok,0,https://www.ebay.com/itm/377655050228?nordt=true
 474e9f52-6a00-4c81-94f1-f3753b2f2a5f,2026-11-22,112.92,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117513606724?nordt=true
 474e9f52-6a00-4c81-94f1-f3753b2f2a5f,2026-11-21,125,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/117532114801?nordt=true
@@ -78,7 +79,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 474e9f52-6a00-4c81-94f1-f3753b2f2a5f,2026-11-08,150,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/0e4e7de2-d49e-11f1-bcf2-0a58a9feac02
 474e9f52-6a00-4c81-94f1-f3753b2f2a5f,2026-11-04,215,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/336874278161?nordt=true
 474e9f52-6a00-4c81-94f1-f3753b2f2a5f,2026-10-31,315,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/940048197858?nordt=true
-474e9f52-6a00-4c81-94f1-f3753b2f2a5f,2026-10-30,215,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117479919829?nordt=true
 47b4a956-0b7d-4a2e-9072-723c716122a2,2026-11-25,430,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/198766678340?nordt=true
 47b4a956-0b7d-4a2e-9072-723c716122a2,2026-11-23,440,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/117530422924?nordt=true
 47b4a956-0b7d-4a2e-9072-723c716122a2,2026-11-23,435,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900094918480?nordt=true
@@ -372,6 +372,9 @@ asset_id,date,price,source,sale_type,status,outlier,url
 4713519d-8550-4757-8214-506fd1b7e325,2026-07-31,150,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/298506455483?nordt=true
 4713519d-8550-4757-8214-506fd1b7e325,2026-07-04,110,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/406956267689?nordt=true
 4713519d-8550-4757-8214-506fd1b7e325,2026-06-05,146.24,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/389943645739?nordt=true
+47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-27,49,eBay,AUCTION,ok,0,https://www.ebay.com/itm/860163590708?nordt=true
+47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-26,49.8,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/327299881446?nordt=true
+47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-26,32.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/860048264424?nordt=true
 47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-24,35,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117525017542?nordt=true
 47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-23,27.5,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/327411944245?nordt=true
 47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-22,25.77,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800920964238?nordt=true
@@ -379,9 +382,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-21,30,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/407217281202?nordt=true
 47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-21,24.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/860141687768?nordt=true
 47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-21,24.5,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/128208061264?nordt=true
-47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-20,21,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/128207072587?nordt=true
-47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-19,28,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/800930386543?nordt=true
-47b9c009-35b4-4af5-aa60-c4374db06185,2026-11-16,39.77,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/198647799415?nordt=true
 47f67f12-0a33-4d48-bb1f-ed90064bf964,2026-10-22,650,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/900030241453?nordt=true
 47f67f12-0a33-4d48-bb1f-ed90064bf964,2026-08-14,405,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307109573269?nordt=true
 47f67f12-0a33-4d48-bb1f-ed90064bf964,2026-05-05,448,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/355054609712?nordt=true
@@ -524,6 +524,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 47233652-7551-4958-806d-69484c8ce4f1,2024-12-23,4.75,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2021-POKEMON-KOREAN-SWORD-SHIELD-EEVEE-HEROES-026-PIKACHU-PSA-9-/305976651108?nordt=true
 47abd657-2d55-4a39-a175-0effdc5be46b,2026-11-15,110,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/18e1611f-5c4b-4eae-aade-3d64e95d72cf
 47abd657-2d55-4a39-a175-0effdc5be46b,2025-09-07,25.01,eBay,AUCTION,ok,0,https://www.ebay.com/itm/116753760449?nordt=true
+479698b7-74c4-4e04-ac7c-8c0492b88f19,2026-11-27,85,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/287742549036?nordt=true
 479698b7-74c4-4e04-ac7c-8c0492b88f19,2026-11-26,110,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/407370701646?nordt=true
 479698b7-74c4-4e04-ac7c-8c0492b88f19,2026-11-16,95,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/9f65d012-f46e-45a8-914d-ba6a5ffc4aa8
 479698b7-74c4-4e04-ac7c-8c0492b88f19,2026-11-05,104.4,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=1a30392d-5751-4b53-aa7a-16ca17fd4c88
@@ -533,7 +534,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 479698b7-74c4-4e04-ac7c-8c0492b88f19,2026-10-01,115.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/298700742787?nordt=true
 479698b7-74c4-4e04-ac7c-8c0492b88f19,2026-09-29,90,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/f852eb59-5e56-4f52-aaef-a42880396210
 479698b7-74c4-4e04-ac7c-8c0492b88f19,2026-09-21,117.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/298669297677?nordt=true
-479698b7-74c4-4e04-ac7c-8c0492b88f19,2026-09-21,89.77,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/117417023909?nordt=true
 47b421e9-dfcd-4c36-9426-f1418ff2ed04,2025-11-02,25,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/306200784621?nordt=true
 47d36929-cc0c-47b9-88ca-47bccc14165e,2026-04-12,8.69,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117123890713?nordt=true
 47d36929-cc0c-47b9-88ca-47bccc14165e,2026-04-05,13.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/366312942943?nordt=true

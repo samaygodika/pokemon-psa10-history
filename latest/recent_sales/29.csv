@@ -39,7 +39,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 29e74cb9-1e6d-4a79-88cd-f9e6db89ac0a,2026-02-06,299.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/146809894540?nordt=true
 29e74cb9-1e6d-4a79-88cd-f9e6db89ac0a,2026-01-11,85,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/127437652448?nordt=true
 29e74cb9-1e6d-4a79-88cd-f9e6db89ac0a,2025-11-23,91.23,eBay,AUCTION,ok,0,https://www.ebay.com/itm/116880394869?nordt=true
-299673b7-2697-4abf-b101-7bb0d8bc3f7d,2026-11-26,384,Alt,AUCTION,PENDING,0,https://alt.xyz/exchange/select-listing?ids=7e217c16-4bd9-420f-85f7-4f09e06f25cc
+299673b7-2697-4abf-b101-7bb0d8bc3f7d,2026-11-26,384,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=7e217c16-4bd9-420f-85f7-4f09e06f25cc
 299673b7-2697-4abf-b101-7bb0d8bc3f7d,2026-11-23,755,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800912405167?nordt=true
 299673b7-2697-4abf-b101-7bb0d8bc3f7d,2026-11-11,360,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/360fe4a0-6da1-40c6-bd18-4314dd1fe988
 299673b7-2697-4abf-b101-7bb0d8bc3f7d,2026-10-27,800,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/128154630267?nordt=true
@@ -124,6 +124,8 @@ asset_id,date,price,source,sale_type,status,outlier,url
 293defef-c1ad-419d-8ee8-f4183344b72f,2025-03-25,71,eBay,AUCTION,ok,0,https://www.ebay.com/itm/306185902280?nordt=true
 293defef-c1ad-419d-8ee8-f4183344b72f,2024-04-09,75,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/PSA-10-Jolteon-26-98-Reverse-Holo-2015-Ancient-Origins-GEM-MINT-/285524759790?nordt=true
 293defef-c1ad-419d-8ee8-f4183344b72f,2023-11-02,23.42,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2015-Pokemon-XY-Jolteon-Reverse-Holo-Ancient-Origins-26-PSA-10-/204517329772?nordt=true
+29c221d2-4073-4440-9022-5d1339b2653c,2026-11-27,300,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/900105983205?nordt=true
+29c221d2-4073-4440-9022-5d1339b2653c,2026-11-27,300,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/880091097724?nordt=true
 29c221d2-4073-4440-9022-5d1339b2653c,2026-11-25,289,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/287742196556?nordt=true
 29c221d2-4073-4440-9022-5d1339b2653c,2026-11-25,275,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/237203282242?nordt=true
 29c221d2-4073-4440-9022-5d1339b2653c,2026-11-25,131.15,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/900118460415?nordt=true
@@ -132,8 +134,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 29c221d2-4073-4440-9022-5d1339b2653c,2026-11-10,246.73,eBay,BEST_OFFER,RELISTED,0,https://www.ebay.com/itm/137916026311?nordt=true
 29c221d2-4073-4440-9022-5d1339b2653c,2026-10-29,357.6,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=6a4271d5-cfa1-40bd-b2c4-e3842c12264b
 29c221d2-4073-4440-9022-5d1339b2653c,2026-10-06,299,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/297834547550?nordt=true
-29c221d2-4073-4440-9022-5d1339b2653c,2026-10-04,192,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/ef814cd6-b711-11f1-9682-0a58a9feac02
-29c221d2-4073-4440-9022-5d1339b2653c,2026-09-27,210,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/5cccfb1c-b39f-11f1-b8a7-0a58a9feac02
 29f7b7a8-b5df-46ef-917c-5851700c5e57,2026-08-20,27.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/158191637999?nordt=true
 29f7b7a8-b5df-46ef-917c-5851700c5e57,2021-04-09,50,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2020-POKEMON-REBEL-CLASH-BRONZONG-UNCOMMON-PSA-10-GEM-MINT-POP-1-1-130-RARE-/114753316123?nordt=true
 29bdf353-e3d3-4289-a6e1-b5368cea61ef,2026-11-21,599,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/307293559768?nordt=true
@@ -669,6 +669,8 @@ asset_id,date,price,source,sale_type,status,outlier,url
 29fd33b9-9bcf-4588-986e-b581d41a6ebd,2026-02-04,85,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/156218224605?nordt=true
 29fd33b9-9bcf-4588-986e-b581d41a6ebd,2025-12-08,38.75,eBay,AUCTION,ok,0,https://www.ebay.com/itm/376750801370?nordt=true
 29fd33b9-9bcf-4588-986e-b581d41a6ebd,2022-12-13,62.49,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pokemon-Japanese-Wind-Sea-1st-Edition-Parasect-006-PSA-10-Gem-Mint-/115632837907?nordt=true
+291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-27,234.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900101942357?nordt=true
+291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-27,228.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/880145139669?nordt=true
 291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-26,225,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/227628444931?nordt=true
 291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-25,305,eBay,AUCTION,ok,0,https://www.ebay.com/itm/960220824474?nordt=true
 291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-25,275.42,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/267847388516?nordt=true
@@ -677,8 +679,8 @@ asset_id,date,price,source,sale_type,status,outlier,url
 291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-22,229.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/198800562365?nordt=true
 291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-22,162,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/4a12eb42-de2b-11f1-9a6a-02ffe260150b
 291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-21,278.86,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/407315718948?nordt=true
-291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-20,206.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/800366792289?nordt=true
-291c51fb-783f-4cac-b5ca-29ab2a5aec2f,2026-11-20,199.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/820359558686?nordt=true
+29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-26,51.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/128010939279?nordt=true
+29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-26,51,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117529272546?nordt=true
 29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-24,47,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/d47d9b01-d6e0-4923-be01-686e92d8696d
 29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-24,45,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/2166c3b6-5a8e-4881-ac8c-7454c0b00e14
 29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-19,50,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/117505738736?nordt=true
@@ -687,8 +689,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-06,33,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117493405743?nordt=true
 29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-05,50,eBay,AUCTION,ok,0,https://www.ebay.com/itm/168818108091?nordt=true
 29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-01,50,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/800815669819?nordt=true
-29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-01,42,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/02467274-d1a2-11f1-8289-02fffc4eddc1
-29ea125d-eebc-432e-b047-a28813d4dbad,2026-11-01,39.6,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/19b17ff6-cc68-11f1-9813-06ffcff82dd5
 29ce1ef0-e70f-43b2-a688-4c2fea6af332,2026-11-01,391.72,eBay,AUCTION,ok,0,https://www.ebay.com/itm/137859275831?nordt=true
 29ce1ef0-e70f-43b2-a688-4c2fea6af332,2023-01-29,71.55,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2000-Pokemon-Jungle-German-Unlimited-Pikachu-60-PSA-10-/134417187189?nordt=true
 296475e9-db42-4ef4-8ef4-7e2c699546b7,2026-09-01,75,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/297576169382?nordt=true

@@ -1,5 +1,5 @@
 asset_id,date,price,source,sale_type,status,outlier,url
-11ee7b62-0caf-485f-b266-006dfbf48663,2026-11-26,300,Alt,AUCTION,PENDING,0,https://alt.xyz/exchange/select-listing?ids=f498408f-044a-4a04-8df3-f41b0eb9494d
+11ee7b62-0caf-485f-b266-006dfbf48663,2026-11-26,300,Alt,AUCTION,PAYMENT_INITIATED,0,https://alt.xyz/exchange/select-listing?ids=f498408f-044a-4a04-8df3-f41b0eb9494d
 11ee7b62-0caf-485f-b266-006dfbf48663,2026-11-22,372,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/7e61b92e-de43-11f1-b06a-0a58a9feac02
 11ee7b62-0caf-485f-b266-006dfbf48663,2026-11-15,420,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/eb2c4dce-d4a9-11f1-bc1c-02ffced3ac55
 11ee7b62-0caf-485f-b266-006dfbf48663,2026-11-01,598,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287671352007?nordt=true
@@ -9,6 +9,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 11ee7b62-0caf-485f-b266-006dfbf48663,2026-10-13,500,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/79459662-8e44-41ed-8068-4909b8e3aff3
 11ee7b62-0caf-485f-b266-006dfbf48663,2026-10-11,900,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/178568525239?nordt=true
 11ee7b62-0caf-485f-b266-006dfbf48663,2026-10-10,590,eBay,AUCTION,ok,0,https://www.ebay.com/itm/278431345993?nordt=true
+11c96bbe-c244-4713-ac1b-1892600a7b36,2026-11-27,120,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/327463654350?nordt=true
 11c96bbe-c244-4713-ac1b-1892600a7b36,2026-11-22,105.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117516079298?nordt=true
 11c96bbe-c244-4713-ac1b-1892600a7b36,2026-11-20,80.19,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/206696775151?nordt=true
 11c96bbe-c244-4713-ac1b-1892600a7b36,2026-10-17,129.99,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/198235394463?nordt=true
@@ -18,7 +19,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 11c96bbe-c244-4713-ac1b-1892600a7b36,2026-10-08,125,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/117285521971?nordt=true
 11c96bbe-c244-4713-ac1b-1892600a7b36,2026-10-08,74,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/188923543398?nordt=true
 11c96bbe-c244-4713-ac1b-1892600a7b36,2026-09-20,81.6,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/2d95e2c8-b061-11f1-9bc8-0affc11edb49
-11c96bbe-c244-4713-ac1b-1892600a7b36,2026-08-08,78,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/377390128424?nordt=true
 1191dc20-d6b9-4ed7-8307-aae2d8b776da,2026-11-04,274.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/237162636041?nordt=true
 1191dc20-d6b9-4ed7-8307-aae2d8b776da,2026-10-26,260,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/407293369204?nordt=true
 1191dc20-d6b9-4ed7-8307-aae2d8b776da,2026-10-21,255,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800795683231?nordt=true
@@ -233,7 +233,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 114c2cff-1713-47a4-b3bf-699bb79742c0,2024-05-08,10.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2012-Pokemon-Japanese-B-W-Thunder-Knuckle-1st-Edition-016-Kyurem-Holo-PSA-9-/364870849596?nordt=true
 114c2cff-1713-47a4-b3bf-699bb79742c0,2023-12-30,16.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/PSA-9-Kyurem-016-2012-Thunder-Knuckle-Graded-Japanese-Pokemon-Card-/266581120693?nordt=true
 114c2cff-1713-47a4-b3bf-699bb79742c0,2021-10-24,5.62,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2012-JAPANESE-POKEMON-CARD-B-W-KYUREM-016-HOLO-1ST-ED-PSA-9-POP-1-/154656082651?nordt=true
-11ef2939-fedb-443f-bb40-c8bec459ba9a,2026-11-22,436.53,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/137952526363?nordt=true
+11ef2939-fedb-443f-bb40-c8bec459ba9a,2026-11-22,436.53,eBay,BUY_IT_NOW,NOT_PAID,0,https://www.ebay.com/itm/137952526363?nordt=true
 11ef2939-fedb-443f-bb40-c8bec459ba9a,2026-10-14,1775,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800769386014?nordt=true
 11ef2939-fedb-443f-bb40-c8bec459ba9a,2026-09-29,2025,eBay,AUCTION,ok,0,https://www.ebay.com/itm/188960849132?nordt=true
 11ef2939-fedb-443f-bb40-c8bec459ba9a,2026-08-16,1092,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287511682247?nordt=true
@@ -537,6 +537,8 @@ asset_id,date,price,source,sale_type,status,outlier,url
 1187d832-746d-4b7f-96e9-8a9f58a45075,2026-04-19,74.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/318159387316?nordt=true
 1187d832-746d-4b7f-96e9-8a9f58a45075,2026-04-16,100,eBay,AUCTION,ok,0,https://www.ebay.com/itm/298205724228?nordt=true
 1187d832-746d-4b7f-96e9-8a9f58a45075,2026-04-16,65,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/117145438015?nordt=true
+11758480-56c7-44a6-a210-219cdddf2f91,2026-11-27,275,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/900108184371?nordt=true
+11758480-56c7-44a6-a210-219cdddf2f91,2026-11-27,225,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/800961647935?nordt=true
 11758480-56c7-44a6-a210-219cdddf2f91,2026-11-26,246.4,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/a42ee944-bb82-410f-86c6-c8384bbda049
 11758480-56c7-44a6-a210-219cdddf2f91,2026-11-22,200,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/860159227167?nordt=true
 11758480-56c7-44a6-a210-219cdddf2f91,2026-11-21,227.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117515339979?nordt=true
@@ -545,8 +547,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 11758480-56c7-44a6-a210-219cdddf2f91,2026-11-16,275,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/860147532669?nordt=true
 11758480-56c7-44a6-a210-219cdddf2f91,2026-11-15,210,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900073279918?nordt=true
 11758480-56c7-44a6-a210-219cdddf2f91,2026-11-15,185,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287711736667?nordt=true
-11758480-56c7-44a6-a210-219cdddf2f91,2026-11-14,280,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/820248383184?nordt=true
-11758480-56c7-44a6-a210-219cdddf2f91,2026-11-14,241.82,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/267842868453?nordt=true
 1169b719-41a0-41df-a6b8-cf86d4269809,2024-11-05,22.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2006-POKEMON-EXEGGUTOR-EX-HOLON-PHANTOMS-PRERELEASE-HOLO-41-PSA-9-LOW-POP-/156486942109?nordt=true
 1169b719-41a0-41df-a6b8-cf86d4269809,2024-10-24,45,eBay,AUCTION,RELISTED,0,https://www.ebay.com/itm/2006-POKEMON-EXEGGUTOR-EX-HOLON-PHANTOMS-PRERELEASE-HOLO-41-PSA-9-LOW-POP-/156464213431?nordt=true
 1169b719-41a0-41df-a6b8-cf86d4269809,2024-07-21,10,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/Exeggutor-41-110-EX-Holon-Phantoms-2006-Psa-9-/226253648348?nordt=true

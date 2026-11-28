@@ -29,9 +29,9 @@ asset_id,date,price,source,sale_type,status,outlier,url
 8543625f-faab-4ad6-a9f2-6569babbd7e6,2026-11-19,10100,eBay,AUCTION,ok,0,https://www.ebay.com/itm/336894689778?nordt=true
 8543625f-faab-4ad6-a9f2-6569babbd7e6,2026-11-15,7800,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/feca4070-dc92-11f1-aa6e-06ffc1459ee1
 8543625f-faab-4ad6-a9f2-6569babbd7e6,2026-11-13,9599.28,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307263227851?nordt=true
-85ed4978-e516-45f5-bb6a-1ffa776519f5,2026-11-26,223.2,Alt,AUCTION,PENDING,0,https://alt.xyz/exchange/select-listing?ids=1726eaa9-c532-44d1-82fe-869951525df4
+85ed4978-e516-45f5-bb6a-1ffa776519f5,2026-11-26,223.2,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=1726eaa9-c532-44d1-82fe-869951525df4
 85ed4978-e516-45f5-bb6a-1ffa776519f5,2026-11-25,182.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117536279583?nordt=true
-85ed4978-e516-45f5-bb6a-1ffa776519f5,2026-11-24,110,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/920178164687?nordt=true
+85ed4978-e516-45f5-bb6a-1ffa776519f5,2026-11-24,110,eBay,BEST_OFFER,NOT_PAID,0,https://www.ebay.com/itm/920178164687?nordt=true
 85ed4978-e516-45f5-bb6a-1ffa776519f5,2026-11-23,204.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/920158651747?nordt=true
 85ed4978-e516-45f5-bb6a-1ffa776519f5,2026-11-22,247.88,eBay,AUCTION,ok,0,https://www.ebay.com/itm/137915625770?nordt=true
 85ed4978-e516-45f5-bb6a-1ffa776519f5,2026-11-17,211.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117513518874?nordt=true
@@ -79,6 +79,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 85086c50-6f9a-46b2-9a22-c1fb0514d3b3,2026-10-13,780,eBay,AUCTION,ok,0,https://www.ebay.com/itm/298734309489?nordt=true
 85086c50-6f9a-46b2-9a22-c1fb0514d3b3,2026-10-09,714,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307209662117?nordt=true
 85086c50-6f9a-46b2-9a22-c1fb0514d3b3,2026-10-04,870,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/4af1007a-b11d-11f1-880b-0ad40a69ff9d
+856efdd2-36a6-4c79-932c-ba40b4aef0b4,2026-11-27,4475,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900096046492?nordt=true
 856efdd2-36a6-4c79-932c-ba40b4aef0b4,2026-11-19,4500,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117515932361?nordt=true
 856efdd2-36a6-4c79-932c-ba40b4aef0b4,2026-11-17,5380,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/117525547641?nordt=true
 856efdd2-36a6-4c79-932c-ba40b4aef0b4,2026-11-17,5300,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900078650571?nordt=true
@@ -88,7 +89,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 856efdd2-36a6-4c79-932c-ba40b4aef0b4,2026-11-12,4560,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=3bce0c16-706b-4197-9b83-56578f511ad1
 856efdd2-36a6-4c79-932c-ba40b4aef0b4,2026-11-11,4950,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/7ff36f36-16b4-456b-b717-c6e58e7c9103
 856efdd2-36a6-4c79-932c-ba40b4aef0b4,2026-11-08,5815,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117497260353?nordt=true
-856efdd2-36a6-4c79-932c-ba40b4aef0b4,2026-11-06,5200,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307256365071?nordt=true
 851307e0-f66e-4f01-9ff3-6ce2288ec6aa,2026-10-12,260,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/900008315973?nordt=true
 851307e0-f66e-4f01-9ff3-6ce2288ec6aa,2026-10-04,204,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/d11cad70-b8cf-11f1-84b0-06fff38fc7e5
 851307e0-f66e-4f01-9ff3-6ce2288ec6aa,2026-10-01,295,eBay,AUCTION,ok,1,https://www.ebay.com/itm/137782696976?nordt=true
@@ -269,6 +269,9 @@ asset_id,date,price,source,sale_type,status,outlier,url
 85dd456a-d4e9-4d14-a1e2-20a63015a099,2025-02-08,70,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/2000-Topps-Chrome-Pokemon-Tv-Spectra-Geodude-PSA-10-/316213484124?nordt=true
 85dd456a-d4e9-4d14-a1e2-20a63015a099,2025-01-30,101,Goldin Auctions,AUCTION,ok,0,https://goldin.co/item/2000-topps-chrome-pokemon-tv-spectra-74-geodude-psa-gem-mt-10zswd8
 85dd456a-d4e9-4d14-a1e2-20a63015a099,2025-01-23,110,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/PSA-10-GEM-MINT-POKEMON-TOPPS-CHROME-74-GEODUDE-SPECTRA-/375888898233?nordt=true
+8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-27,525,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/287571202051?nordt=true
+8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-26,468,eBay,AUCTION,ok,0,https://www.ebay.com/itm/377659910412?nordt=true
+8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-26,405,eBay,AUCTION,ok,0,https://www.ebay.com/itm/206713687058?nordt=true
 8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-25,511,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307284788387?nordt=true
 8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-25,386.89,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/198825074032?nordt=true
 8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-23,5000,eBay,BEST_OFFER,ok,1,https://www.ebay.com/itm/407232540344?nordt=true
@@ -276,9 +279,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-22,3000,PWCC Weekly Auctions,AUCTION,ok,1,https://www.fanaticscollect.com/weekly/8f45cfe0-d8a9-11f1-8006-0a58a9feac02
 8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-22,464.48,eBay,AUCTION,ok,0,https://www.ebay.com/itm/128189464544?nordt=true
 8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-22,455,eBay,AUCTION,ok,0,https://www.ebay.com/itm/880103716091?nordt=true
-8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-22,408,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/16e19d56-d933-11f1-8976-0a58a9feac02
-8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-20,500,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/307283186973?nordt=true
-8521d866-8b4e-4b4e-a5b7-80755869e3c1,2026-11-20,406.86,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307275342393?nordt=true
 85d078b1-e2d6-4f5a-a2f5-4f757f3d3526,2026-09-18,575,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/267556050410?nordt=true
 85d078b1-e2d6-4f5a-a2f5-4f757f3d3526,2026-08-25,379.05,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/327266320628?nordt=true
 85d078b1-e2d6-4f5a-a2f5-4f757f3d3526,2026-08-16,350,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/236639041653?nordt=true
@@ -338,6 +338,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 852f4926-fd48-4b56-b757-7de04ad2ffab,2026-03-30,180,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/bf151fce-c80e-4b2e-8465-909044714f52
 85672f9d-070e-4b68-a385-b76fe6ef2e93,2022-04-04,37.65,eBay,AUCTION,ok,0,https://www.ebay.com/itm/NINJASK-PSA-10-2004-TOPPS-POKEMON-TCG-51-ADVANCED-CHALLENGE-FOIL-GEM-1507-/175218584188?nordt=true
 85672f9d-070e-4b68-a385-b76fe6ef2e93,2022-02-04,57,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pokemon-PSA-10-Ninjask-Foil-Topps-Advanced-Challenge-51-2004-GEM-MINT-POP-1-/185270259495?nordt=true
+854b3e9c-b3ce-4243-a7ac-ae99a9af624a,2026-11-27,8800,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/377682629287?nordt=true
 854b3e9c-b3ce-4243-a7ac-ae99a9af624a,2026-11-19,5475.6,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=3ffd3c94-69ac-4bb1-8e9b-8eade8cd0a2b
 854b3e9c-b3ce-4243-a7ac-ae99a9af624a,2026-11-05,6300,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=cd4c1b1f-78a1-4571-ba61-7476ae673b0d
 854b3e9c-b3ce-4243-a7ac-ae99a9af624a,2026-11-01,7200,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/252057e4-cd9f-11f1-b589-0a58a9feac02
@@ -347,7 +348,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 854b3e9c-b3ce-4243-a7ac-ae99a9af624a,2026-08-12,2500,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/287520946548?nordt=true
 854b3e9c-b3ce-4243-a7ac-ae99a9af624a,2026-07-13,2207,eBay,AUCTION,ok,0,https://www.ebay.com/itm/366526443755?nordt=true
 854b3e9c-b3ce-4243-a7ac-ae99a9af624a,2026-07-05,2550,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287424689729?nordt=true
-854b3e9c-b3ce-4243-a7ac-ae99a9af624a,2026-03-01,1710,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/9df71376-0cd7-11f1-9202-0a58a9feac02
 85e70a3d-97a8-4703-87bf-738c18944f74,2026-04-26,187.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287278208067?nordt=true
 85e70a3d-97a8-4703-87bf-738c18944f74,2026-03-18,249.95,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/115298100059?nordt=true
 85e70a3d-97a8-4703-87bf-738c18944f74,2026-02-06,235,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/226994418881?nordt=true
@@ -448,16 +448,16 @@ asset_id,date,price,source,sale_type,status,outlier,url
 85645cc1-63e8-4025-b1a2-1d54626255bf,2026-08-24,54.95,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/117256738350?nordt=true
 85645cc1-63e8-4025-b1a2-1d54626255bf,2026-08-23,82.77,eBay,AUCTION,ok,0,https://www.ebay.com/itm/137611927077?nordt=true
 85645cc1-63e8-4025-b1a2-1d54626255bf,2026-08-14,40,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/157922747732?nordt=true
+85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-27,218,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/307134455943?nordt=true
+85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-27,184.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/387622584178?nordt=true
+85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-27,175,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/287760996485?nordt=true
+85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-27,161.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/366812402072?nordt=true
+85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-27,159.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/227629385627?nordt=true
 85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-26,151,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/137958060420?nordt=true
 85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-25,189.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/227619606404?nordt=true
 85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-25,152.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800935851339?nordt=true
 85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-24,155.76,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/800952454356?nordt=true
 85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-23,180,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/307292947509?nordt=true
-85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-23,170,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/377648807801?nordt=true
-85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-22,213.67,eBay,AUCTION,ok,0,https://www.ebay.com/itm/940084298908?nordt=true
-85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-22,175,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/307292116311?nordt=true
-85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-22,170,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/7948e4f5-d58e-4572-bc1b-c82f7cd40597
-85e68966-bbf1-4de2-bd71-c6494284c293,2026-11-21,157.01,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/117533857019?nordt=true
 8580569f-fe76-4605-aa7a-ec5611791456,2026-11-16,34.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/389508523978?nordt=true
 8580569f-fe76-4605-aa7a-ec5611791456,2026-08-28,22.35,eBay,AUCTION,ok,0,https://www.ebay.com/itm/198594577846?nordt=true
 8580569f-fe76-4605-aa7a-ec5611791456,2026-06-30,30,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/175565769969?nordt=true
@@ -710,16 +710,16 @@ asset_id,date,price,source,sale_type,status,outlier,url
 85408daf-d9d8-4ada-a781-a3b502a11bb4,2026-07-16,79.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/227434273627?nordt=true
 85408daf-d9d8-4ada-a781-a3b502a11bb4,2026-07-07,76,eBay,AUCTION,ok,0,https://www.ebay.com/itm/278148433605?nordt=true
 85408daf-d9d8-4ada-a781-a3b502a11bb4,2026-07-05,76,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287424589923?nordt=true
+853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-26,206,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900102211443?nordt=true
+853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-26,180,eBay,AUCTION,ok,0,https://www.ebay.com/itm/257861661701?nordt=true
 853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-26,178.5,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/227630984699?nordt=true
+853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-26,175,eBay,AUCTION,ok,0,https://www.ebay.com/itm/377659862232?nordt=true
 853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-24,185,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/117537108208?nordt=true
 853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-22,181.54,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/336902908972?nordt=true
 853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-22,180,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/83bed472-e3db-11f1-baaa-06ffc4d25589
 853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-22,177.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/840118533799?nordt=true
 853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-21,172.55,eBay,AUCTION,ok,0,https://www.ebay.com/itm/206700085208?nordt=true
 853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-20,210,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/336907776645?nordt=true
-853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-19,192.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900084481435?nordt=true
-853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-19,185,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/860147228790?nordt=true
-853b9f94-71aa-4c02-8901-f0ff421a24fa,2026-11-18,230,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/407231654172?nordt=true
 857a820d-2056-424c-b8aa-40878c399fb2,2026-11-07,24.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/840085613104?nordt=true
 857a820d-2056-424c-b8aa-40878c399fb2,2026-10-18,33,eBay,AUCTION,ok,0,https://www.ebay.com/itm/860032821048?nordt=true
 857a820d-2056-424c-b8aa-40878c399fb2,2026-10-04,25.42,CardHobby,AUCTION,ok,0,https://www.cardhobby.com/#/carddetails/138550761
@@ -734,6 +734,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 853a902f-2f18-445d-9d03-198aab404e0b,2026-09-28,1421.86,eBay,BUY_IT_NOW,RELISTED,0,https://www.ebay.com/itm/284212804244?nordt=true
 853a902f-2f18-445d-9d03-198aab404e0b,2026-09-28,1369.93,eBay,BUY_IT_NOW,ok,1,https://www.ebay.com/itm/178529844132?nordt=true
 853a902f-2f18-445d-9d03-198aab404e0b,2025-06-13,50,eBay,AUCTION,ok,0,https://www.ebay.com/itm/167567721339?nordt=true
+85748814-881f-403a-931b-510471a1b7a4,2026-11-26,385,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117528678186?nordt=true
 85748814-881f-403a-931b-510471a1b7a4,2026-11-24,450,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/900117768815?nordt=true
 85748814-881f-403a-931b-510471a1b7a4,2026-11-23,445,eBay,AUCTION,ok,0,https://www.ebay.com/itm/840143756782?nordt=true
 85748814-881f-403a-931b-510471a1b7a4,2026-11-22,445,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307282750267?nordt=true
@@ -743,7 +744,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 85748814-881f-403a-931b-510471a1b7a4,2026-11-19,394,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800905854661?nordt=true
 85748814-881f-403a-931b-510471a1b7a4,2026-11-18,430,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/198803384665?nordt=true
 85748814-881f-403a-931b-510471a1b7a4,2026-11-14,445,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900072133957?nordt=true
-85748814-881f-403a-931b-510471a1b7a4,2026-11-11,475,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/377622033713?nordt=true
 85b0cf3b-7db4-4c39-bf24-a35fe8139966,2025-12-10,39.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/116913528055?nordt=true
 85b0cf3b-7db4-4c39-bf24-a35fe8139966,2025-06-28,34.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/176867192220?nordt=true
 856c23a4-3501-4c2d-bc4d-c40bf9840cf8,2026-09-22,55,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/298677719387?nordt=true
