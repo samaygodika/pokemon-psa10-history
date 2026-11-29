@@ -1,94 +1,94 @@
 {
-  "data_date": "2026-11-28",
-  "generated_at": "2026-11-29T03:04:55+00:00",
-  "daily_files": 77,
+  "data_date": "2026-11-29",
+  "generated_at": "2026-11-29T14:46:09+00:00",
+  "daily_files": 78,
   "first_daily": "2026-09-11",
-  "assets": 71480,
-  "psa10_sales": 3437474,
-  "outliers_excluded": 7504,
-  "series_rows": 1231164,
-  "recent_sales_rows": 271944,
-  "psa9_sales": 1654841,
-  "psa9_recent_sales_rows": 153275,
+  "assets": 71514,
+  "psa10_sales": 3439493,
+  "outliers_excluded": 7506,
+  "series_rows": 1231537,
+  "recent_sales_rows": 272043,
+  "psa9_sales": 1656116,
+  "psa9_recent_sales_rows": 153376,
   "clean_sales_months": 94,
-  "clean_sales": 5080623,
-  "rows_with_psa9_last_sale": 20221,
-  "rows_unconfirmed_last_sale": 1386,
-  "rows_chg_counts_held_high": 1463,
-  "rows_psa9_chg_counts_held_high": 600,
-  "rows_single_last_sale": 1192,
+  "clean_sales": 5083909,
+  "rows_with_psa9_last_sale": 20242,
+  "rows_unconfirmed_last_sale": 1385,
+  "rows_chg_counts_held_high": 1467,
+  "rows_psa9_chg_counts_held_high": 597,
+  "rows_single_last_sale": 1191,
   "rows_dropped_unlisted": 63,
-  "rows_psa9_single_last_sale": 274,
+  "rows_psa9_single_last_sale": 275,
   "last_sale_status_counts": {
-    "completed": 35718,
-    "pending": 400,
-    "unpaid": 187,
-    "relisted": 299
+    "completed": 35766,
+    "pending": 376,
+    "unpaid": 184,
+    "relisted": 301
   },
   "psa9_last_sale_status_counts": {
-    "completed": 19054,
-    "pending": 239,
-    "unpaid": 58,
-    "relisted": 151
+    "completed": 19120,
+    "pending": 196,
+    "unpaid": 56,
+    "relisted": 164
   },
-  "rows_newer_sale": 886,
-  "rows_psa9_newer_sale": 448,
+  "rows_newer_sale": 861,
+  "rows_psa9_newer_sale": 416,
   "last_sale_title_check_counts": {
-    "ok": 447,
+    "ok": 444,
     "mismatch": 169,
     "unclear": 50,
     "unavailable": 169
   },
   "psa9_last_sale_title_check_counts": {
-    "ok": 202,
-    "mismatch": 55,
+    "ok": 200,
+    "mismatch": 54,
     "unclear": 22,
-    "unavailable": 42
+    "unavailable": 41
   },
-  "rows_listings_checked": 71480,
-  "rows_with_live_auction": 5191,
-  "rows_with_bin_listing": 20792,
-  "rows_bin_ebay_verified": 17884,
-  "rows_psa9_bin_ebay_verified": 10735,
-  "rows_bin_suspect": 2946,
-  "rows_psa9_bin_suspect": 1119,
-  "rows_bin_first_seen_known": 20792,
-  "rows_next_auction_bid_suspect": 25,
-  "rows_psa9_bin_first_seen_known": 13031,
-  "rows_psa9_next_auction_bid_suspect": 35,
-  "rows_psa9_listings_checked": 36525,
-  "rows_with_psa9_live_auction": 3864,
-  "rows_with_psa9_bin_listing": 13031,
+  "rows_listings_checked": 71514,
+  "rows_with_live_auction": 5255,
+  "rows_with_bin_listing": 20880,
+  "rows_bin_ebay_verified": 17542,
+  "rows_psa9_bin_ebay_verified": 10450,
+  "rows_bin_suspect": 2940,
+  "rows_psa9_bin_suspect": 1116,
+  "rows_bin_first_seen_known": 20880,
+  "rows_next_auction_bid_suspect": 23,
+  "rows_psa9_bin_first_seen_known": 13106,
+  "rows_psa9_next_auction_bid_suspect": 36,
+  "rows_psa9_listings_checked": 36557,
+  "rows_with_psa9_live_auction": 4025,
+  "rows_with_psa9_bin_listing": 13106,
   "live_auctions": {
-    "10": 13445,
-    "9": 7589
+    "10": 14097,
+    "9": 7948
   },
-  "live_auctions_bid_suspect": 87,
+  "live_auctions_bid_suspect": 95,
   "rows_with": {
-    "price_chg_30d_pct": 13786,
-    "price_chg_90d_pct": 20629,
-    "price_chg_1y_pct": 19755,
-    "mkt_cap_chg_30d_pct": 13565,
-    "psa9_price_chg_30d_pct": 8435,
-    "psa9_price_chg_1y_pct": 11407
+    "price_chg_30d_pct": 13697,
+    "price_chg_90d_pct": 20602,
+    "price_chg_1y_pct": 19745,
+    "mkt_cap_chg_30d_pct": 13479,
+    "psa9_price_chg_30d_pct": 8400,
+    "psa9_price_chg_1y_pct": 11408
   },
   "last_run": {
-    "day": "2026-11-28",
+    "day": "2026-11-29",
     "scope": "top60",
-    "started_at": "2026-11-28T11:55:55+00:00",
+    "started_at": "2026-11-29T12:06:02+00:00",
     "scrape": {
-      "scope": 35812,
-      "ok": 35812,
+      "scope": 35846,
+      "ok": 35846,
       "failed": 0,
       "skipped": 0,
-      "carried": 12719,
-      "listings_asked": 35812,
-      "listings_failed": 0,
-      "psa9_listings_asked": 34983,
+      "carried": 12762,
+      "listings_asked": 35846,
+      "listings_failed": 1,
+      "psa9_listings_asked": 35015,
       "psa9_listings_failed": 0,
-      "all_grades_cards": 23093,
-      "all_grades_requests": 23093,
-      "every_grade_sales_dropped": 5215,
+      "all_grades_cards": 23084,
+      "all_grades_requests": 23084,
+      "every_grade_sales_dropped": 5221,
       "company": "PSA",
       "grade": "10.0",
       "also_grades": [
@@ -97,56 +97,56 @@
       "listings_only": false,
       "every_grade": true,
       "passes": 1,
-      "started_at": "2026-11-28T12:25:28+00:00",
-      "finished_at": "2026-11-28T15:04:36+00:00",
+      "started_at": "2026-11-29T12:36:14+00:00",
+      "finished_at": "2026-11-29T14:35:16+00:00",
       "shards": {
         "shard-0": {
-          "scope": 17906,
-          "ok": 17906,
+          "scope": 17923,
+          "ok": 17923,
           "failed": 0,
           "skipped": 0,
-          "carried": 6359,
+          "carried": 6405,
           "passes": 1,
-          "listings_asked": 17906,
-          "listings_failed": 0,
-          "psa9_listings_asked": 17513,
+          "listings_asked": 17923,
+          "listings_failed": 1,
+          "psa9_listings_asked": 17517,
           "psa9_listings_failed": 0,
-          "all_grades_cards": 11547,
-          "all_grades_requests": 11547,
+          "all_grades_cards": 11518,
+          "all_grades_requests": 11518,
           "every_grade": true,
-          "every_grade_sales_dropped": 2885,
+          "every_grade_sales_dropped": 2960,
           "company": "PSA",
           "grade": "10.0",
           "also_grades": [
             "9.0"
           ],
           "listings_only": false,
-          "started_at": "2026-11-28T12:25:40+00:00",
-          "finished_at": "2026-11-28T15:04:36+00:00"
+          "started_at": "2026-11-29T12:36:14+00:00",
+          "finished_at": "2026-11-29T14:25:30+00:00"
         },
         "shard-1": {
-          "scope": 17906,
-          "ok": 17906,
+          "scope": 17923,
+          "ok": 17923,
           "failed": 0,
           "skipped": 0,
-          "carried": 6360,
+          "carried": 6357,
           "passes": 1,
-          "listings_asked": 17906,
+          "listings_asked": 17923,
           "listings_failed": 0,
-          "psa9_listings_asked": 17470,
+          "psa9_listings_asked": 17498,
           "psa9_listings_failed": 0,
-          "all_grades_cards": 11546,
-          "all_grades_requests": 11546,
+          "all_grades_cards": 11566,
+          "all_grades_requests": 11566,
           "every_grade": true,
-          "every_grade_sales_dropped": 2330,
+          "every_grade_sales_dropped": 2261,
           "company": "PSA",
           "grade": "10.0",
           "also_grades": [
             "9.0"
           ],
           "listings_only": false,
-          "started_at": "2026-11-28T12:25:28+00:00",
-          "finished_at": "2026-11-28T13:59:34+00:00"
+          "started_at": "2026-11-29T12:36:16+00:00",
+          "finished_at": "2026-11-29T14:35:16+00:00"
         }
       }
     },
@@ -158,61 +158,57 @@
       "scraped_pct": 100.0,
       "listings_failed_pct": 0.0,
       "psa9_listings_failed_pct": 0.0,
-      "judged_at": "2026-11-28T15:06:02+00:00"
+      "judged_at": "2026-11-29T14:36:42+00:00"
     },
     "alt": {
       "ok": true,
-      "listings": 4844,
-      "auctions": 2559,
-      "cards": 3579,
-      "started_at": "2026-11-28T15:06:02+00:00",
-      "finished_at": "2026-11-28T15:06:34+00:00"
+      "listings": 4840,
+      "auctions": 2562,
+      "cards": 3577,
+      "started_at": "2026-11-29T14:36:42+00:00",
+      "finished_at": "2026-11-29T14:37:07+00:00"
     },
     "fanatics": {
-      "ok": true,
-      "requests": 46,
+      "ok": false,
+      "error": "FanaticsBudget: Fanatics Collect: request budget of 80 used up before PSA 10 English years 2024..2022 (2) currentPrice >= 100.0 currentPrice < 125.0",
+      "requests": 80,
       "budget": 80,
-      "slices": 34,
-      "listings": 23087,
-      "matched": 15991,
-      "cards": 6684,
-      "index_estimate": 23862,
       "grades": [
         10,
         9
       ],
-      "started_at": "2026-11-28T15:06:34+00:00",
-      "finished_at": "2026-11-28T15:07:37+00:00",
+      "started_at": "2026-11-29T14:37:07+00:00",
+      "finished_at": "2026-11-29T14:38:57+00:00",
       "last_ok": "2026-11-28",
-      "failed_nights": 0
+      "failed_nights": 1
     },
-    "finished_at": "2026-11-28T15:07:37+00:00"
+    "finished_at": "2026-11-29T14:38:57+00:00"
   },
   "files": {
     "cards.csv": {
-      "sha256": "4016b2da1065df48175a4343603e33eb13767ad18689a3ff3a20b49712cd9fbc",
-      "bytes": 46712393,
-      "rows": 71480
+      "sha256": "b23d7d8f8325899fcbd74431f919013a527df766fda9be99bd4538dc56bdcd9f",
+      "bytes": 46750282,
+      "rows": 71514
     },
     "characters.csv": {
-      "sha256": "89e36006342044069d6db25ed62f2c4605765a81a02d1a7b87ba86f077e4ca2c",
-      "bytes": 48208,
+      "sha256": "7abbbfc95da77e6b74252a6a97976ffa33f50af75e5313b508c50d5ff2cd8e35",
+      "bytes": 48219,
       "rows": 469
     },
     "card_catalog.csv": {
-      "sha256": "e40c1f22058d2033a8b9c604b6f9795661ef1fb98dc50457c59b5b96cb839fd9",
-      "bytes": 7238785,
-      "rows": 42464
+      "sha256": "eaf7a96c13913a8029ef51ef70f1bb78ee259873a0fafc798553bd660b762588",
+      "bytes": 7239646,
+      "rows": 42469
     },
     "tcgplayer_sets.csv": {
-      "sha256": "842ec721adbf81e8ed40f51f7699e2a2a4770360b8cde631a3229b35236fd2d5",
+      "sha256": "2a821e1aefef1d86eae271ce64b71990407d40dda80d8263526a42d9ebd2f42a",
       "bytes": 14928,
       "rows": 222
     },
     "tcgplayer_ids.csv": {
-      "sha256": "593a83101ad81f4938c78e2a631ff5bb9d183d09b89ccd90bc9b9896cca95f72",
-      "bytes": 4655432,
-      "rows": 27988
+      "sha256": "1771ef082aff253083b4424aee869e856b816d8a470579ec04739bbdb27f6f18",
+      "bytes": 4656380,
+      "rows": 27994
     },
     "watchlist_listings.csv": {
       "sha256": "712626910bfb944bb316814522eff09bb95d69df27b1dd089ac60292af45d8e0",
@@ -220,52 +216,52 @@
       "rows": 239
     },
     "all_grades/grades.csv": {
-      "sha256": "a6dc0b00248f3035156beebabfae3d9b55c6cd3b2f21bd1924eb8801dcdc9732",
-      "bytes": 811438,
+      "sha256": "ca899daf5bd2f8c1f34e18170a943c556b4ef17ab407e81f05d0a2e4ffe85f94",
+      "bytes": 811383,
       "rows": 3006
     },
     "all_grades/sales.csv": {
-      "sha256": "62fb5ca0732b38dffd7f9cfa940d2c5e264cc75961e8e85eb7707fec8415a15b",
-      "bytes": 4309969,
-      "rows": 26772
+      "sha256": "6bc405605d853668214ec7a699f5fa20a49487bc8cc7012e162504ba2421bea6",
+      "bytes": 4312289,
+      "rows": 26790
     },
     "buy_list.csv": {
-      "sha256": "279abebf0f0de44d8c5c87d326a85a759e2ae5d824043ffe85d6660915086dc1",
-      "bytes": 8614715,
-      "rows": 9533
+      "sha256": "b5461a549dab1d8dc7310a1eeb01844e23fe92ae0453d3c7f080e61a3ee29ff1",
+      "bytes": 2533329,
+      "rows": 2777
     },
     "live_auctions.csv": {
-      "sha256": "2dcfe40a7965d0ebae343d8dd992d1dcbdb3a5203f54710abc4ef49ecedf9062",
-      "bytes": 3501752,
-      "rows": 21034
+      "sha256": "ffaa0dfdbc17eae8a50a48de7ebdaa2d89abe62b7fcb43f1ffd53072bdb181ba",
+      "bytes": 3659720,
+      "rows": 22045
     },
     "series/manifest.json": {
-      "sha256": "e407abcb79535ccc597e38af2d17713bf269ae87e7b62b22ec6a5ccb45acbedf",
+      "sha256": "3b0753e92636a9423138508b401c33a94dfc9e378a4f6ca66e6db0666512efa6",
       "bytes": 33908,
       "entries": 256
     },
     "recent_sales/manifest.json": {
-      "sha256": "12e7ea21c0ad0eb26e1b37407ab080dc49136d33de98855dedcff68ee765ec17",
+      "sha256": "b0d55920eabbd25d5dd2d0824e067a74a4fa57b8bde3befa28db6fbcd77ea2ef",
       "bytes": 33855,
       "entries": 256
     },
     "recent_sales_psa9/manifest.json": {
-      "sha256": "f18aa3d5676d164e7a5055b1bb42e4147a60f0be537d860c22add574e82ca971",
+      "sha256": "8d45e9f91915a069a7702a71d9b3fb7bcea9a1c0eae956fb5bd39710d3a722f5",
       "bytes": 33423,
       "entries": 256
     },
     "grades/manifest.json": {
-      "sha256": "802b349bf5759523e9d150b8fc16f23c3c905da35f9cc6f2e290c45474b4519e",
+      "sha256": "67faefa3d4357160ce5661aee7d0413607f1f4a05fb6c7b84b4282d54e3f70d9",
       "bytes": 34116,
       "entries": 256
     },
     "recent_sales_grades/manifest.json": {
-      "sha256": "7cccdca73a56c85723d574f54f020f521a5f7d75b6d8fc45fe1bbc4a6fc3553d",
+      "sha256": "70b5657c775b757a0a68f37397a5b8bd573112c86ad291826b1294f3a5eb1997",
       "bytes": 33923,
       "entries": 256
     },
     "clean_sales/manifest.json": {
-      "sha256": "74b9860c6ec46d4deb5a5215fb49693f534ec64ed14bfed802264bd5714fadaf",
+      "sha256": "21308c0d0c10d21b4e0a1ccf0dd08335b12a2206579bcf102761204068212417",
       "bytes": 13081,
       "entries": 94
     }

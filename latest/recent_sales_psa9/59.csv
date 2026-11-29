@@ -90,7 +90,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 59f0617e-6b3c-4ea1-a260-772edfee08f1,2026-10-30,1225,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800830978924?nordt=true
 59f0617e-6b3c-4ea1-a260-772edfee08f1,2026-10-25,1900,eBay,AUCTION,ok,0,https://www.ebay.com/itm/237131210128?nordt=true
 59451f4f-1c69-48ad-8263-a3ec4ca4050d,2026-11-26,507.26,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/377651677607?nordt=true
-59451f4f-1c69-48ad-8263-a3ec4ca4050d,2026-11-21,509.62,eBay,AUCTION,ok,0,https://www.ebay.com/itm/206700085392?nordt=true
+59451f4f-1c69-48ad-8263-a3ec4ca4050d,2026-11-21,509.62,eBay,AUCTION,RELISTED,0,https://www.ebay.com/itm/206700085392?nordt=true
 59451f4f-1c69-48ad-8263-a3ec4ca4050d,2026-10-28,780,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/117469693781?nordt=true
 59451f4f-1c69-48ad-8263-a3ec4ca4050d,2026-10-25,456,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/87570306-cbae-11f1-9199-02ffc8fe05e5
 59451f4f-1c69-48ad-8263-a3ec4ca4050d,2026-10-21,442.78,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307229726496?nordt=true
@@ -109,6 +109,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 59f0627a-c7cc-4890-9e0a-6a5c8bc18763,2026-11-01,1100,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/900053100433?nordt=true
 59f0627a-c7cc-4890-9e0a-6a5c8bc18763,2026-10-25,1471.14,eBay,BEST_OFFER,RELISTED,0,https://www.ebay.com/itm/227573108258?nordt=true
 59f0627a-c7cc-4890-9e0a-6a5c8bc18763,2026-10-22,1400,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/307244696406?nordt=true
+59e7f0c7-f663-429c-86a0-d087d366fbb0,2026-11-28,365,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307292645578?nordt=true
 59e7f0c7-f663-429c-86a0-d087d366fbb0,2026-11-26,278.4,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=92ef3ecd-ebd4-485f-b54f-c8efd783a7b9
 59e7f0c7-f663-429c-86a0-d087d366fbb0,2026-11-22,336,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/0ae1f65c-dd22-11f1-8460-0a58a9feac02
 59e7f0c7-f663-429c-86a0-d087d366fbb0,2026-11-22,300,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/eb051644-de42-11f1-8496-0a58a9feac02
@@ -118,7 +119,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 59e7f0c7-f663-429c-86a0-d087d366fbb0,2026-10-29,492,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=d1b33f56-d712-4ae8-a2dd-779b163148c7
 59e7f0c7-f663-429c-86a0-d087d366fbb0,2026-10-19,679.68,eBay,AUCTION,ok,0,https://www.ebay.com/itm/267811808010?nordt=true
 59e7f0c7-f663-429c-86a0-d087d366fbb0,2026-10-17,555,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/940021924303?nordt=true
-59e7f0c7-f663-429c-86a0-d087d366fbb0,2026-10-10,775,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/900003971399?nordt=true
 59674cf9-7a80-485b-b2b3-99271c92959a,2026-11-23,130,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/147665520798?nordt=true
 59674cf9-7a80-485b-b2b3-99271c92959a,2026-11-15,98.4,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/435419a4-d7c6-11f1-a7fa-02ffd9d7f695
 59674cf9-7a80-485b-b2b3-99271c92959a,2026-11-15,96,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/63b3fe26-d7d0-11f1-a141-06ffcf62622d
@@ -407,6 +407,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 59630340-f033-426c-bb39-85a9367b839a,2025-01-07,19.9,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/2000-Pokemon-Japanese-Neo-Quagsire-195-PSA-9-GEM-MINT-/296929557133?nordt=true
 59630340-f033-426c-bb39-85a9367b839a,2024-03-06,11.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Psa-Mint-9-Pokemon-Japanese-Quagsire-195-Gold-Silver-New-World-2000-Neo-/196272776056?nordt=true
 59630340-f033-426c-bb39-85a9367b839a,2023-04-12,16.52,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/JAPANESE-NEO-195-45-2000-Pokemon-QUAGSIRE-psa-9-MINT-/185602911580?nordt=true
+591401a5-2d76-4f72-adbf-39ffc2379d66,2026-11-28,1000,eBay,BUY_IT_NOW,ok,1,https://www.ebay.com/itm/900049721335?nordt=true
 591401a5-2d76-4f72-adbf-39ffc2379d66,2025-01-21,75,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/2011-Pokemon-B-W-BW19-Zoroark-Illusions-Collectors-Box-JUMBO-PSA-9-/266716453204?nordt=true
 591401a5-2d76-4f72-adbf-39ffc2379d66,2022-11-06,73.88,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/Zoroark-PSA-9-MINT-2011-Jumbo-Black-Star-Promo-BW19-OVERSIZED-Lenticular-POP-3-/225207501281?nordt=true
 59697d68-b1b3-4675-ab71-6b6daa4d848a,2026-09-29,999.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/117424173957?nordt=true

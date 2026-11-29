@@ -1,20 +1,20 @@
 {
- "day": "2026-11-28",
+ "day": "2026-11-29",
  "scope": "top60",
- "started_at": "2026-11-28T11:55:55+00:00",
+ "started_at": "2026-11-29T12:06:02+00:00",
  "scrape": {
-  "scope": 35812,
-  "ok": 35812,
+  "scope": 35846,
+  "ok": 35846,
   "failed": 0,
   "skipped": 0,
-  "carried": 12719,
-  "listings_asked": 35812,
-  "listings_failed": 0,
-  "psa9_listings_asked": 34983,
+  "carried": 12762,
+  "listings_asked": 35846,
+  "listings_failed": 1,
+  "psa9_listings_asked": 35015,
   "psa9_listings_failed": 0,
-  "all_grades_cards": 23093,
-  "all_grades_requests": 23093,
-  "every_grade_sales_dropped": 5215,
+  "all_grades_cards": 23084,
+  "all_grades_requests": 23084,
+  "every_grade_sales_dropped": 5221,
   "company": "PSA",
   "grade": "10.0",
   "also_grades": [
@@ -23,56 +23,56 @@
   "listings_only": false,
   "every_grade": true,
   "passes": 1,
-  "started_at": "2026-11-28T12:25:28+00:00",
-  "finished_at": "2026-11-28T15:04:36+00:00",
+  "started_at": "2026-11-29T12:36:14+00:00",
+  "finished_at": "2026-11-29T14:35:16+00:00",
   "shards": {
    "shard-0": {
-    "scope": 17906,
-    "ok": 17906,
+    "scope": 17923,
+    "ok": 17923,
     "failed": 0,
     "skipped": 0,
-    "carried": 6359,
+    "carried": 6405,
     "passes": 1,
-    "listings_asked": 17906,
-    "listings_failed": 0,
-    "psa9_listings_asked": 17513,
+    "listings_asked": 17923,
+    "listings_failed": 1,
+    "psa9_listings_asked": 17517,
     "psa9_listings_failed": 0,
-    "all_grades_cards": 11547,
-    "all_grades_requests": 11547,
+    "all_grades_cards": 11518,
+    "all_grades_requests": 11518,
     "every_grade": true,
-    "every_grade_sales_dropped": 2885,
+    "every_grade_sales_dropped": 2960,
     "company": "PSA",
     "grade": "10.0",
     "also_grades": [
      "9.0"
     ],
     "listings_only": false,
-    "started_at": "2026-11-28T12:25:40+00:00",
-    "finished_at": "2026-11-28T15:04:36+00:00"
+    "started_at": "2026-11-29T12:36:14+00:00",
+    "finished_at": "2026-11-29T14:25:30+00:00"
    },
    "shard-1": {
-    "scope": 17906,
-    "ok": 17906,
+    "scope": 17923,
+    "ok": 17923,
     "failed": 0,
     "skipped": 0,
-    "carried": 6360,
+    "carried": 6357,
     "passes": 1,
-    "listings_asked": 17906,
+    "listings_asked": 17923,
     "listings_failed": 0,
-    "psa9_listings_asked": 17470,
+    "psa9_listings_asked": 17498,
     "psa9_listings_failed": 0,
-    "all_grades_cards": 11546,
-    "all_grades_requests": 11546,
+    "all_grades_cards": 11566,
+    "all_grades_requests": 11566,
     "every_grade": true,
-    "every_grade_sales_dropped": 2330,
+    "every_grade_sales_dropped": 2261,
     "company": "PSA",
     "grade": "10.0",
     "also_grades": [
      "9.0"
     ],
     "listings_only": false,
-    "started_at": "2026-11-28T12:25:28+00:00",
-    "finished_at": "2026-11-28T13:59:34+00:00"
+    "started_at": "2026-11-29T12:36:16+00:00",
+    "finished_at": "2026-11-29T14:35:16+00:00"
    }
   }
  },
@@ -84,33 +84,29 @@
   "scraped_pct": 100.0,
   "listings_failed_pct": 0.0,
   "psa9_listings_failed_pct": 0.0,
-  "judged_at": "2026-11-28T15:06:02+00:00"
+  "judged_at": "2026-11-29T14:36:42+00:00"
  },
  "alt": {
   "ok": true,
-  "listings": 4844,
-  "auctions": 2559,
-  "cards": 3579,
-  "started_at": "2026-11-28T15:06:02+00:00",
-  "finished_at": "2026-11-28T15:06:34+00:00"
+  "listings": 4840,
+  "auctions": 2562,
+  "cards": 3577,
+  "started_at": "2026-11-29T14:36:42+00:00",
+  "finished_at": "2026-11-29T14:37:07+00:00"
  },
  "fanatics": {
-  "ok": true,
-  "requests": 46,
+  "ok": false,
+  "error": "FanaticsBudget: Fanatics Collect: request budget of 80 used up before PSA 10 English years 2024..2022 (2) currentPrice >= 100.0 currentPrice < 125.0",
+  "requests": 80,
   "budget": 80,
-  "slices": 34,
-  "listings": 23087,
-  "matched": 15991,
-  "cards": 6684,
-  "index_estimate": 23862,
   "grades": [
    10,
    9
   ],
-  "started_at": "2026-11-28T15:06:34+00:00",
-  "finished_at": "2026-11-28T15:07:37+00:00",
+  "started_at": "2026-11-29T14:37:07+00:00",
+  "finished_at": "2026-11-29T14:38:57+00:00",
   "last_ok": "2026-11-28",
-  "failed_nights": 0
+  "failed_nights": 1
  },
- "finished_at": "2026-11-28T15:07:37+00:00"
+ "finished_at": "2026-11-29T14:38:57+00:00"
 }
