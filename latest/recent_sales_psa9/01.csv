@@ -31,7 +31,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 019fb6f2-1573-44d8-a330-5d7110d9a2c5,2026-03-30,49.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/136973140454?nordt=true
 01752161-cbdf-4ba9-9ba0-d881c800860a,2024-06-16,3.75,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Galarian-Rapidash-082-202-Sword-Shield-Non-Holo-Rare-Pokemon-TCG-PSA-9-/116212712464?nordt=true
 01752161-cbdf-4ba9-9ba0-d881c800860a,2021-03-05,37,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/PSA-9-Galarian-Rapidash-9-202-Sword-Shield-Pokemon-Card-/203293533112?nordt=true
-011917d1-5936-4491-acac-1769d367cf76,2026-11-26,2640,Alt,AUCTION,PENDING,0,https://alt.xyz/exchange/select-listing?ids=572de6ca-9b3f-4437-8ee1-56d0fb16c1bd
+011917d1-5936-4491-acac-1769d367cf76,2026-11-26,2640,Alt,AUCTION,PAYMENT_INITIATED,0,https://alt.xyz/exchange/select-listing?ids=572de6ca-9b3f-4437-8ee1-56d0fb16c1bd
 011917d1-5936-4491-acac-1769d367cf76,2026-11-26,2602.8,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=04755661-11aa-406e-ba98-316ed9cd50c2
 011917d1-5936-4491-acac-1769d367cf76,2026-11-22,3360,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/3fb3b5ca-d7d0-11f1-a58b-06ffcf62622d
 011917d1-5936-4491-acac-1769d367cf76,2026-11-19,3200,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800909892568?nordt=true
@@ -131,6 +131,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 01b3dbb9-8c2e-484b-bb92-3227ebf1dbb1,2026-10-25,14400,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/d875e824-c80c-11f1-a0a6-0a58a9feac02
 01b3dbb9-8c2e-484b-bb92-3227ebf1dbb1,2026-09-01,7500,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/206525654384?nordt=true
 01b3dbb9-8c2e-484b-bb92-3227ebf1dbb1,2026-08-11,5300,eBay,AUCTION,ok,0,https://www.ebay.com/itm/377395122287?nordt=true
+01cfb69d-46fa-4b07-ab77-770eb4c98061,2026-11-29,2520,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/cf86375c-d4d0-11f1-a790-06ffcf62622d
 01cfb69d-46fa-4b07-ab77-770eb4c98061,2026-11-18,3675,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800898019254?nordt=true
 01cfb69d-46fa-4b07-ab77-770eb4c98061,2026-11-12,5611.2,Alt,AUCTION,PAYMENT_INITIATED,0,https://alt.xyz/exchange/select-listing?ids=fd706a44-3f32-4aaf-8e11-dfd64bebcbb3
 01cfb69d-46fa-4b07-ab77-770eb4c98061,2026-11-12,4288.8,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=4830b426-c835-4f6e-9291-5ad0451b6a82
@@ -140,7 +141,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 01cfb69d-46fa-4b07-ab77-770eb4c98061,2026-10-18,15000,PWCC Weekly Auctions,AUCTION,ok,1,https://www.fanaticscollect.com/weekly/7c45b886-c3c5-11f1-8c05-0a58a9feac02
 01cfb69d-46fa-4b07-ab77-770eb4c98061,2026-09-20,7300,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/198653832242?nordt=true
 01cfb69d-46fa-4b07-ab77-770eb4c98061,2026-09-11,4999.95,eBay,BEST_OFFER,REMOVED,0,https://www.ebay.com/itm/277274315535?nordt=true
-01cfb69d-46fa-4b07-ab77-770eb4c98061,2026-08-27,2340,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=1d2c8dc0-1134-41af-bd1f-ce210ec57c18
 01ed179d-94b4-4dde-937d-be306b9678af,2024-10-12,5.51,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2020-Pokemon-SWSH-Sword-Shield-Set-Galarian-Perrserker-Holo-Rare-128-PSA-9-/375697739187?nordt=true
 01ed179d-94b4-4dde-937d-be306b9678af,2023-07-16,4.24,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pokemon-SWSH-Galarian-Perrserker-Holo-Rare-128-PSA-9-MINT-/126010607142?nordt=true
 01ed179d-94b4-4dde-937d-be306b9678af,2023-01-28,10.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/PSA-9-Mint-Pokemon-Galarian-Perrserker-Holo-Sword-Shield-128-202-/334714305920?nordt=true
@@ -741,6 +741,9 @@ asset_id,date,price,source,sale_type,status,outlier,url
 01e9ad35-b988-4e7b-a196-8c2ee2b64462,2024-09-15,19.41,eBay,AUCTION,ok,0,https://www.ebay.com/itm/1999-POKEMON-GERMAN-47-DIGDA-PSA-9-/135232031291?nordt=true
 01e9ad35-b988-4e7b-a196-8c2ee2b64462,2023-12-14,31.81,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/1999-Pokemon-GERMAN-Unlimited-Base-Set-Digda-Diglett-47-102-PSA-9-MINT-/115900920201?nordt=true
 01e9ad35-b988-4e7b-a196-8c2ee2b64462,2023-02-10,37.66,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/1999-Pokemon-DIGDA-47-102-Base-Set-PSA-9-/354508676415?nordt=true
+010fef82-460b-428d-8540-e791c0eb4b35,2026-11-29,875,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/117544414381?nordt=true
+010fef82-460b-428d-8540-e791c0eb4b35,2026-11-29,800,eBay,AUCTION,ok,0,https://www.ebay.com/itm/366830420579?nordt=true
+010fef82-460b-428d-8540-e791c0eb4b35,2026-11-29,612,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800952448527?nordt=true
 010fef82-460b-428d-8540-e791c0eb4b35,2026-11-02,850,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/900051883980?nordt=true
 010fef82-460b-428d-8540-e791c0eb4b35,2026-10-22,999.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/407308742689?nordt=true
 010fef82-460b-428d-8540-e791c0eb4b35,2026-10-02,720,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117429517315?nordt=true
@@ -748,9 +751,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 010fef82-460b-428d-8540-e791c0eb4b35,2026-09-13,690,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/72ffc0d6-a878-11f1-98bb-06d19b0b9c59
 010fef82-460b-428d-8540-e791c0eb4b35,2026-09-06,915,eBay,AUCTION,RELISTED,0,https://www.ebay.com/itm/287552812272?nordt=true
 010fef82-460b-428d-8540-e791c0eb4b35,2026-08-23,685,eBay,AUCTION,RELISTED,0,https://www.ebay.com/itm/287524895487?nordt=true
-010fef82-460b-428d-8540-e791c0eb4b35,2026-08-23,670,eBay,AUCTION,ok,0,https://www.ebay.com/itm/298591147051?nordt=true
-010fef82-460b-428d-8540-e791c0eb4b35,2026-07-31,950,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/298539403399?nordt=true
-010fef82-460b-428d-8540-e791c0eb4b35,2026-07-12,542,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287433884642?nordt=true
 01b10315-b9b4-4818-883a-1d40214db7eb,2023-03-13,11,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2022-Pokemon-Sword-Shield-Astral-Radiance-Reverse-Foil-118-Regidrago-PSA-9-/144976128348?nordt=true
 01b0f1b0-adf1-4b8b-b1e0-50df4d5c8c45,2026-05-17,43,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/227151961153?nordt=true
 01b0f1b0-adf1-4b8b-b1e0-50df4d5c8c45,2026-04-21,50,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/227151961153?nordt=true
