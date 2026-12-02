@@ -57,6 +57,9 @@ Definitions audited (README, "The data PokeSniper gets"):
   REMOVED          (2026-10-20) a skipped_reason ingest writes when a complete fetch of the card no
                    longer lists the sale: excluded from the clean sales like any flag, and NOT a
                    listed sale, so last_sale_status looks past it.
+  Buy Now copies   (2026-12-01) a Fanatics Collect Buy Now listing (fanaticscollect.com/buy-now/) that
+                   alt.xyz lists more than once on one day at one price is one sale: with a NOT_PAID /
+                   RELISTED copy its settled copies are dropped, else one settled copy stays.
   FLAGGED          (2026-10-28; audited from 2026-11-24) a sale Sid flagged in PokeSniper
                    (history/flagged_sales.csv): treated exactly like REMOVED. Matched on asset,
                    grade, day, price to the cent and, when both sides have a URL, the same listing
@@ -182,7 +185,7 @@ def load_sales():
                     status = "FLAGGED"
                 rows[s["grade"]].append((s["asset_id"], date.fromisoformat(s["date"][:10]), price, s["source"] or "",
                                          status, mirror_of(s["url"] or ""), s["url"] or ""))
-    return {g: _dedupe_mirrors(rows[g]) for g in GRADES}
+    return {g: _dedupe_buy_now(_dedupe_mirrors(rows[g])) for g in GRADES}
 
 
 def _dedupe_mirrors(rows):
@@ -203,6 +206,34 @@ def _dedupe_mirrors(rows):
     for v in by.values():
         v.sort(key=lambda t: (t[0], t[1], t[2], t[4]))
     return by
+
+
+BUY_NOW_RX = re.compile(r"^https?://(?:www\.)?fanaticscollect\.com/buy-now/")
+
+
+def _dedupe_buy_now(by):
+    """A Fanatics Collect Buy Now listing is one slab: its rows on one day at one price are one sale.
+    With a NOT_PAID or RELISTED row among them every settled row goes; with only settled rows one stays
+    (2026-12-01). by: asset_id -> [(date, price, source, flagged, url)], returned in the same order."""
+    out = {}
+    for aid, v in by.items():
+        seen, unpaid = defaultdict(int), set()
+        for sd, price, _, flagged, url in v:
+            if BUY_NOW_RX.match(url) and flagged in ("NOT_PAID", "RELISTED"):
+                unpaid.add((sd, price, url))
+        keep = []
+        for t in v:
+            sd, price, _, flagged, url = t
+            if BUY_NOW_RX.match(url) and flagged == "":
+                k = (sd, price, url)
+                if k in unpaid:
+                    continue
+                seen[k] += 1
+                if seen[k] > 1:
+                    continue
+            keep.append(t)
+        out[aid] = keep
+    return out
 
 
 def clean_sales(sales):

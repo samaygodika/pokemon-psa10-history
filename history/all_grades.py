@@ -35,7 +35,7 @@ any other. This step reads both and writes:
                                       holds for the card at that grade (its ladder grades are fetched on
                                       the weekly full run; the nightly carries such dormant cards)
       sales_total                     clean sales at the grade (after alt.xyz's own flags, the PWCC
-                                      mirror rule and the outlier filter, exactly as cards.csv)
+                                      mirror and Buy Now copy rules and the outlier filter, exactly as cards.csv)
       last_sale_price/date/source     the newest settled sale alt.xyz lists at the grade
       last_sale_status                completed / pending / unpaid / relisted (cards.csv's rule)
       last_sale_newer_price/date      the newer not-completed sale behind a status that is not completed
@@ -54,8 +54,8 @@ any other. This step reads both and writes:
                                  within a card and grade: asset_id, grade, date, price, source, sale_type,
                                  status (ok, or alt.xyz's RELISTED / NOT_PAID / PENDING, or REMOVED),
                                  outlier (1 = an ok sale the filter holds back), url (eBay item links
-                                 + ?nordt=true, like recent_sales/). PWCC mirror copies dropped, like
-                                 recent_sales/.
+                                 + ?nordt=true, like recent_sales/). PWCC mirror copies and Fanatics Buy
+                                 Now copies (metrics.drop_buy_now_twins) dropped, like recent_sales/.
   latest/all_grades/summary.json cards, grade rows, sales, pops_date range, generated_at.
 
 The pop history itself stays in history/grade_pops.csv (committed, one row per card and night).

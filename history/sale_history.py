@@ -9,7 +9,8 @@ our filter holds back, marked, rather than left out as in latest/clean_sales/).
 
 What it holds. One row per sale in the store at PSA 1, 1.5, ... 9, 10 (POP_GRADES without Authentic):
 every status, so not paid / relisted / pending / listing-price / REMOVED / FLAGGED sales are in with
-their `status`; the second copy of a PWCC lot listed under both PWCC hosts is left out, as everywhere.
+their `status`; the second copy of a PWCC lot listed under both PWCC hosts, and the "ok" copies of a
+Fanatics Buy Now sale alt.xyz listed twice (metrics.drop_buy_now_twins, 2026-12-01), are left out, as everywhere.
 Columns (all_grades/sales.csv's, with a different `outlier`):
 
     asset_id, grade (10.0, 9.0, 8.5 ...), date, price, source, sale_type, status, outlier, url
@@ -75,7 +76,7 @@ def log(msg):
 
 def card_rows(aid, grade, raw, clean, held_high):
     """The rows of one card at one grade. raw = clean_grade's raw sales (date, price, source, sale_type,
-    status, url), PWCC mirror copies already out; clean = the accepted sales; held_high = the completed
+    status, url), PWCC mirror copies and Buy Now twins already out; clean = the accepted sales; held_high = the completed
     sales still held back above the band. A held sale that is not a held high is a held low."""
     clean_keys = {(t[0], t[1]) for t in clean}
     high_keys = {(t[0], t[1]) for t in held_high}

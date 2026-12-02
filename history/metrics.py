@@ -13,7 +13,13 @@ never as 0.
   mirror copies        = a PWCC lot listed under both fanaticscollect.com and
                          pwccmarketplace.com (same asset, date, price) counts
                          once, everywhere below including recent_sales/.
-  outlier sales        = alt.xyz already flags RELISTED / NOT_PAID rows (kept
+  Buy Now copies       = a Fanatics Collect Buy Now listing alt.xyz recorded twice
+                         on one day at one price (Dec 2025 - Apr 2026): when a
+                         copy is NOT_PAID / RELISTED the "ok" copy goes too (the
+                         sale did not complete); when both are "ok" one stays.
+                         Everywhere below, like mirror copies (2026-12-01,
+                         drop_buy_now_twins).
+  outlier sales       = alt.xyz already flags RELISTED / NOT_PAID rows (kept
                          out here via skipped_reason). On top of that, a sale
                          below 1/4x or above 6x the running median of the
                          card's last 12 accepted sales (past year) is held
@@ -497,6 +503,43 @@ def drop_mirror_copies(rows):
     return [r for i, r in enumerate(rows) if i not in drop], len(drop)
 
 
+BUY_NOW_UNPAID = ("NOT_PAID", "RELISTED")   # a not-paid copy of a Buy Now sale makes its "ok" twin a copy too (2026-12-01)
+
+
+def is_fanatics_buy_now(url):
+    """A Fanatics Collect Buy Now listing URL (fanaticscollect.com/buy-now/<id>): one slab per listing."""
+    p = urlparse(url)
+    return (p.hostname or "").removeprefix("www.") == "fanaticscollect.com" and p.path.startswith("/buy-now/")
+
+
+def drop_buy_now_twins(rows):
+    """alt.xyz recorded many Fanatics Collect Buy Now sales twice from Dec 2025 to early Apr 2026: the same
+    listing URL, day and price under two transaction ids (PR #1, 2026-11-25). A Buy Now listing is one
+    slab, so such a group is one sale. When one copy is NOT_PAID (or RELISTED) the sale did not complete
+    and the "ok" copies go (~1,050 PSA 10 / 9 sales, up to $100,000; none outside that window); when every copy is "ok" one
+    stays (~315, all but one in Dec 2025 - Feb 2026). Copies on different days or at different prices
+    stay: those can be a real resale. rows: clean_grade's (date, price, source, sale_type, status, url).
+    Returns (kept, n_unpaid_twins, n_duplicates)."""
+    groups = defaultdict(list)
+    for i, r in enumerate(rows):
+        if is_fanatics_buy_now(r[-1]):
+            groups[(r[0], r[1], r[-1])].append(i)
+    drop, unpaid, dupes = set(), 0, 0
+    for idx in groups.values():
+        ok = [i for i in idx if rows[i][4] == "ok"]
+        if not ok or len(idx) < 2:
+            continue
+        if any(rows[i][4] in BUY_NOW_UNPAID for i in idx):
+            drop.update(ok)
+            unpaid += len(ok)
+        elif len(ok) > 1:
+            drop.update(ok[1:])
+            dupes += len(ok) - 1
+    if not drop:
+        return rows, 0, 0
+    return [r for i, r in enumerate(rows) if i not in drop], unpaid, dupes
+
+
 def load_sales(store):
     """{grade: (by_asset, n, outliers, raw, held_high, single_high)} for each of GRADES, one
     pass over the history. by_asset = {asset_id: [(date, price, source), ...] ascending}
@@ -534,15 +577,18 @@ def load_sales(store):
 
 def clean_grade(grade, raw):
     by_asset = defaultdict(list)
-    n = mirrors = 0
+    n = mirrors = twins = dupes = 0
     for aid in list(raw):
         raw[aid], dropped = drop_mirror_copies(raw[aid])
         mirrors += dropped
+        raw[aid], t, dd = drop_buy_now_twins(raw[aid])
+        twins, dupes = twins + t, dupes + dd
         for dt_, price, source, _, status, url in raw[aid]:
             if status == "ok":
                 by_asset[aid].append((dt_, price, source, url))
                 n += 1
-    print(f"  PSA {grade}: {mirrors} PWCC mirror copies dropped", file=sys.stderr)
+    print(f"  PSA {grade}: {mirrors} PWCC mirror copies dropped, Fanatics Buy Now copies: {twins} unpaid twin(s) "
+          f"and {dupes} duplicate(s) dropped", file=sys.stderr)
     outliers, held_high, single_high = {}, {}, {}
     for aid, v in by_asset.items():
         v.sort()
