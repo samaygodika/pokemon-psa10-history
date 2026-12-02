@@ -1,22 +1,22 @@
 {
   "data_date": "2026-12-01",
-  "generated_at": "2026-12-02T04:46:34+00:00",
+  "generated_at": "2026-12-02T07:52:57+00:00",
   "daily_files": 80,
   "first_daily": "2026-09-11",
   "assets": 71839,
-  "psa10_sales": 3454701,
-  "outliers_excluded": 7516,
-  "series_rows": 1237352,
-  "recent_sales_rows": 273048,
-  "psa9_sales": 2254861,
-  "psa9_recent_sales_rows": 263452,
+  "psa10_sales": 3453861,
+  "outliers_excluded": 7512,
+  "series_rows": 1237222,
+  "recent_sales_rows": 273022,
+  "psa9_sales": 2254337,
+  "psa9_recent_sales_rows": 263449,
   "clean_sales_months": 95,
-  "clean_sales": 5695213,
+  "clean_sales": 5693858,
   "rows_with_psa9_last_sale": 38283,
   "rows_unconfirmed_last_sale": 1359,
-  "rows_chg_counts_held_high": 1462,
-  "rows_psa9_chg_counts_held_high": 810,
-  "rows_single_last_sale": 1176,
+  "rows_chg_counts_held_high": 1461,
+  "rows_psa9_chg_counts_held_high": 809,
+  "rows_single_last_sale": 1177,
   "rows_dropped_unlisted": 64,
   "rows_psa9_single_last_sale": 392,
   "last_sale_status_counts": {
@@ -46,27 +46,27 @@
     "unavailable": 93
   },
   "rows_listings_checked": 71839,
-  "rows_with_live_auction": 5335,
-  "rows_with_bin_listing": 21345,
-  "rows_bin_ebay_verified": 18272,
-  "rows_psa9_bin_ebay_verified": 10803,
-  "rows_bin_suspect": 2962,
-  "rows_psa9_bin_suspect": 1228,
-  "rows_bin_first_seen_known": 21345,
-  "rows_next_auction_bid_suspect": 28,
-  "rows_psa9_bin_first_seen_known": 13263,
-  "rows_psa9_next_auction_bid_suspect": 32,
-  "rows_psa9_listings_checked": 36616,
-  "rows_with_psa9_live_auction": 3729,
-  "rows_with_psa9_bin_listing": 13263,
+  "rows_with_live_auction": 5267,
+  "rows_with_bin_listing": 21368,
+  "rows_bin_ebay_verified": 18054,
+  "rows_psa9_bin_ebay_verified": 10694,
+  "rows_bin_suspect": 2963,
+  "rows_psa9_bin_suspect": 1226,
+  "rows_bin_first_seen_known": 21368,
+  "rows_next_auction_bid_suspect": 25,
+  "rows_psa9_bin_first_seen_known": 13294,
+  "rows_psa9_next_auction_bid_suspect": 34,
+  "rows_psa9_listings_checked": 36618,
+  "rows_with_psa9_live_auction": 3584,
+  "rows_with_psa9_bin_listing": 13294,
   "live_auctions": {
-    "10": 14784,
-    "9": 7096
+    "10": 14846,
+    "9": 6894
   },
-  "live_auctions_bid_suspect": 99,
+  "live_auctions_bid_suspect": 101,
   "rows_with": {
     "price_chg_30d_pct": 13888,
-    "price_chg_90d_pct": 20795,
+    "price_chg_90d_pct": 20794,
     "price_chg_1y_pct": 19890,
     "mkt_cap_chg_30d_pct": 13677,
     "psa9_price_chg_30d_pct": 12458,
@@ -190,8 +190,8 @@
   },
   "files": {
     "cards.csv": {
-      "sha256": "4e0fc324a42bba7201ccd7909cdbe539d321e444b22962a6dce218ba0beb1fc7",
-      "bytes": 48799949,
+      "sha256": "05bb3f3b3ccfa7045e673aeb288ec1b85f3d8895277e1646f312606c07e24a0d",
+      "bytes": 48776106,
       "rows": 71839
     },
     "characters.csv": {
@@ -235,22 +235,22 @@
       "rows": 2365
     },
     "live_auctions.csv": {
-      "sha256": "0e81c4db66d794bddeef413d6540e0c5a85a44f50389055fbba1d81abaf4a274",
-      "bytes": 3560575,
-      "rows": 21880
+      "sha256": "b399a7e0820036c529478092747ac423606ca5cfe79ed471432b68ecbd5e1407",
+      "bytes": 3542642,
+      "rows": 21740
     },
     "series/manifest.json": {
-      "sha256": "0fb51bfecb9947171a503e8b29a2e84d0519f12c8ac985860040f7d73591d5fc",
+      "sha256": "87c11c63fd007c5ac3aa71f9e9bd656c6b23ce0c72f31fca281ba95892f4a73f",
       "bytes": 33908,
       "entries": 256
     },
     "recent_sales/manifest.json": {
-      "sha256": "ea121e91764a8c566b314e97b114f6e7de68c1f34e9d574afef57708ff160280",
+      "sha256": "7ba58e4281986e5257a1e94e80f432033605de8d1186222098333b03bf9213ac",
       "bytes": 33856,
       "entries": 256
     },
     "recent_sales_psa9/manifest.json": {
-      "sha256": "b9bda27c155e22624eb924f67889ef2f72fca72be802d4ebe619b162ac342c34",
+      "sha256": "baac1f2e1d4294e82665f884dc4e04b14ad7fba8f45e1c615d5a79e38938e965",
       "bytes": 33828,
       "entries": 256
     },
@@ -265,7 +265,7 @@
       "entries": 256
     },
     "clean_sales/manifest.json": {
-      "sha256": "f6e4bc7fd36393e2de7f188d804890abfc6d8b62a4c8d4a0d5587f0e7fe02b26",
+      "sha256": "917c6a8a28b1bf15f3c6bc00017dd6906fe87cc1f706c5fa39218f52bf0a95fa",
       "bytes": 13230,
       "entries": 95
     }
