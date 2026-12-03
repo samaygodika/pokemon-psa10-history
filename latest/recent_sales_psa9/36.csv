@@ -49,6 +49,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 3626d597-9189-4bba-a2b3-fc03784636e7,2026-10-08,6999,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/117454245673?nordt=true
 3626d597-9189-4bba-a2b3-fc03784636e7,2026-09-30,4500,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/90f08a44-d1c3-4a68-b8d1-1e8f43c62d6b
 3626d597-9189-4bba-a2b3-fc03784636e7,2026-09-30,4119.99,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800706337573?nordt=true
+3634c4c5-9fd2-40ea-9cfc-030907511e56,2026-12-02,49.99,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/154780995100?nordt=true
 3634c4c5-9fd2-40ea-9cfc-030907511e56,2026-11-29,55,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/960253965340?nordt=true
 3634c4c5-9fd2-40ea-9cfc-030907511e56,2026-11-29,45,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/267858135985?nordt=true
 3634c4c5-9fd2-40ea-9cfc-030907511e56,2026-11-29,41,eBay,AUCTION,ok,0,https://www.ebay.com/itm/900103287308?nordt=true
@@ -58,7 +59,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 3634c4c5-9fd2-40ea-9cfc-030907511e56,2026-11-22,26,eBay,AUCTION,ok,0,https://www.ebay.com/itm/960189664006?nordt=true
 3634c4c5-9fd2-40ea-9cfc-030907511e56,2026-11-21,49.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/206706020672?nordt=true
 3634c4c5-9fd2-40ea-9cfc-030907511e56,2026-11-21,45,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/267691104129?nordt=true
-3634c4c5-9fd2-40ea-9cfc-030907511e56,2026-11-20,69,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/900105606938?nordt=true
 36b4f518-493b-4ac5-82ed-02a8a0a829fa,2026-11-17,395,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/880127582484?nordt=true
 36b4f518-493b-4ac5-82ed-02a8a0a829fa,2026-11-15,312,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/5557a548-d3cb-11f1-bff4-0a58a9feac02
 36b4f518-493b-4ac5-82ed-02a8a0a829fa,2026-10-12,418.28,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/128130333584?nordt=true
@@ -99,7 +99,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 36bd0874-c3c4-4c87-a554-7b65a807e661,2026-11-22,1675,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287730341362?nordt=true
 36bd0874-c3c4-4c87-a554-7b65a807e661,2026-11-15,2190,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/d9215692-d882-11f1-b7ab-0a58a9feac02
 36bd0874-c3c4-4c87-a554-7b65a807e661,2026-11-15,2160,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/35e7122c-dc93-11f1-a9c6-06ffc1459ee1
-36bd0874-c3c4-4c87-a554-7b65a807e661,2026-11-08,2350,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287692903045?nordt=true
+36bd0874-c3c4-4c87-a554-7b65a807e661,2026-11-08,2350,eBay,AUCTION,RELISTED,0,https://www.ebay.com/itm/287692903045?nordt=true
 36bd0874-c3c4-4c87-a554-7b65a807e661,2026-11-08,1950,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/a64e09d6-cdec-11f1-97d6-0a58a9feac02
 36bd0874-c3c4-4c87-a554-7b65a807e661,2026-11-01,3000,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/0d3195c4-d224-11f1-8d7d-0a58a9feac02
 36bd0874-c3c4-4c87-a554-7b65a807e661,2026-08-27,2500,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/298619460792?nordt=true
@@ -395,6 +395,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 36676e80-6c04-4710-b55f-ccbbbb28b923,2022-07-10,34.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/2001-Pokemon-Butterfree-Pokemon-Neo-Discovery-Non-Holo-PSA-9-Mint-/134069126130?nordt=true
 36676e80-6c04-4710-b55f-ccbbbb28b923,2022-04-21,21,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pokemon-TCG-Butterfree-Neo-Discovery-19-Regular-Unlimited-Rare-PSA-9-MINT-/265644857738?nordt=true
 36676e80-6c04-4710-b55f-ccbbbb28b923,2021-12-12,22.72,eBay,AUCTION,ok,0,https://www.ebay.com/itm/PSA-9-MINT-Pokemon-Unlimited-Neo-Discovery-Butterfree-Non-Holo-Rare-19-75-/175051625008?nordt=true
+364b0e98-86e8-4238-acb3-78d016bec1f5,2026-12-01,28,eBay,AUCTION,ok,0,https://www.ebay.com/itm/168885364960?nordt=true
 364b0e98-86e8-4238-acb3-78d016bec1f5,2026-10-12,40,eBay,AUCTION,ok,0,https://www.ebay.com/itm/860013267682?nordt=true
 364b0e98-86e8-4238-acb3-78d016bec1f5,2026-09-10,49.99,eBay,AUCTION,NOT_PAID,0,https://www.ebay.com/itm/298640664220?nordt=true
 364b0e98-86e8-4238-acb3-78d016bec1f5,2026-08-22,12.72,eBay,AUCTION,ok,0,https://www.ebay.com/itm/206491869658?nordt=true
@@ -404,7 +405,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 364b0e98-86e8-4238-acb3-78d016bec1f5,2026-02-26,14,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/185758196599?nordt=true
 364b0e98-86e8-4238-acb3-78d016bec1f5,2025-02-27,11.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2020-Pokemon-SWSH-Vivid-Voltage-030-Vaporeon-Revese-Foil-PSA-9-MINT-/365411566122?nordt=true
 364b0e98-86e8-4238-acb3-78d016bec1f5,2025-02-04,9.51,eBay,AUCTION,RELISTED,0,https://www.ebay.com/itm/2020-Pokemon-SWSH-Vivid-Voltage-030-Vaporeon-Revese-Foil-PSA-9-MINT-/365368434659?nordt=true
-364b0e98-86e8-4238-acb3-78d016bec1f5,2024-07-12,8,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/Vaporeon-Reverse-Holo-Rare-030-PSA-MINT-9-2020-Vivid-Voltage-Pokemon-TCG-/276540326543?nordt=true
 3611b033-a019-4521-aec6-20fb6482be0d,2026-09-27,41.13,eBay,AUCTION,ok,0,https://www.ebay.com/itm/298674827032?nordt=true
 3611b033-a019-4521-aec6-20fb6482be0d,2026-09-27,25,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/166599312505?nordt=true
 3611b033-a019-4521-aec6-20fb6482be0d,2026-05-07,21.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/353707379164?nordt=true
@@ -803,6 +803,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 36524358-c098-462d-ab07-b8690f0e2ee9,2026-10-28,48,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/739791c0-8c03-47f9-8755-8436cae19b86
 36524358-c098-462d-ab07-b8690f0e2ee9,2025-08-16,39.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/317149709959?nordt=true
 36524358-c098-462d-ab07-b8690f0e2ee9,2023-10-16,12.3,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2018-Pokemon-Jpn-Sun-Moon-Forbidden-Light-097-FA-Yveltal-Gx-PSA-9-/386182597743?nordt=true
+366308b5-f90c-40ba-964e-073b103c9780,2026-12-01,19.5,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/366751173077?nordt=true
 366308b5-f90c-40ba-964e-073b103c9780,2026-11-30,18.61,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/206726094011?nordt=true
 366308b5-f90c-40ba-964e-073b103c9780,2026-11-30,10.05,eBay,AUCTION,ok,0,https://www.ebay.com/itm/267853097764?nordt=true
 366308b5-f90c-40ba-964e-073b103c9780,2026-11-30,9.73,eBay,AUCTION,ok,0,https://www.ebay.com/itm/267853100783?nordt=true
@@ -812,7 +813,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 366308b5-f90c-40ba-964e-073b103c9780,2026-11-26,29.95,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/307267446740?nordt=true
 366308b5-f90c-40ba-964e-073b103c9780,2026-11-25,19,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/43f76b66-49d7-4c5b-ac17-b17b64cb13b0
 366308b5-f90c-40ba-964e-073b103c9780,2026-11-24,16.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800930751650?nordt=true
-366308b5-f90c-40ba-964e-073b103c9780,2026-11-23,24.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/407318424312?nordt=true
 36fd0e24-ad20-4623-ba28-d4637dda8459,2024-04-25,22.47,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/2009-Pokemon-Platinum-Supreme-Victors-28-Exploud-Reverse-Holo-PSA-9-Card-Mint-/154871134611?nordt=true
 36fd0e24-ad20-4623-ba28-d4637dda8459,2023-11-25,20.52,eBay,AUCTION,RELISTED,0,https://www.ebay.com/itm/PSA-9-Exploud-28-Supreme-Victors-Reverse-Holo-Rare-Pokemon-Card-MINT-/186171401450?nordt=true
 3644073a-c268-4257-b04d-7292f07bb7d0,2026-11-26,22.46,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/407075866196?nordt=true
