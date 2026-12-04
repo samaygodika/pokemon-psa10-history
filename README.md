@@ -141,9 +141,10 @@ last column `pops_by_grade`), the sales land in the store like any other, and:
   `history/assets.csv`, plus any card that ever had a `grade_pops.csv` row, less the records alt.xyz
   no longer indexes, by `cards.csv`'s 14-day rule, 2026-10-22): identity (`asset_id`,
   `card_name`, `year`, `set`, `card_number`, `subject`, `variety`), `grading_company`, `grade`
-  (`1.0` … `10.0`), `pop`, `pop_date` (0 = alt.xyz's pop table lists no copies at the grade;
+  (`1.0` … `10.0`), `pop`, `pop_date` (0 = alt.xyz's pop table lists the grade with no copies;
   **blank = the pop table has no PSA rows for the record at all**, 60 of the 161 on 2026-10-21,
-  foreign-language and deck-reprint records: unknown, never zero), `pop_30d_ago`, `pop_chg_30d`
+  foreign-language and deck-reprint records, **or has a gap below its highest grade and does not
+  list this one** (since 2026-12-04; it was 0 before): unknown, never zero), `pop_30d_ago`, `pop_chg_30d`
   (blank until there are 30 days of pops), `scraped_date` (the night the card was asked at every
   grade: a row with a `scraped_date` and no sale columns means collected, none sold; blank
   together with the pop, and the sale columns then show what the store holds for the card at that
@@ -204,8 +205,14 @@ goes back to the old requests. What changes where:
   row per card and grade that has
   copies (`pop` > 0) or any sale in the store; a grade with neither (pop a real 0 or unknown, and
   nothing ever sold) has no row. Cards with no PSA pop rows show a blank `pop` (unknown) on the
-  rows their sales give them. `pop_30d_ago` fills once the daily files hold 30 days of
-  `pops_by_grade`. A Gold Star's rows equal its `all_grades/grades.csv` rows.
+  rows their sales give them. So do grades a partial pop table leaves out (2026-12-04, Sid's
+  question). alt.xyz's table runs from PSA 1 up to the highest grade with copies, zeros included,
+  and stops there: a grade above that top is a real 0 (4,029 tables lack only PSA 10, and of the
+  5,232 without a PSA 10 row 26 have any PSA 10 sale), and a missing Authentic row is 0. But about
+  500 tables have a gap below their top, e.g. 1st Edition Base Set Holo Alakazam lists only PSA 8
+  and 9 but has 47 PSA 7 sales; every grade such a table does not list is blank. Until then every
+  missing grade read 0, which put 118 rows with sales at pop 0.
+  `pop_30d_ago` fills once the daily files hold 30 days of `pops_by_grade`. A Gold Star's rows equal its `all_grades/grades.csv` rows.
 - **`latest/recent_sales_grades/<xx>.csv`** (new, sharded, `manifest.json`): the last 10 sales
   per card and grade 1–8.5 (~518k rows, ~75 MB projected), newest first, flagged and held-back ones included, with
   `all_grades/sales.csv`'s columns (`asset_id`, `grade`, `date`, `price`, `source`, `sale_type`,

@@ -184,11 +184,12 @@ def test_ingest_and_build():
 
         summary = all_grades.build_every_card(store, latest, today=date(2026, 11, 22))
         rows = {(r["asset_id"], r["grade"]): r for p in (latest / "grades").glob("*.csv") for r in _read(p)}
-        # P at 8 (pop 7, sales); R at 8 (pop 4, a sale) and 7 (no pop row = 0, but a sale); nothing for Q / S, no 9 / 10
+        # P at 8 (pop 7, sales); R at 8 (pop 4, a sale) and 7 (not in R's pop table: unknown, blank since 2026-12-04, but a
+        # sale); nothing for Q / S, no 9 / 10
         assert sorted(rows) == sorted([(P, "8.0"), (R, "7.0"), (R, "8.0")]), sorted(rows)
         p8 = rows[(P, "8.0")]
         assert (p8["pop"], p8["pop_date"], p8["sales_total"], p8["last_sale_price"], p8["last_sale_date"]) == ("7", "2026-11-22", "2", "20", "2026-11-18"), p8
-        assert rows[(R, "7.0")]["pop"] == "0" and rows[(R, "7.0")]["sales_total"] == "1"
+        assert rows[(R, "7.0")]["pop"] == "" and rows[(R, "7.0")]["sales_total"] == "1"
         assert sorted(p.name for p in (latest / "grades").glob("*.csv")) == ["00.csv", "11.csv"], "sharded by asset_id[:2]"
         recent = [r for p in (latest / "recent_sales_grades").glob("*.csv") for r in _read(p)]
         assert sorted((r["asset_id"], r["grade"], r["price"], r["status"]) for r in recent) == sorted(

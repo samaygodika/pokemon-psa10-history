@@ -21,7 +21,11 @@ any other. This step reads both and writes:
       asset_id, card_name, year, set, card_number, subject, variety   identity (history/assets.csv)
       grading_company, grade          PSA, "1.0" .. "10.0"
       pop, pop_date                   the pop at that grade from the newest grade_pops row, and its day.
-                                      0 = alt.xyz's pop table lists no copies at the grade (a real zero).
+                                      0 = a real zero: alt.xyz's pop table lists the grade with no copies, or
+                                      the table is complete up to its highest grade and this one is above it
+                                      (the table stops there). Blank also when the table has a gap below its
+                                      top and this grade is one it does not list (~500 records; 0 until
+                                      2026-12-04, ingest.grade_pops_row): unknown.
                                       BLANK = alt.xyz's pop table has no PSA rows for the record at all
                                       (60 of 161 Gold Star records on 2026-10-21, foreign-language and
                                       deck-reprint records): the scraper then writes no pops_by_grade,

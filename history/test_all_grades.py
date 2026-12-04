@@ -99,8 +99,16 @@ def test_ingest_grade_pops():
         assert n == 2
         rows = {(r["data_date"], r["asset_id"]): r for r in ingest.read_csv(store / "grade_pops.csv")}
         a = rows[("2026-10-21", A)]
-        assert (a["pop_0"], a["pop_1"], a["pop_1_5"], a["pop_8_5"], a["pop_9"], a["pop_10"], a["pop_total"]) == ("30", "912", "0", "40", "554", "98", "1634")
-        assert rows[("2026-10-21", E)]["pop_10"] == "1" and rows[("2026-10-21", E)]["pop_1"] == "0"
+        assert (a["pop_0"], a["pop_1"], a["pop_1_5"], a["pop_8_5"], a["pop_9"], a["pop_10"], a["pop_total"]) == ("30", "912", "", "40", "554", "98", "1634")
+        # a grade the pop table does not list is unknown (blank), not 0 (2026-12-04: partial tables)
+        assert rows[("2026-10-21", E)]["pop_10"] == "1" and rows[("2026-10-21", E)]["pop_1"] == ""
+        # a COMPLETE table (every grade from 1 up to its top listed) stops at its highest grade with copies: above it,
+        # and a missing Authentic row, are real zeros; a table with a gap below its top leaves every missing grade blank
+        ladder_to_9 = " ".join(f"{n / 2:.1f}:{n}" for n in range(2, 19))
+        full = ingest.grade_pops_row({"asset_id": A, "pops_by_grade": ladder_to_9}, "2026-12-04")
+        assert (full["pop_1"], full["pop_9"], full["pop_10"], full["pop_0"]) == (2, 18, 0, 0), full
+        gap = ingest.grade_pops_row({"asset_id": A, "pops_by_grade": "8.0:279 9.0:510"}, "2026-12-04")
+        assert (gap["pop_7"], gap["pop_10"], gap["pop_0"], gap["pop_8"]) == ("", "", "", 279), gap
         # a later scrape of the same day replaces, an earlier one does not; another day is kept
         ingest.ingest_grade_pops([card(A, "10.0:99", scraped_at="2026-10-21T06:00:00+00:00")], store, "2026-10-21")
         ingest.ingest_grade_pops([card(A, "10.0:1", scraped_at="2026-10-21T01:00:00+00:00")], store, "2026-10-21")
@@ -147,7 +155,7 @@ def test_build():
         (store / "daily" / "2026-09-11.csv").write_text(f"asset_id\n{G}\n{F}\n")
         (store / "daily" / "2026-10-21.csv").write_text(f"asset_id\n{F}\n")
         ingest.ingest_grade_pops([card(A, "0.0:30 1.0:912 7.0:573 9.0:554 10.0:98", scraped_at="2026-09-20T05:00:00+00:00")], store, "2026-09-20")
-        ingest.ingest_grade_pops([card(A, "0.0:30 1.0:915 7.0:580 9.0:554 10.0:98")], store, "2026-10-21")
+        ingest.ingest_grade_pops([card(A, "0.0:30 1.0:915 2.0:0 7.0:580 9.0:554 10.0:98")], store, "2026-10-21")
         ingest.write_csv_atomic(store / "sales" / "2026-10.csv", ingest.SALE_COLS, [
             sale(A, "7.0", "2026-10-01", 20000), sale(A, "7.0", "2026-10-05", 21000), sale(A, "7.0", "2026-10-08", 26100, source="Alt"),
             sale(A, "7.0", "2026-10-10", 19500), sale(A, "7.0", "2026-10-18", 20000),
@@ -183,6 +191,8 @@ def test_build():
         r1, r2, r10 = rows["1.0"], rows["2.0"], rows["10.0"]
         assert (r1["pop"], r1["sales_total"], r1["last_sale_price"], r1["median_last_3"]) == ("915", "1", "3000", "3000"), r1
         assert (r2["pop"], r2["sales_total"], r2["last_sale_price"], r2["scraped_date"]) == ("0", "0", "", "2026-10-21"), "pop 0 and no sales: still a row"
+        # 2.0 is in the pop table as 0 (a real zero); 3.0 is not in it at all (a partial table): unknown, blank
+        assert (rows["3.0"]["pop"], rows["3.0"]["pop_30d_ago"], rows["3.0"]["pop_chg_30d"], rows["3.0"]["scraped_date"]) == ("", "", "", "2026-10-21"), rows["3.0"]
         assert (r10["pop"], r10["sales_total"], r10["last_sale_price"]) == ("98", "1", "150000")
         sales = list(csv.DictReader(open(out / "sales.csv")))
         assert [s["grade"] for s in sales] == ["1.0"] + ["7.0"] * 7 + ["9.0", "10.0", "4.0", "7.0"]

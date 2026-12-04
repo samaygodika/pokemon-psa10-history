@@ -62,7 +62,8 @@ Store layout (all plain CSV, all append/merge-friendly so git diffs stay small):
                                   all_grades_scope.py): data_date, asset_id, grading_company,
                                   pop_0 (alt.xyz's "0.0" row: Authentic / altered), pop_1,
                                   pop_1_5, ... pop_9, pop_10, pop_total, scraped_at, parsed
-                                  from cards.csv's pops_by_grade. Append-only across days;
+                                  from cards.csv's pops_by_grade (a grade the pop table does not
+                                  list is blank, unknown, since 2026-12-04; 0 before). Append-only across days;
                                   the same (day, asset) is merged, newest scraped_at wins.
                                   Committed (a few hundred rows a night). history/all_grades.py
                                   reads it for latest/all_grades/grades.csv. Since every card
@@ -354,16 +355,22 @@ def pop_col(grade):
 def grade_pops_row(r, day):
     """A history/grade_pops.csv row from a cards.csv row whose pops_by_grade is set ("0.0:30 1.0:912 ...
     10.0:98", alt_scraper.py pops_by_grade), or None when it is blank (not an all-grades card, or the pop
-    table has no rows for the company: unknown, never zero). Grades of the ladder the string lacks are
-    0 (the pop table lists only grades with copies); a key outside the ladder counts in pop_total only."""
+    table has no rows for the company: unknown, never zero). A grade the string lacks (2026-12-04):
+      - COMPLETE table (every ladder grade from 1 up to its highest listed grade is listed, zeros
+        included): a ladder grade above that top is 0, and a missing Authentic (0.0) row is 0. alt.xyz's
+        table runs from PSA 1 up to the highest grade with copies and stops: on 2026-12-04 4,029 tables
+        lacked only PSA 10 and 712 lacked exactly 8.5 / 9 / 10, and of the 5,232 without a PSA 10 row 26
+        had any PSA 10 sale. Authentic is listed only when it has copies (6,478 cards).
+      - a table with a GAP below its top (about 500 cards, e.g. 1st Edition Base Set Holo Alakazam lists
+        only PSA 8 and 9 while it has 47 PSA 7 sales): every grade it does not list is BLANK, unknown.
+    Until 2026-12-04 every missing grade was 0, which showed 118 latest/grades/ rows with sales at pop 0.
+    A key outside the ladder counts in pop_total only."""
     text = (r.get("pops_by_grade") or "").strip()
     if not text:
         return None
     row = {"data_date": day, "asset_id": r["asset_id"], "grading_company": r.get("grading_company") or "PSA",
            "scraped_at": r.get("scraped_at") or ""}
-    for g in POP_GRADES:
-        row[pop_col(g)] = 0
-    total = 0
+    listed, total = {}, 0
     for part in text.split():
         g, _, n = part.partition(":")
         n = to_int(n)
@@ -371,7 +378,13 @@ def grade_pops_row(r, day):
             continue
         total += n
         if g in POP_GRADES:
-            row[pop_col(g)] = n
+            listed[g] = n
+    ladder = [g for g in POP_GRADES if g != "0.0"]
+    on_ladder = [g for g in ladder if g in listed]
+    top = max(float(g) for g in on_ladder) if on_ladder else None
+    complete = top is not None and all(g in listed for g in ladder if float(g) <= top)
+    for g in POP_GRADES:
+        row[pop_col(g)] = listed[g] if g in listed else (0 if complete and (g == "0.0" or float(g) > top) else "")
     row["pop_total"] = total
     return row
 
