@@ -194,7 +194,7 @@ def test_ingest_and_build():
         assert sorted((r["asset_id"], r["grade"], r["price"], r["status"]) for r in recent) == sorted(
             [(P, "8.0", "20", "ok"), (P, "8.0", "18", "ok"), (P, "8.0", "1", "RELISTED"), (R, "8.0", "30", "ok"), (R, "7.0", "12", "ok")])
         man = json.load(open(latest / "grades" / "manifest.json"))
-        assert set(man["shards"]) == {"00", "11"} and man["columns"] == all_grades.EVERY_COLS
+        assert set(man["shards"]) == {"00", "11"} and man["columns"] == all_grades.EVERY_COLS + all_grades.EVERY_LIVE_COLS
         assert "card_name" not in man["columns"] and {"asset_id", "grade", "pop", "scraped_date", "cap_price"} <= set(man["columns"])
         assert (summary["cards"], summary["grade_rows"], summary["recent_sales_rows"]) == (2, 3, 5), summary
 

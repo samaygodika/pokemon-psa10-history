@@ -17,7 +17,8 @@
 #   3b. gate          -> nightly/run_stats.py gate: STOP (no pulls, no ingest, no commit) when fewer than
 #                        NIGHTLY_MIN_SCRAPED_PCT (90) % of the scope came back or more than
 #                        NIGHTLY_MAX_LISTINGS_FAILED_PCT (20) % of the live-listings checks failed (2026-10-17)
-#   3c. Alt + Fanatics -> alt_listings.csv, fanatics_listings.csv (bulk pulls; a failed pull keeps the last good rows)
+#   3c. Alt + Fanatics + every listing at PSA 1-8.5 -> alt_listings.csv, fanatics_listings.csv, grade_listings.csv
+#       (bulk pulls; a failed pull keeps the last good rows)
 #   4. ingest         -> history/assets.csv, history/daily/<date>.csv, history/sales/<month>.csv, history/live_listings.csv,
 #                        history/last_run.json (the run's run_stats.json: what was asked, what came back, what failed)
 #                        (daily/ and sales/ are the store: pulled from the release just before this step, pushed by
@@ -50,7 +51,8 @@
 # Every dated snapshot is kept locally on purpose (cheap, and lets a bad ingest
 # be redone), prune old ones by hand if disk gets tight.
 #
-# Env knobs: NIGHTLY_FANATICS_BUDGET (max requests for the direct Fanatics Collect Buy Now pull; empty =
+# Env knobs: NIGHTLY_GRADE_LISTINGS (1 = the bulk pull of every listing at PSA 1-8.5, the default since
+# 2026-12-04; 0 = off), NIGHTLY_FANATICS_BUDGET (max requests for the direct Fanatics Collect Buy Now pull; empty =
 # off), NIGHTLY_MIN_SCRAPED_PCT (90) and NIGHTLY_MAX_LISTINGS_FAILED_PCT (20) (the gate, see
 # nightly/run_stats.py), NIGHTLY_SCOPE (top60 = the subjects lists | full), NIGHTLY_ALSO_GRADE (9 on the nightly scope,
 # empty on full; "" turns it off), NIGHTLY_ALL_GRADES (1: the Gold Star category at every PSA grade, both scopes;
@@ -256,6 +258,15 @@ stage_assemble() {
     echo "--- Fanatics Collect's Buy Now marketplace (one bulk pull, all cards) ---"
     $PY alt_scraper.py --fanatics-listings --budget "$NIGHTLY_FANATICS_BUDGET" --out "$OUT" \
       || echo "fanatics listings: pull failed, kept the previous Fanatics rows"
+  fi
+  # Every live listing at PSA 1 - 8.5 (2026-12-04, Sid: listings at every grade, not only 10 and 9): one sliced
+  # pull of alt.xyz's listing index, every card and site at once (~540 requests, ~22 min), -> $OUT/
+  # grade_listings.csv, which ingest folds into history/live_listings_grades.csv and history/all_grades.py
+  # publishes in latest/grades/ + latest/live_auctions_grades.csv. A failed pull writes no file, so the last
+  # good rows (and their check time) stand and the run goes on. NIGHTLY_GRADE_LISTINGS=0 turns it off.
+  if [ "${NIGHTLY_GRADE_LISTINGS:-1}" != "0" ]; then
+    echo "--- every listing at PSA 1-8.5 (one bulk pull, all cards) ---"
+    $PY alt_scraper.py --grade-listings --out "$OUT" || echo "grade listings: pull failed, kept the previous rows"
   fi
   $PY nightly/run_stats.py finish "$OUT"   # finished_at + the Fanatics pull's health -> run_stats.json
 

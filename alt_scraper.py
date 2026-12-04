@@ -24,6 +24,7 @@ Usage
                                                    # all its sales (the nightly since 2026-11-25), + pops at every grade
   python3 alt_scraper.py --alt-listings --out DIR  # Alt's own auctions + marketplace -> DIR/alt_listings.csv
   python3 alt_scraper.py --fanatics-listings --out DIR   # Fanatics Collect's Buy Now marketplace -> DIR/fanatics_listings.csv
+  python3 alt_scraper.py --grade-listings --out DIR      # every listing at PSA 1-8.5, all cards -> DIR/grade_listings.csv
 
 Cards with zero copies at the chosen grade (e.g. no PSA 10 exists) are skipped, so every row
 in cards.csv is a card you can actually buy in that grade. --keep-empty writes them anyway.
@@ -50,6 +51,9 @@ Outputs (written next to this script unless --out is given):
                    marketplace at PSA 10 and 9, all Pokemon cards at once, same columns as
                    listings.csv with source "Alt". listings.csv never has these: alt.xyz's
                    per-card live-listings answer only mirrors other sites
+  grade_listings.csv (--grade-listings, 2026-12-04) every live listing alt.xyz knows at PSA 1 to 8.5,
+                   every site (eBay, Fanatics Collect, CardHobby, ...) and Alt's own, all Pokemon cards at
+                   once from alt.xyz's listing index; same columns as listings.csv
   fanatics_listings.csv (--fanatics-listings) every live Pokemon PSA 9 / PSA 10 Buy Now listing on
                    Fanatics Collect, read from its own marketplace index with their permission
                    (2026-10-15), matched to the feed's cards (history/fanatics_match.py); same
@@ -825,11 +829,13 @@ def get_universal_search_config(force=False):
     return _universal_cfg
 
 
-def _universal_page(filter_by, page):
+def _universal_page(filter_by, page, **extra):
     """One page of the listing index, the way the site asks for it (preset "recommended":
-    the index takes no query_by of ours). A refused key is re-minted once."""
-    body = json.dumps({"searches": [{"q": "", "preset": "recommended", "filter_by": filter_by,
-                                     "per_page": ALT_PAGE_SIZE, "page": page}]}).encode()
+    the index takes no query_by of ours). `extra` goes into the search as is (sort_by,
+    include_fields: fetch_grade_listings). A refused key is re-minted once."""
+    search = {"q": "", "preset": "recommended", "filter_by": filter_by, "per_page": ALT_PAGE_SIZE, "page": page}
+    search.update(extra)
+    body = json.dumps({"searches": [search]}).encode()
     for force in (False, True):
         cfg = get_universal_search_config(force)
         node = cfg["clientConfig"]["nodes"][0]
@@ -899,6 +905,112 @@ def fetch_alt_listings(company="PSA", grades=("10.0", "9.0"), category="POKEMON_
                 "checked_at": checked_at,
             })
     return [r for r in rows if r["asset_id"]]
+
+
+# --------------------------------------------------------------------------
+# Every live listing at PSA 1 - 8.5, from the same listing index (2026-12-04)
+# --------------------------------------------------------------------------
+# Sid (PR #1, 2026-12-04): live listings for every grade, not only PSA 10 and 9. The per-card request
+# (fetch_live_listings) takes one grade per request, so 16 more grades would be ~16 x 35k requests a night.
+# The listing index fetch_alt_listings reads holds far more than Alt's own: every listing alt.xyz mirrors
+# (eBay, Fanatics Collect, CardHobby, Goldin, ...) with the card's assetId and grade. Checked against the
+# per-card request on 2026-12-04: 40 cards at PSA 10 / 9 / 8 / 7 / 5, 528 listings in the per-card
+# answers, 510 of them in the index with the same price, bid count and end time; about 20 on each side
+# were in only one (listings starting and ending between the two reads; eBay's own API called ended or
+# gone about as many of the index-only ones as of the request-only ones). So the index is the same data,
+# read in ~450 requests for every card instead of per card. Two limits of the index, measured that day:
+# it serves no hit past the 5,000th of a query (page 20 of 250), so each grade is read in price bands of
+# at most GRADE_SLICE_MAX listings; and a listing's price is its current bid for an auction, so bids
+# placed while we page move a few across bands (the same churn fetch_alt_listings allows for).
+GRADE_LISTING_GRADES = [f"{n / 2:.1f}" for n in range(2, 18)]   # 1.0, 1.5, ... 8.5 (9.0 / 10.0: per card)
+INDEX_DEPTH = 5000          # the index's deepest hit per query (2026-12-04)
+GRADE_SLICE_MAX = 4500      # a band is read whole only below this: room for listings that start meanwhile
+GRADE_INDEX_FIELDS = ("id,listingId,assetId,grade,gradingCompany,auctionHouse,listingType,price,bidCount,"
+                      "expiresAtEpoch,hasAuctionEnded,url")
+GRADE_INDEX_SORT = "price:asc,createdAt:asc"
+NO_EXPIRY_EPOCH = 10 ** 11  # Buy It Nows carry expiresAtEpoch 999999999999
+
+
+def grade_listing_row(d, company, grade, checked_at):
+    """One listings.csv row (LIVE_COLS) from a listing-index document: an auction (alt.xyz's AUCTION or
+    EXTERNAL_AUCTION) with its current bid, bid count and end; anything else a Buy It Now at its price.
+    The link is the listing on its own site, or alt.xyz's page for Alt's own (as fetch_alt_listings)."""
+    auction = "AUCTION" in (d.get("listingType") or "")
+    house = d.get("auctionHouse") or ""
+    epoch = d.get("expiresAtEpoch")
+    end = (datetime.fromtimestamp(epoch, timezone.utc).isoformat()
+           if auction and epoch and epoch < NO_EXPIRY_EPOCH else "")
+    return {
+        "asset_id": d.get("assetId"), "grading_company": d.get("gradingCompany") or company, "grade": grade,
+        "listing_type": "AUCTION" if auction else "BUY_IT_NOW", "source": house,
+        "current_bid": d.get("price") if auction else "", "bid_count": d.get("bidCount") if auction else "",
+        "end_date": end, "buy_it_now_price": "" if auction else d.get("price"),
+        "url": f"https://alt.xyz/itm/{d['id']}" if house == "Alt" else (d.get("url") or ""),
+        "alt_listing_id": d.get("listingId") or d["id"], "checked_at": checked_at,
+    }
+
+
+def _grade_band(base, lo, hi, out, stats, depth=0):
+    """Every document of one price band (lo <= price < hi; None = open) of `base` into out, by id. A band
+    holding more than GRADE_SLICE_MAX is split at its median price (read from the sorted index) and both
+    halves read in turn. Returns the band's count as the index gave it on the first page."""
+    band = (f"&&price:>={lo}" if lo is not None else "") + (f"&&price:<{hi}" if hi is not None else "")
+    opts = {"sort_by": GRADE_INDEX_SORT, "include_fields": GRADE_INDEX_FIELDS}
+    res = _universal_page(base + band, 1, **opts)
+    stats["requests"] += 1
+    found = res.get("found", 0)
+    if found > GRADE_SLICE_MAX:
+        if depth > 30:
+            raise RuntimeError(f"alt.xyz listing index: {base}{band} split {depth} times and still over {GRADE_SLICE_MAX}")
+        rank = min(found // 2, INDEX_DEPTH - 1)
+        page = rank // ALT_PAGE_SIZE + 1
+        mid = res if page == 1 else _universal_page(base + band, page, **opts)
+        stats["requests"] += page != 1
+        hits, first = mid.get("hits") or [], (res.get("hits") or [{}])[0].get("document", {})
+        m = to_num(hits[min(rank % ALT_PAGE_SIZE, len(hits) - 1)]["document"].get("price")) if hits else None
+        if m is None or m <= to_num(first.get("price")) or (lo is not None and m <= lo):
+            raise RuntimeError(f"alt.xyz listing index: {found} listings of {base}{band} at ${m} or less; "
+                               "the price bands cannot get past them")
+        _grade_band(base, lo, m, out, stats, depth + 1)
+        _grade_band(base, m, hi, out, stats, depth + 1)
+        return found
+    stats["slices"] += 1
+    docs, page = {h["document"]["id"]: h["document"] for h in res.get("hits", [])}, 1
+    while page * ALT_PAGE_SIZE < found:
+        page += 1
+        r = _universal_page(base + band, page, **opts)
+        stats["requests"] += 1
+        if not r.get("hits"):
+            break
+        docs.update((h["document"]["id"], h["document"]) for h in r["hits"])
+    if abs(len(docs) - found) > max(5, found // 100):
+        raise RuntimeError(f"alt.xyz listing index: {len(docs)} listings read from {base}{band}, index says {found}")
+    out.update(docs)
+    return found
+
+
+def fetch_grade_listings(company="PSA", grades=GRADE_LISTING_GRADES, category="POKEMON_CARDS"):
+    """Every live listing alt.xyz knows at these grades of this company, every site and Alt's own, as
+    listings.csv rows (LIVE_COLS), plus counters. All or nothing: raises when a page fails, a band cannot
+    be split under the index's depth, or a grade's bands don't add up to its own count (a price-less
+    listing would fall outside every band), so a partial pull never reads as "these listings ended"."""
+    now = int(time.time())
+    checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    stats, rows, by_grade = {"requests": 0, "slices": 0}, [], {}
+    for g in grades:
+        key = f"{company}-{g.rstrip('0').rstrip('.')}"             # "8.0" -> PSA-8, "8.5" -> PSA-8.5
+        # Same filters as fetch_alt_listings: still shown, not expired (a Buy It Now never expires)
+        base = f"category:={category}&&gradeKey:[{key}]&&showResult:true&&expiresAtEpoch:>{now}"
+        docs = {}
+        found = _grade_band(base, None, None, docs, stats)
+        if abs(len(docs) - found) > max(5, found // 100):
+            raise RuntimeError(f"alt.xyz listing index: PSA {g}: {len(docs)} listings read in price bands, index says {found}")
+        kept = [grade_listing_row(d, company, g, checked_at) for d in docs.values()
+                if d.get("assetId") and not d.get("hasAuctionEnded")]
+        by_grade[g] = len(kept)
+        rows += kept
+    stats["by_grade"] = by_grade
+    return rows, stats
 
 
 # --------------------------------------------------------------------------
@@ -1428,6 +1540,10 @@ def main():
                     help="write every live listing on alt.xyz's own auctions and fixed-price marketplace (Pokemon, "
                          "--company at grades 10 and 9) to OUT/alt_listings.csv and exit: ~40 search pages for all "
                          "cards at once. Fold it in with history/ingest.py --alt-listings OUT/alt_listings.csv")
+    ap.add_argument("--grade-listings", action="store_true",
+                    help="write every live listing alt.xyz knows at --company grades 1 to 8.5 (every site and Alt's own, "
+                         "Pokemon) to OUT/grade_listings.csv and exit: ~450 pages of alt.xyz's listing index for all cards "
+                         "at once (2026-12-04). Fold it in with history/ingest.py --grade-listings OUT/grade_listings.csv")
     ap.add_argument("--fanatics-listings", action="store_true",
                     help="read Fanatics Collect's Buy Now marketplace directly (every live Pokemon PSA 9 / PSA 10 listing, "
                          "~45 search requests, with their permission) to OUT/fanatics_listings.csv, matched to the "
@@ -1505,6 +1621,31 @@ def main():
               f"{len({r['asset_id'] for r in rows})} cards -> {out / 'alt_listings.csv'}")
         update_run_stats(out, "alt", {"ok": True, "listings": len(rows), "auctions": n_auc, "cards": len({r['asset_id'] for r in rows}),
                                       "started_at": started, "finished_at": utc_now()})
+        return 0
+    if args.grade_listings:
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        started = utc_now()
+        try:
+            rows, stats = fetch_grade_listings(args.company.upper(), category=args.category.upper())
+        except Exception as e:   # recorded in the run's account, then the usual traceback (exit 1); nothing written
+            update_run_stats(out, "grade_listings", {"ok": False, "error": f"{type(e).__name__}: {e}"[:300],
+                                                     "started_at": started, "finished_at": utc_now()})
+            raise
+        tmp = out / "grade_listings.csv.tmp"
+        with open(tmp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=LIVE_COLS)
+            w.writeheader()
+            w.writerows(rows)
+        tmp.replace(out / "grade_listings.csv")   # the file only exists when the pull was complete
+        n_auc = sum(1 for r in rows if r["listing_type"] == "AUCTION")
+        print(f"every listing at PSA 1-8.5: {n_auc} auctions + {len(rows) - n_auc} Buy It Nows on "
+              f"{len({r['asset_id'] for r in rows})} cards in {stats['requests']} requests ({stats['slices']} price bands) "
+              f"-> {out / 'grade_listings.csv'}")
+        update_run_stats(out, "grade_listings", {"ok": True, "listings": len(rows), "auctions": n_auc,
+                                                 "cards": len({r['asset_id'] for r in rows}), "requests": stats["requests"],
+                                                 "slices": stats["slices"], "by_grade": stats["by_grade"],
+                                                 "started_at": started, "finished_at": utc_now()})
         return 0
     if args.fanatics_listings:
         out = Path(args.out)

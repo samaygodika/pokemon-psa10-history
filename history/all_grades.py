@@ -69,7 +69,7 @@ recent_sales/ (one manifest.json each, history/manifest.py):
 
   latest/grades/<xx>.csv         grades.csv's columns (above) less the identity ones but asset_id (EVERY_COLS:
                                  latest/cards.csv has them), one row per card and grade 1.0 .. 8.5 that
-                                 has copies (pop > 0) or any sale in the store. A grade with neither
+                                 has copies (pop > 0), any sale in the store or (2026-12-04) a live listing. A grade with none
                                  (pop a real 0, or unknown, and nothing ever sold) has no row: it would
                                  carry nothing but its pop, which is 0 or blank. Cards: every card with a
                                  pops_by_grade in the last POPS_LOOKBACK_DAYS of daily files (the weekly
@@ -82,6 +82,14 @@ recent_sales/ (one manifest.json each, history/manifest.py):
                                  price, source, sale_type, status, outlier, url), as recent_sales/ does for
                                  PSA 10.
   latest/grades/summary.json     cards, grade rows, sales, pops date range, generated_at.
+
+LIVE LISTINGS at grades 1 - 8.5 (2026-12-04, Sid: listings at every grade): one bulk pull of alt.xyz's listing
+index (alt_scraper.py --grade-listings) every night, kept by ingest.ingest_grade_listings in history/
+live_listings_grades.csv (+ .json: the pull's time). Every grades/ row gets EVERY_LIVE_COLS at its end, cards.csv's
+PSA 10 listing columns with the same rules at its grade (bid suspect vs median_last_3, ask suspect vs cap_price);
+listings_checked_at is the pull's time on every row (the pull covers every card at once), blank before the first
+pull. A card and grade with a listing but no copies and no sales gets a row too (a record the feed does not know
+does not). latest/live_auctions_grades.csv: every running auction at those grades, live_auctions.csv's columns.
 
 Reuses history/metrics.py's functions so a figure here equals the one cards.csv would show for
 the same sales. Standard library only."""
@@ -98,7 +106,7 @@ sys.path.insert(0, str(HERE))
 import flags  # noqa: E402
 import metrics  # noqa: E402
 import flagged_sales  # noqa: E402
-from ingest import GRADE_POPS, POP_GRADES, grade_pops_row, pop_col  # noqa: E402
+from ingest import GRADE_LIVE, GRADE_LIVE_META, GRADE_POPS, POP_GRADES, grade_pops_row, pop_col  # noqa: E402
 import manifest  # noqa: E402
 
 LATEST = HERE.parent / "latest" / "all_grades"
@@ -121,6 +129,10 @@ POPS_LOOKBACK_DAYS = 14   # a card's newest pops_by_grade may be this old (outsi
 # cost 106 KB of the 11-25 nightly's 4.9 MB push), so 5 instead of 10 would save almost nothing per push.
 EVERY_COLS = ["asset_id"] + [c for c in GRADE_COLS if c not in IDENTITY]
 EVERY_RECENT_N = metrics.RECENT_N
+# Live listings at PSA 1 - 8.5 (2026-12-04): cards.csv's PSA 10 listing columns, same rules, from one bulk pull of
+# alt.xyz's listing index (history/live_listings_grades.csv, ingest.ingest_grade_listings), at the end of grades/ rows
+EVERY_LIVE_COLS = metrics.LIVE_COLS + ["lowest_bin_first_seen", "next_auction_bid_suspect", "lowest_bin_suspect"]
+EVERY_AUCTIONS = "live_auctions_grades.csv"   # every running auction at PSA 1 - 8.5, live_auctions.csv's columns
 
 
 def load_grade_pops(store, today):
@@ -308,6 +320,29 @@ def load_daily_pops(store, today, lookback=POPS_LOOKBACK_DAYS):
     return {aid: (newest[aid], old.get(aid)) for aid in newest}
 
 
+def load_grade_live(store):
+    """({(asset_id, grade): [listing rows]}, check time) from history/live_listings_grades.csv and its .json
+    (ingest.ingest_grade_listings). The pull covers every card at once, so its one check time stands for every
+    card-grade; ("", {}) before the first pull, which leaves every live column blank (unknown)."""
+    meta_path, path = store / GRADE_LIVE_META, store / GRADE_LIVE
+    if not (meta_path.exists() and path.exists()):
+        return {}, ""
+    checked_at = json.loads(meta_path.read_text(encoding="utf-8")).get("checked_at", "")
+    live = defaultdict(list)
+    for r in metrics.read_csv(path):
+        live[(r["asset_id"], metrics.norm_grade(r["grade"]))].append(r)
+    return live, checked_at
+
+
+def grade_live_cols(row, checked_at, listings, clean, today):
+    """EVERY_LIVE_COLS for one card and grade: metrics.live_cols and the cards.csv rules for the bid
+    (against median_last_3) and the Buy It Now (against cap_price) at this grade."""
+    out = metrics.live_cols(checked_at, listings)
+    out.update(metrics.listing_age_cols(checked_at, listings, metrics.ref_price(clean, today)))
+    out.update(metrics.bin_suspect(out, metrics.cap_price(clean, today)))
+    return out
+
+
 def write_shards(shard_dir, cols, rows_by_shard):
     """<shard_dir>/<xx>.csv, one per shard with rows (old shard files removed first, like
     metrics.write_recent), then <shard_dir>/manifest.json (history/manifest.py)."""
@@ -344,21 +379,33 @@ def build_every_card(store=HERE, latest=LATEST.parent, today=None):
         return None
     by_grade = load_sales(store, None, EVERY_GRADES)
     with_sales = {aid for g in EVERY_GRADES for aid in by_grade[g][3]}
-    cards = (set(pops) | with_sales) - unlisted_assets(store, today)
-    rows, recent = defaultdict(list), defaultdict(list)
-    n_rows = n_recent = n_clean = 0
+    live, live_checked = load_grade_live(store)
+    with_listings = {aid for aid, _ in live} & set(assets)   # a listing on a record the feed doesn't know: no row
+    cards = (set(pops) | with_sales | with_listings) - unlisted_assets(store, today)
+    rows, recent, auctions = defaultdict(list), defaultdict(list), []
+    n_rows = n_recent = n_clean = n_listing_only = 0
+    filled = defaultdict(int)
     for aid in sorted(cards):
         ident, card_pops = assets.get(aid, {"asset_id": aid}), pops.get(aid)
         newest_pop = card_pops[0] if card_pops else None
         for g in EVERY_GRADES:
             clean_by, _, outliers, raw_by, held_high, single_high = by_grade[g]
             clean, raw = clean_by.get(aid, []), raw_by.get(aid, [])
-            if not raw and not (newest_pop and metrics.to_int(newest_pop.get(pop_col(g)))):
-                continue   # no copies and nothing ever sold at the grade: no row (module doc)
+            listings = live.get((aid, g), [])
+            if not raw and not listings and not (newest_pop and metrics.to_int(newest_pop.get(pop_col(g)))):
+                continue   # no copies, nothing ever sold and nothing listed at the grade: no row (module doc)
             row = grade_row(ident, g, card_pops, clean, raw, held_high.get(aid, []), single_high.get(aid, set()),
                             outliers.get(aid, 0), today)
-            rows[aid[:2]].append([row[c] for c in EVERY_COLS])
+            row.update(grade_live_cols(row, live_checked, listings, clean, today))
+            rows[aid[:2]].append([row[c] for c in EVERY_COLS + EVERY_LIVE_COLS])
             n_rows += 1
+            n_listing_only += not raw and not (newest_pop and metrics.to_int(newest_pop.get(pop_col(g))))
+            filled["rows_with_live_auction"] += bool(row["live_auction_count"])
+            filled["rows_with_bin_listing"] += bool(row["lowest_bin_price"])
+            filled["rows_next_auction_bid_suspect"] += row["next_auction_bid_suspect"] == 1
+            filled["rows_bin_suspect"] += row["lowest_bin_suspect"] == 1
+            auctions += metrics.auction_rows(aid, g.rstrip("0").rstrip("."), live_checked, listings,
+                                             metrics.ref_price(clean, today))
             n_clean += row["sales_total"]
             clean_keys = {(t[0], t[1]) for t in clean}
             for sd, price, src, stype, status, url in sorted(raw, reverse=True)[:EVERY_RECENT_N]:
@@ -366,20 +413,29 @@ def build_every_card(store=HERE, latest=LATEST.parent, today=None):
                 recent[aid[:2]].append([aid, g, sd.isoformat(), metrics.fmt(price), src, stype, status, outlier,
                                         metrics.sale_link(url)])
                 n_recent += 1
-    write_shards(latest / EVERY_DIR, EVERY_COLS, rows)
+    write_shards(latest / EVERY_DIR, EVERY_COLS + EVERY_LIVE_COLS, rows)
     write_shards(latest / EVERY_SALES_DIR, SALE_COLS, recent)
+    auctions.sort(key=lambda a: (a["asset_id"], -float(a["grade"]), metrics.when(a["end"])))
+    with open(latest / EVERY_AUCTIONS, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=metrics.LIVE_AUCTIONS_COLS)
+        w.writeheader()
+        w.writerows(auctions)
     dates = sorted(p[0]["data_date"] for p in pops.values())
     summary = {"data_date": today.isoformat(), "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "grades": EVERY_GRADES, "cards": len({aid for shard in rows.values() for aid, *_ in shard}),
                "cards_with_pops": len(pops), "grade_rows": n_rows, "clean_sales": n_clean, "recent_sales_rows": n_recent,
                "sales": sum(len(lst) for g in EVERY_GRADES for lst in by_grade[g][3].values()),
-               "pops_date_oldest": dates[0], "pops_date_newest": dates[-1]}
+               "pops_date_oldest": dates[0], "pops_date_newest": dates[-1],
+               "listings_checked_at": live_checked, "rows_listing_only": n_listing_only, **filled,
+               "live_auctions": len(auctions)}
     with open(latest / EVERY_DIR / "summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
         f.write("\n")
     print(f"every grade: {summary['cards']} card(s) with a row at PSA 1-8.5 ({len(pops)} with a pop table) -> "
           f"{latest / EVERY_DIR}/ ({n_rows} rows, {n_clean} clean sales), {latest / EVERY_SALES_DIR}/ ({n_recent} rows); "
-          f"pops as of {dates[0]}..{dates[-1]}")
+          f"pops as of {dates[0]}..{dates[-1]}; listings checked {live_checked or 'never'}: "
+          f"{filled['rows_with_live_auction']} rows with an auction, {filled['rows_with_bin_listing']} with a Buy It Now, "
+          f"{n_listing_only} rows for listings alone, {len(auctions)} auctions -> {latest / EVERY_AUCTIONS}")
     return summary
 
 

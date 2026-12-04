@@ -18,7 +18,7 @@ What is written
   summary.json["files"]   {path: {"sha256", "bytes", "rows"}} for cards.csv, characters.csv,
                           card_catalog.csv, tcgplayer_sets.csv, tcgplayer_ids.csv and, when the
                           watchlist sweep has produced it, watchlist_listings.csv, plus all_grades/,
-                          buy_list.csv and live_auctions.csv; rows = data rows
+                          buy_list.csv, live_auctions.csv and live_auctions_grades.csv; rows = data rows
                           (the header not counted, a quoted newline inside a field not a row).
                           Plus {path: {"sha256", "bytes", "entries"}} for the four manifests
                           (series/, recent_sales/, recent_sales_psa9/, clean_sales/), so a reader
@@ -53,6 +53,7 @@ FILES = ["cards.csv", "characters.csv", "card_catalog.csv", "tcgplayer_sets.csv"
          "watchlist_listings.csv", "all_grades/grades.csv", "all_grades/sales.csv",   # the two: history/all_grades.py (2026-10-21)
          "buy_list.csv",                                                              # history/buy_list.py, the v0 buy list (2026-10-21)
          "live_auctions.csv",                                                         # history/metrics.py, every running auction (2026-11-02)
+         "live_auctions_grades.csv",                                                  # history/all_grades.py, the same at PSA 1-8.5 (2026-12-04)
          "alt_auctions.csv"]                                                          # history/alt_bids.py, ended Alt auctions + bidders (2026-11-26)
 SHARD_DIRS = ["series", "recent_sales", "recent_sales_psa9",     # one manifest.json each, written here
               "grades", "recent_sales_grades",                # every card at PSA 1-8.5: history/all_grades.py (2026-11-25)

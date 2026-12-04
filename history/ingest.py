@@ -164,6 +164,7 @@ Standard library only, like the scraper.
 """
 import argparse
 import csv
+import json
 import os
 import re
 import sys
@@ -338,6 +339,8 @@ def ingest(run_dir, day, store=HERE):
         live.update(ingest_alt(run_dir / "alt_listings.csv", store, day))
     if (run_dir / "fanatics_listings.csv").exists():
         live.update(ingest_fanatics(run_dir / "fanatics_listings.csv", store, day))
+    if (run_dir / "grade_listings.csv").exists():
+        live.update(ingest_grade_listings(run_dir / "grade_listings.csv", store, day))
     live["last_run"] = copy_run_stats(run_dir, store)
     return {"assets": len(assets), "new_assets": new_assets, "daily_rows": len(daily), "grade_pops_rows": n_grade_pops,
             **stats, **live}
@@ -786,6 +789,66 @@ def ingest_alt(path, store, day=""):
     return {"alt_rows": len(fresh), "alt_auctions": n_auc}
 
 
+GRADE_LIVE = "live_listings_grades.csv"         # every listing at PSA 1 - 8.5 (ingest_grade_listings, 2026-12-04)
+GRADE_LIVE_META = "live_listings_grades.json"   # when that file's pull ran, and its counts
+
+
+def ingest_grade_listings(path, store, day=""):
+    """Replace history/live_listings_grades.csv with this complete pull of every listing at PSA 1 - 8.5
+    (alt_scraper.py --grade-listings; the file is only written when the pull read the whole index): every
+    running auction and the cheapest Buy It Now per asset and grade, as ingest_live keeps them, less the eBay
+    BINs eBay itself says have ended (history/ebay_checks.csv) and the Fanatics Buy Nows Fanatics says are
+    gone or alt.xyz pairs with the wrong card (history/fanatics_checks.csv). first_seen carries over by
+    (asset, grade, url). A file of its own, not live_listings.csv: that one feeds the per-card PSA 10 / 9
+    refreshes and ebay_verify.py's picks, which the lower grades must not crowd out of its daily budget.
+    history/live_listings_grades.json records the pull's check time: the pull covers every card at once, so
+    a card-grade with no row was checked and had nothing listed."""
+    store = Path(store)
+    incoming = read_csv(Path(path))
+    if not incoming:
+        print(f"  {GRADE_LIVE}: the pull holds no listing, left as is")
+        return {}
+    live_path = store / GRADE_LIVE
+    stored = read_csv(live_path) if live_path.exists() else []
+    seen = {(r["asset_id"], norm_grade(r["grade"]), r["url"]): r.get("first_seen", "") for r in stored}
+    dead = dead_fanatics_ids(store)
+    from ebay_verify import dead_urls, item_id   # noqa: E402  (ebay_verify imports this module)
+    dead_ebay = dead_urls(store)
+    fresh, cheapest, skipped = [], {}, 0
+    for r in incoming:
+        r["grade"] = norm_grade(r["grade"])
+        if r["listing_type"] == "AUCTION":
+            fresh.append(r)
+            continue
+        price = to_float(r["buy_it_now_price"])
+        if not price:
+            continue
+        if item_id(r["url"]) in dead_ebay or fanatics_id(r["url"]) in dead:
+            skipped += 1
+            continue
+        key = (r["asset_id"], r["grade"])
+        if key not in cheapest or price < to_float(cheapest[key]["buy_it_now_price"]):
+            cheapest[key] = r
+    fresh += cheapest.values()
+    for r in fresh:
+        r["first_seen"] = seen.get((r["asset_id"], r["grade"], r["url"])) or day
+        r["via"] = ""
+    rows = live_sorted([{c: r.get(c, "") for c in LIVE_COLS} for r in fresh])
+    write_csv_atomic(live_path, LIVE_COLS, rows)
+    checked_at = max(r["checked_at"] for r in incoming)
+    n_auc = sum(1 for r in rows if r["listing_type"] == "AUCTION")
+    meta = {"checked_at": checked_at, "day": day, "listings_in_pull": len(incoming), "rows": len(rows), "auctions": n_auc,
+            "cards": len({r["asset_id"] for r in rows}), "bins_dead_skipped": skipped}
+    tmp = store / (GRADE_LIVE_META + ".tmp")
+    tmp.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(store / GRADE_LIVE_META)
+    kept_age = sum(1 for r in fresh if (r["asset_id"], r["grade"], r["url"]) in seen)
+    print(f"  {GRADE_LIVE}: every listing at PSA 1-8.5 replaced: {n_auc} auctions + {len(rows) - n_auc} cheapest BIN(s) on "
+          f"{meta['cards']} cards ({len(incoming)} listings in the pull, checked {checked_at}; {skipped} BIN(s) eBay or "
+          f"Fanatics says are gone skipped; {kept_age} row(s) kept their first_seen)")
+    return {"grade_live_rows": len(rows), "grade_live_auctions": n_auc}
+
+
 def ingest_fanatics(path, store, day=""):
     """Fold a complete pull of Fanatics Collect's Buy Now marketplace (alt_scraper.py --fanatics-listings
     -> fanatics_listings.csv: every live Pokemon PSA 9 / PSA 10 listing, matched or not; the file is only
@@ -919,6 +982,9 @@ def main():
                     help="a fanatics_listings.csv (alt_scraper.py --fanatics-listings): replace the Fanatics Collect Buy Now "
                          "rows in live_listings.csv with it and record gone listings. On its own (no run_dir) that is all "
                          "it does; needs --date")
+    ap.add_argument("--grade-listings", metavar="FILE",
+                    help="a grade_listings.csv (alt_scraper.py --grade-listings): replace live_listings_grades.csv (every "
+                         "listing at PSA 1-8.5) with it. On its own (no run_dir) that is all it does; needs --date")
     ap.add_argument("--normalise-live", action="store_true",
                     help="rewrite every end_date in live_listings.csv as UTC (+00:00) and exit: the one-off for rows "
                          "stored before 2026-10-17, when CardHobby ends still carried -04:00")
@@ -927,12 +993,14 @@ def main():
         normalise_live(Path(args.store))
         return
     if not args.run_dir:
-        if not ((args.alt_listings or args.fanatics_listings) and args.date):
-            ap.error("give a run_dir, or --alt-listings / --fanatics-listings FILE with --date")
+        if not ((args.alt_listings or args.fanatics_listings or args.grade_listings) and args.date):
+            ap.error("give a run_dir, or --alt-listings / --fanatics-listings / --grade-listings FILE with --date")
         if args.alt_listings:
             ingest_alt(args.alt_listings, Path(args.store), args.date)
         if args.fanatics_listings:
             ingest_fanatics(args.fanatics_listings, Path(args.store), args.date)
+        if args.grade_listings:
+            ingest_grade_listings(args.grade_listings, Path(args.store), args.date)
         return
     day = args.date
     if not day:
@@ -948,6 +1016,8 @@ def main():
         ingest_alt(args.alt_listings, Path(args.store), day)
     if args.fanatics_listings:
         ingest_fanatics(args.fanatics_listings, Path(args.store), day)
+    if args.grade_listings:
+        ingest_grade_listings(args.grade_listings, Path(args.store), day)
 
 
 if __name__ == "__main__":

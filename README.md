@@ -182,8 +182,9 @@ longer: on 150 random cards the one request took 218 s against 233 s for the PSA
 alone; on 120 cards 164 s against 246 s for PSA 10 + PSA 9. Checked against the per-grade
 requests on 60 cards (2026-11-25): `cards.csv` and every PSA 10 / PSA 9 sale identical, plus 424
 sales at PSA 1–8.5; alt.xyz's filter has no date or paging field, so the answer is always the
-card's whole record (the biggest, 48,483 sales, comes back whole in ~60 s). Live listings stay at
-PSA 10 and PSA 9 (alt.xyz has no all-grades listings request: one request per grade). The
+card's whole record (the biggest, 48,483 sales, comes back whole in ~60 s). Live listings at
+PSA 1–8.5 come from one bulk pull since 2026-12-04 (*Live listings at every grade*, below); the
+per-card listings requests stay at PSA 10 and PSA 9. The
 dormant rule of `--skip-unchanged-sales` becomes "no PSA copies at any grade and no PSA 10
 sales", so a card with PSA 8s but no PSA 10 is fetched. Both scopes; `NIGHTLY_EVERY_GRADE=0`
 goes back to the old requests. What changes where:
@@ -209,7 +210,8 @@ goes back to the old requests. What changes where:
   per card and grade 1–8.5 (~518k rows, ~75 MB projected), newest first, flagged and held-back ones included, with
   `all_grades/sales.csv`'s columns (`asset_id`, `grade`, `date`, `price`, `source`, `sale_type`,
   `status`, `outlier`, `url`).
-- `latest/grades/summary.json`: cards, grade rows, clean sales, recent rows, pops' date range.
+- `latest/grades/summary.json`: cards, grade rows, clean sales, recent rows, pops' date range; since
+  2026-12-04 also the listings' check time and counts (below).
 - `latest/all_grades/` (the Gold Star files) is unchanged: same cards, same rows.
 - Push size: git sends changed shards as deltas. On the 2026-11-25 nightly `recent_sales/` (37 MB)
   cost 106 KB of a 4.9 MB push and `cards.csv` (44 MB, rewritten every night) 2.8 MB. A simulated
@@ -230,7 +232,7 @@ the rest only when `generated_at` moved) and the run's counts:
 | `series_rows`, `recent_sales_rows`, `psa9_recent_sales_rows`, `clean_sales_months`, `clean_sales` | rows in `series/`, `recent_sales/`, `recent_sales_psa9/`; months and sales in `clean_sales/` |
 | `rows_*` | how many `cards.csv` rows have a value in the named column (`rows_listings_checked`, `rows_with_live_auction`, `rows_with_bin_listing`, `rows_bin_ebay_verified`, `rows_bin_suspect`, `rows_bin_first_seen_known`, `rows_next_auction_bid_suspect`, their `psa9_` twins, `rows_unconfirmed_last_sale`, `rows_with_psa9_last_sale`); `rows_chg_counts_held_high` and `rows_psa9_chg_counts_held_high` = rows whose `chg_held_windows` / `psa9_chg_held_windows` is set; `rows_single_last_sale` / `rows_psa9_single_last_sale` = rows with `last_sale_single` = 1, and `last_sale_status_counts` / `psa9_last_sale_status_counts` = `{completed, pending, unpaid, relisted}` row counts (2026-10-18) |
 | `rows_with` | the same for `price_chg_30d_pct`, `price_chg_90d_pct`, `price_chg_1y_pct`, `mkt_cap_chg_30d_pct`, `psa9_price_chg_30d_pct`, `psa9_price_chg_1y_pct` |
-| `files` | (2026-10-17) `{path: {"sha256", "bytes", "rows"}}` for `cards.csv`, `characters.csv`, `card_catalog.csv`, `tcgplayer_sets.csv`, `tcgplayer_ids.csv` and, once the watchlist sweep has produced it, `watchlist_listings.csv`, plus `all_grades/grades.csv`, `all_grades/sales.csv`, `buy_list.csv`, `live_auctions.csv` and `alt_auctions.csv` (`rows` = data rows, the header not counted), plus `{"sha256", "bytes", "entries"}` for `series/manifest.json`, `recent_sales/manifest.json`, `recent_sales_psa9/manifest.json`, `grades/manifest.json`, `recent_sales_grades/manifest.json` (2026-11-25), `alt_bidders/manifest.json` (2026-11-26) and `clean_sales/manifest.json`. Written by `history/manifest.py`, the last step of every run that commits `latest/`. Why: raw GitHub caches each URL for ~5 minutes on its own clock, so a sync can read a new `summary.json` next to the previous run's `cards.csv` (or one old shard) and believe it is current until the next nightly; check each download's sha256 against this and fetch again on a mismatch. A `summary.json` without `files` (a hand rebuild with `metrics.py` alone) means "not checked", never "corrupt". |
+| `files` | (2026-10-17) `{path: {"sha256", "bytes", "rows"}}` for `cards.csv`, `characters.csv`, `card_catalog.csv`, `tcgplayer_sets.csv`, `tcgplayer_ids.csv` and, once the watchlist sweep has produced it, `watchlist_listings.csv`, plus `all_grades/grades.csv`, `all_grades/sales.csv`, `buy_list.csv`, `live_auctions.csv`, `live_auctions_grades.csv` (2026-12-04) and `alt_auctions.csv` (`rows` = data rows, the header not counted), plus `{"sha256", "bytes", "entries"}` for `series/manifest.json`, `recent_sales/manifest.json`, `recent_sales_psa9/manifest.json`, `grades/manifest.json`, `recent_sales_grades/manifest.json` (2026-11-25), `alt_bidders/manifest.json` (2026-11-26) and `clean_sales/manifest.json`. Written by `history/manifest.py`, the last step of every run that commits `latest/`. Why: raw GitHub caches each URL for ~5 minutes on its own clock, so a sync can read a new `summary.json` next to the previous run's `cards.csv` (or one old shard) and believe it is current until the next nightly; check each download's sha256 against this and fetch again on a mismatch. A `summary.json` without `files` (a hand rebuild with `metrics.py` alone) means "not checked", never "corrupt". |
 
 `latest/characters.csv` (from `history/coverage.py`) has one row per name in
 `nightly/subjects.txt` and `nightly/vintage_species.txt` (469 species): English
@@ -382,6 +384,59 @@ by `history/metrics.py` from the same rows as the live columns, so a card-grade'
 exactly its `live_auction_count` and the first is its `next_auction_*`. Sorted by card, grade
 (10 first), end. A snapshot like those columns: compare `end` with your own clock. Rewritten by
 every run that rebuilds `latest/` (the nightly, each listings refresh, the eBay verify).
+
+### Live listings at every grade (2026-12-04)
+
+Sid (PR #1): live listings, Buy It Nows and auctions, for every grade, not only PSA 10 and 9.
+alt.xyz's per-card listings request takes one grade per request (16 more grades would be ~16 ×
+35k requests a night), but the listing index the Alt pull reads (`--alt-listings`) holds every
+listing alt.xyz mirrors, not only Alt's own: eBay, Fanatics Collect, CardHobby, Goldin and Alt,
+each with its card and grade. `alt_scraper.py --grade-listings` reads it whole at PSA 1–8.5 in
+one pull, every card and site at once: ~109k listings, ~540 requests, ~22 min, in the nightly's
+assemble stage after the Fanatics pull (`NIGHTLY_GRADE_LISTINGS=0` turns it off). The index
+serves at most 5,000 hits per query, so each grade is read in price bands of at most 4,500
+listings; the pull is all or nothing (a band it cannot split, or bands that don't add up to the
+grade's count, fail it), and a failed pull writes nothing, so the last good listings and their
+check time stand.
+
+Checked against the per-card request on 2026-12-04: 40 cards at PSA 10 / 9 / 8 / 7 / 5, 528
+listings in the per-card answers, 510 of them in the index with the same price, bid count and
+end time. About 20 on each side were in only one: listings starting and ending between the two
+reads, and eBay's own API called about as many of the index-only ones ended or gone as of the
+request-only ones. Fanatics Collect Buy Nows at these grades are only the ones alt.xyz mirrors
+(about one in six when measured in October): the direct Fanatics pull stays at PSA 10 and 9,
+the grades Fanatics gave permission for.
+
+`history/ingest.py` keeps every running auction and the cheapest Buy It Now per card and grade
+in `history/live_listings_grades.csv` (eBay BINs eBay says have ended, and Fanatics Buy Nows
+Fanatics says are gone, skipped, as for PSA 10 / 9), replaced whole by each pull, with the pull's
+time in `history/live_listings_grades.json`. Its own file, so the per-card refreshes and the eBay
+verification (`live_listings.csv`, PSA 10 / 9) are unchanged and its 5,000-a-day budget is not
+spent on the lower grades. `history/all_grades.py` publishes:
+
+- **`latest/grades/<xx>.csv`**: 14 columns at the end of every row, `cards.csv`'s PSA 10 listing
+  columns with the same meaning at the row's grade: `listings_checked_at`, `live_auction_count`,
+  `next_auction_end`, `next_auction_bid`, `next_auction_bid_count`, `next_auction_source`,
+  `next_auction_url`, `last_auction_end`, `lowest_bin_price`, `lowest_bin_source`,
+  `lowest_bin_url`, `lowest_bin_first_seen`, `next_auction_bid_suspect` (the bid against the
+  grade's `median_last_3`) and `lowest_bin_suspect` (the ask against its `cap_price`). The pull
+  covers every card at once, so `listings_checked_at` is the pull's time on every row and a
+  `live_auction_count` of 0 with no `lowest_bin_price` is a real "checked, nothing listed"; all
+  blank = no pull yet (unknown). A card and grade with a listing but no copies and no sales now
+  gets a row too (`rows_listing_only` in the summary): often a mislabeled listing, since the pop
+  table shows no copy there, or a pop table behind the slab. A listing on a record the feed does
+  not know gets no row. No `lowest_bin_verified_at`: the eBay verification covers PSA 10 / 9.
+- **`latest/live_auctions_grades.csv`**: every running auction at PSA 1–8.5, `live_auctions.csv`'s
+  columns (`grade` as "8", "8.5", ...), sorted by card, grade (highest first), end. A
+  card-grade's rows are exactly its `live_auction_count`. Its own file, so `live_auctions.csv`
+  stays PSA 10 / 9.
+- `latest/grades/summary.json`: `listings_checked_at`, `rows_with_live_auction`,
+  `rows_with_bin_listing`, `rows_next_auction_bid_suspect`, `rows_bin_suspect`,
+  `rows_listing_only`, `live_auctions`.
+
+Refreshed once a night (the listings refreshes between nightlies re-check PSA 10 / 9 only), so an
+auction's bid and a BIN's availability are as of `listings_checked_at`: compare end times with your
+own clock.
 
 ### Every sale, outliers marked: the `sale-history` release (2026-11-28)
 
@@ -721,7 +776,8 @@ card with any PSA 9s, its check time in `psa9_listings_checked_at` (on by defaul
 `--all-grades-for FILE` (2026-10-21) asks the cards listed in FILE at every PSA grade from 1 to 10
 (half grades too): their sales at each grade the pop table shows copies at go to `sales.csv`, and
 their pop at every grade to `cards.csv`'s last column `pops_by_grade` (`0.0:30 1.0:912 ... 10.0:98`;
-blank for every other card). Live listings stay at PSA 10 and the `--also-grade` grades.
+blank for every other card). Live listings stay at PSA 10 and the `--also-grade` grades
+(`--grade-listings` reads every listing at PSA 1–8.5 in one bulk pull, 2026-12-04).
 Rows are written as each card finishes; `--resume` skips cards already in `cards.csv`.
 `--list` also writes a `.json` sidecar the scraper uses to skip per-card lookups.
 Low-pop cards are the interesting ones, so nothing is filtered by population
