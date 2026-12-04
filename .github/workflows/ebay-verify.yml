@@ -1,6 +1,7 @@
 # eBay verification of the feed's eBay Buy It Nows (2026-10-06): asks eBay's own Browse API
 # whether each listing is still live (alt.xyz re-serves ended ones for months) and drops the
-# dead ones. ~4,800 lookups of eBay's 5,000-a-day budget, which resets at 07:00 UTC. Its own
+# dead ones. ~4,800 lookups of eBay's 5,000-a-day budget, which resets at midnight Pacific (07:00 UTC
+# in summer time, 08:00 UTC in winter: history/ebay_quota.py). Its own
 # concurrency group since 2026-10-17: it never talks to alt.xyz, and run_ebay_verify.sh's commit
 # loop re-applies the day's answers on top of origin/main when a push is rejected, so it need not
 # queue behind the nightly, weekly and listings-refresh runs (group `scrape`). It used to share
@@ -10,7 +11,11 @@
 name: ebay verify (Buy It Now listings still live?)
 on:
   schedule:
-    - cron: "15 7,9 * * *"   # 07:15 UTC, just after eBay's daily quota reset; 09:15 = retry if that run was cancelled
+    # 08:30 UTC = after eBay's reset in both summer and winter time (on 2026-12-04 lookups came back
+    # between 08:06 and 08:19 UTC); 10:30 and 14:30 = retries. GitHub starts these anywhere from on
+    # time to many hours late, so a slot can land before the next reset: run_ebay_verify.sh then
+    # sees the quota still spent and stops without committing (2026-12-04).
+    - cron: "30 8,10,14 * * *"
   workflow_dispatch:
     inputs:
       budget:
@@ -28,12 +33,13 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: stop if today's verify already landed (the 09:15 slot is only a retry)
+      - name: stop if today's verify already landed (the later slots are only retries)
         id: guard
         if: github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: nightly/already_ran.sh "ebay verify $(date -u +%F)" "$(date -u +%FT07:00:00Z)" && echo "skip=1" >> "$GITHUB_OUTPUT" || true
+        # any eBay check committed since eBay's day began (midnight Pacific) counts, whatever UTC date its message carries
+        run: nightly/already_ran.sh "ebay verify " "$(python3 history/ebay_quota.py day-start)" && echo "skip=1" >> "$GITHUB_OUTPUT" || true
       - uses: actions/setup-python@v5
         if: steps.guard.outputs.skip != '1'
         with:

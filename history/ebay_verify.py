@@ -6,7 +6,7 @@ or status (a Kyogre Gold Star BIN shown as live on 2026-09-25 had ended on June 
 only eBay can say a listing is gone. This uses eBay's Browse API with an application
 token (client-credentials grant, basic scope): one getItemByLegacyId lookup per listing.
 The batch lookup (getItems) is for eBay partners only and refuses this keyset, so the
-budget is the default 5,000 Browse calls a day (resets 07:00 UTC).
+budget is the default 5,000 Browse calls a day (resets at midnight Pacific: history/ebay_quota.py).
 
     python3 history/ebay_verify.py check --out DIR [--budget N] [--workers N]
     python3 history/ebay_verify.py apply DIR

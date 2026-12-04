@@ -3,11 +3,11 @@
 #
 #   nightly/already_ran.sh "nightly $(date -u +%F)"       # exit 0 if one of the newest commits on
 #                                                         # main starts with that text, else exit 1
-#   nightly/already_ran.sh "ebay verify $(date -u +%F)" "$(date -u +%FT07:00:00Z)"
+#   nightly/already_ran.sh "ebay verify " "$(python3 history/ebay_quota.py day-start)"
 #                                                         # ... and was committed at or after that time
-#                                                         # (eBay's quota day starts 07:00 UTC: a manual
-#                                                         # run before it must not stop the scheduled one,
-#                                                         # which happened 2026-10-16)
+#                                                         # (eBay's quota day starts at midnight Pacific:
+#                                                         # a run in the day before must not stop this
+#                                                         # day's, which happened 2026-10-16)
 #
 # GitHub fires a scheduled workflow anywhere from on time to ~9 h late (the 07:00 UTC nightly
 # started between 12:00 and 16:15 UTC in October 2026), so the workflows list several cron

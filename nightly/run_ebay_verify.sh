@@ -1,14 +1,21 @@
 #!/bin/bash
 # eBay verification of the feed's eBay Buy It Nows (2026-10-06): ask eBay's Browse API whether
 # each listing is still live, drop the dead ones, rebuild latest/, commit. Runs daily from
-# .github/workflows/ebay-verify.yml just after eBay's quota reset (07:00 UTC); ~4,800 lookups,
-# ~20-30 min. See history/ebay_verify.py for which listings and what the answers mean.
+# .github/workflows/ebay-verify.yml after eBay's quota reset (midnight Pacific: 07:00 UTC in summer
+# time, 08:00 UTC in winter); ~4,800 lookups, ~20-30 min. See history/ebay_verify.py for which listings and what the answers mean.
 #
 #   nightly/run_ebay_verify.sh                         # [flagged sales ->] [watchlist sweep ->] [title check ->] check -> apply -> metrics -> commit
 #   EBAY_BUDGET=50 NO_COMMIT=1 nightly/run_ebay_verify.sh   # smoke test: 50 lookups, no commit
 #
 # Env: EBAY_CLIENT_ID / EBAY_CLIENT_SECRET (or ~/.ebay_keys), EBAY_BUDGET (4800), EBAY_WORKERS (4),
 # NO_COMMIT. Without keys it does nothing and exits 0.
+#
+# Quota check (2026-12-04, history/ebay_quota.py): before anything else it asks eBay how much of
+# the day's 5,000 Browse calls is left. Less than min(EBAY_BUDGET, EBAY_QUOTA_MIN=1000) means eBay's
+# day has not reset since the last run: it stops there, asks nothing and commits nothing, so a later
+# cron slot does the day (the 2026-12-04 06:58 UTC run got 0 answers and its commit made the guard
+# skip the rest of the day). Otherwise EBAY_BUDGET is capped at what is left. If eBay can't say,
+# it goes ahead as before.
 #
 # Flagged sales (2026-10-28, history/flagged_sales.py): runs first when FLAGGED_SALES_FILE /
 # FLAGGED_SALES_URL or WATCHLIST_URL is set: Sid's flagged_sales.csv (the sales he flagged as bad in
@@ -36,6 +43,18 @@ mkdir -p "$OUT"
 LOG="$OUT/run.log"
 exec > >(tee -a "$LOG") 2>&1
 echo "=== ebay verify $STAMP started $(date -u '+%F %T') ==="
+if QUOTA=$($PY history/ebay_quota.py remaining); then
+  read -r QUOTA_LEFT QUOTA_LIMIT QUOTA_RESET <<< "$QUOTA"
+  echo "eBay quota: $QUOTA_LEFT of $QUOTA_LIMIT Browse calls left, resets $QUOTA_RESET"
+  QUOTA_NEED=${EBAY_BUDGET:-4800}; [ "$QUOTA_NEED" -gt "${EBAY_QUOTA_MIN:-1000}" ] && QUOTA_NEED=${EBAY_QUOTA_MIN:-1000}
+  if [ "$QUOTA_LEFT" -lt "$QUOTA_NEED" ]; then
+    echo "=== eBay's day has not reset since the last run ($QUOTA_LEFT left, resets $QUOTA_RESET): nothing asked, nothing committed ==="
+    exit 0
+  fi
+  [ "$QUOTA_LEFT" -lt "${EBAY_BUDGET:-4800}" ] && EBAY_BUDGET=$QUOTA_LEFT
+else
+  echo "eBay quota: eBay did not say, going ahead with the full budget"
+fi
 $PY history/store.py pull   # history/sales + daily from the release (history/store.py, 2026-10-17): metrics reads them; STORE_MODE=local skips it
 
 FLAG_NOTE=""

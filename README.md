@@ -852,8 +852,8 @@ same pace as before and sends nothing the site itself does not send.
 ### eBay verification of Buy It Nows
 
 alt.xyz re-serves ended eBay Buy It Nows for months, with no date or status on the record, so
-since 2026-10-06 `.github/workflows/ebay-verify.yml` asks eBay itself once a day (07:15 UTC,
-after eBay's quota reset; a 09:15 slot retries only if that run was cancelled while queued):
+since 2026-10-06 `.github/workflows/ebay-verify.yml` asks eBay itself once a day (08:30 UTC,
+after eBay's quota reset; 10:30 and 14:30 slots retry only if no check has landed since eBay's day began):
 `nightly/run_ebay_verify.sh` runs `history/ebay_verify.py`, one
 Browse API lookup per listing (`getItemByLegacyId`, application token), about 4,800 of the
 keyset's 5,000 a day. Cards from 2013 or before first, oldest listings first; a listing eBay
@@ -868,6 +868,17 @@ step does nothing. The check and the apply write `snapshots/ebay/<stamp>/ebay_ve
 counts and the one-line summary the commit message uses), and the watchlist sweep's summary JSON
 carries a `note` line; since 2026-10-17 the shell reads those instead of grepping the tee'd log,
 which under `set -e` killed the script before the commit whenever the line was not in the tail window.
+
+eBay's quota day starts at midnight Pacific time: 07:00 UTC in summer time, 08:00 UTC in winter.
+Until 2026-12-04 the workflow assumed 07:00 UTC all year. That day GitHub started the check at
+06:58 UTC, still the Pacific day of the previous run, so the quota was spent: 0 answers, and its
+commit made the guard skip the day's later slots. Since then (`history/ebay_quota.py`) the guard
+counts only a check committed after the last Pacific midnight, and `run_ebay_verify.sh` first asks
+eBay's Developer Analytics API (`getRateLimits`, a separate API) how many calls are left. Its
+counts lag by some minutes: on 12-04 it said 0 left until after 08:06 UTC, and lookups worked
+again by 08:19. If fewer than 1,000 are left (`EBAY_QUOTA_MIN`), the day has not reset yet, so it asks
+nothing, commits nothing and leaves the day to a later slot. Otherwise it caps the budget at what
+is left. If eBay doesn't answer, the run goes ahead as before.
 
 
 ### Watchlist sweep (custom scrape for portfolio and favorites, 2026-10-15)
