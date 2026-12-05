@@ -1,4 +1,5 @@
 asset_id,date,price,source,sale_type,status,outlier,url
+010da7c2-9da0-4068-93bd-f9fd4b5cf065,2026-12-03,66,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=28105081-66bc-4164-9b44-85c98d078b4c
 010da7c2-9da0-4068-93bd-f9fd4b5cf065,2026-12-01,55,PWCC Fixed Price,BEST_OFFER,ok,0,https://www.fanaticscollect.com/buy-now/d9cdfc85-2d19-470a-9e8d-f2dacc4e61c4
 010da7c2-9da0-4068-93bd-f9fd4b5cf065,2026-11-28,63,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/366830991061?nordt=true
 010da7c2-9da0-4068-93bd-f9fd4b5cf065,2026-11-21,275,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/168810401059?nordt=true
@@ -8,7 +9,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 010da7c2-9da0-4068-93bd-f9fd4b5cf065,2026-11-19,68.4,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=bae87745-894c-4e6e-af2c-77114db084c6
 010da7c2-9da0-4068-93bd-f9fd4b5cf065,2026-11-16,75.33,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/237173156103?nordt=true
 010da7c2-9da0-4068-93bd-f9fd4b5cf065,2026-11-16,44,eBay,AUCTION,ok,0,https://www.ebay.com/itm/128189318292?nordt=true
-010da7c2-9da0-4068-93bd-f9fd4b5cf065,2026-11-14,59,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/167939790869?nordt=true
 018837c0-b4f1-4556-b84b-ef36576a440c,2026-10-11,75,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/206591106657?nordt=true
 018837c0-b4f1-4556-b84b-ef36576a440c,2026-08-20,69.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/298436794727?nordt=true
 018837c0-b4f1-4556-b84b-ef36576a440c,2024-12-01,26.93,eBay,AUCTION,ok,0,https://www.ebay.com/itm/PSA-9-Pinsir-Holo-Undone-Seal-2004-1ST-ED-Japanese-Pokemon-006-/235845216152?nordt=true
@@ -16,7 +16,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 018837c0-b4f1-4556-b84b-ef36576a440c,2024-02-12,10.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2004-Pokemon-ADV-Undone-Seal-Japanese-1st-Edition-Pinsir-Holo-006-PSA-9-MINT-/235411560087?nordt=true
 018837c0-b4f1-4556-b84b-ef36576a440c,2024-02-10,11.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2004-Pokemon-ADV-Undone-Seal-Japanese-1st-Edition-Pinsir-Holo-006-PSA-9-MINT-/235411508453?nordt=true
 018837c0-b4f1-4556-b84b-ef36576a440c,2022-12-20,20.51,eBay,AUCTION,ok,0,https://www.ebay.com/itm/PSA-9-2004-Pokemon-Japanese-Pinsir-Holo-Undone-Seal-1st-Edition-/144854343121?nordt=true
-018837c0-b4f1-4556-b84b-ef36576a440c,2022-03-19,33,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2004-POKEMON-JAPANESE-UNDONE-SEAL-PINSIR-HOLO-PSA-8-Mint-/255436554832?nordt=true
+018837c0-b4f1-4556-b84b-ef36576a440c,2022-03-19,33,eBay,AUCTION,WRONG_GRADE,0,https://www.ebay.com/itm/2004-POKEMON-JAPANESE-UNDONE-SEAL-PINSIR-HOLO-PSA-8-Mint-/255436554832?nordt=true
 018837c0-b4f1-4556-b84b-ef36576a440c,2021-07-29,33,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pinsir-Holo-Undone-Seal-1st-Edition-Japanese-2004-Mint-9-PSA-POKEMON-006-/313612768817?nordt=true
 018837c0-b4f1-4556-b84b-ef36576a440c,2021-02-27,80,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/Very-rare-PSA-9-undone-seal-1st-edition-Japanese-pinsir-perfect-condition-card-/193828171900?nordt=true
 019fb6f2-1573-44d8-a330-5d7110d9a2c5,2026-10-22,90,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/920061359416?nordt=true
@@ -276,6 +276,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 019d9bad-aacd-4ce5-a66d-e4af654908a4,2026-08-14,20.6,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117344321631?nordt=true
 019d9bad-aacd-4ce5-a66d-e4af654908a4,2026-08-04,29.97,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/407025590582?nordt=true
 019d9bad-aacd-4ce5-a66d-e4af654908a4,2026-07-22,28.88,eBay,AUCTION,ok,0,https://www.ebay.com/itm/298504872783?nordt=true
+011520b6-5f67-495f-821b-ede348b5e0cf,2026-12-03,1625,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800966415059?nordt=true
 011520b6-5f67-495f-821b-ede348b5e0cf,2026-11-15,1600,eBay,AUCTION,ok,0,https://www.ebay.com/itm/377635785367?nordt=true
 011520b6-5f67-495f-821b-ede348b5e0cf,2026-11-10,1225,eBay,AUCTION,RELISTED,0,https://www.ebay.com/itm/128177542491?nordt=true
 011520b6-5f67-495f-821b-ede348b5e0cf,2026-07-22,2000.35,eBay,BEST_OFFER,RELISTED,0,https://www.ebay.com/itm/127986769676?nordt=true
@@ -285,7 +286,6 @@ asset_id,date,price,source,sale_type,status,outlier,url
 011520b6-5f67-495f-821b-ede348b5e0cf,2025-06-09,441.41,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/286624139328?nordt=true
 011520b6-5f67-495f-821b-ede348b5e0cf,2025-05-07,400,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/335950515755?nordt=true
 011520b6-5f67-495f-821b-ede348b5e0cf,2025-03-07,449.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/387648981478?nordt=true
-011520b6-5f67-495f-821b-ede348b5e0cf,2025-02-20,350,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/Gyarados-Mysterious-Mountains-PSA-9-/205035678803?nordt=true
 01ba4a67-02bf-4aee-9e03-2e34ec3e9144,2026-11-05,547.2,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=1e972c99-aab3-4734-a328-f48dbfa6cea9
 01ba4a67-02bf-4aee-9e03-2e34ec3e9144,2026-09-30,641.95,eBay,BEST_OFFER,ok,1,https://www.ebay.com/itm/377497593643?nordt=true
 01ba4a67-02bf-4aee-9e03-2e34ec3e9144,2026-05-29,299.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/116852699211?nordt=true
@@ -520,7 +520,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 01da26cc-b80c-4282-9095-393432a43fb8,2024-11-29,70,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/PSA-9-Professor-Oak-Rainbow-Foil-Topps-Series-1-Character-Card-1999-Low-Pop-/134951576280?nordt=true
 01da26cc-b80c-4282-9095-393432a43fb8,2023-04-20,23.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/1999-Topps-Pokemon-Professor-Oak-TV7-Rainbow-Foil-PSA-9-Pop-4-/394566545707?nordt=true
 01da26cc-b80c-4282-9095-393432a43fb8,2022-11-14,175,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/1999-Topps-Pokemon-TV-Professor-Oak-TV7-Rainbow-Foil-PSA-9-Pop-4-/155238626027?nordt=true
-01da26cc-b80c-4282-9095-393432a43fb8,2021-12-05,43.99,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pokemon-TOPPS-1999-TV7-Professor-Oak-PSA10-/154723308278?nordt=true
+01da26cc-b80c-4282-9095-393432a43fb8,2021-12-05,43.99,eBay,AUCTION,WRONG_GRADE,0,https://www.ebay.com/itm/Pokemon-TOPPS-1999-TV7-Professor-Oak-PSA10-/154723308278?nordt=true
 01bbb43f-2afc-4aa5-b4c8-b620c08d2c59,2026-09-29,107.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117423854001?nordt=true
 01bbb43f-2afc-4aa5-b4c8-b620c08d2c59,2026-07-08,66.78,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/298489871174?nordt=true
 01bbb43f-2afc-4aa5-b4c8-b620c08d2c59,2024-10-06,49.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/Fast-Ball-124-144-Skyridge-Reverse-Holo-Wizards-WotC-Vintage-Pokemon-PSA-9-Mint-/196613796458?nordt=true
@@ -722,7 +722,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 0181c035-352d-411b-b5c1-eea9d561e044,2026-04-13,17.32,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117127879038?nordt=true
 0181c035-352d-411b-b5c1-eea9d561e044,2026-04-05,23.71,eBay,AUCTION,ok,0,https://www.ebay.com/itm/137165697226?nordt=true
 0181c035-352d-411b-b5c1-eea9d561e044,2025-10-18,32.11,eBay,AUCTION,ok,0,https://www.ebay.com/itm/116821069212?nordt=true
-0181c035-352d-411b-b5c1-eea9d561e044,2024-01-28,21.09,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Lycanroc-GX-226-150-SSR-sm8b-PSA-10-Ultra-Shiny-GX-Pokemon-Card-/335218932605?nordt=true
+0181c035-352d-411b-b5c1-eea9d561e044,2024-01-28,21.09,eBay,AUCTION,WRONG_GRADE,0,https://www.ebay.com/itm/Lycanroc-GX-226-150-SSR-sm8b-PSA-10-Ultra-Shiny-GX-Pokemon-Card-/335218932605?nordt=true
 0181c035-352d-411b-b5c1-eea9d561e044,2023-01-22,20,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pokemon-Lycanroc-GX-Ultra-Shiny-GX-Japanese-Shiny-Full-Art-226-PSA-9-Mint-617-/285106352197?nordt=true
 01d9936f-75ac-4284-881a-79f4fdbc3523,2026-10-13,42,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/298510078950?nordt=true
 01d9936f-75ac-4284-881a-79f4fdbc3523,2026-09-15,29.99,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/168691214601?nordt=true
@@ -818,7 +818,7 @@ asset_id,date,price,source,sale_type,status,outlier,url
 018b75f1-6691-457e-8315-f1f48d15f7ab,2025-02-28,49.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/2002-PSA-9-Graded-Pokemon-Azumarill-026-092-Town-No-Map-Japanese-E-Reader-/197027694027?nordt=true
 018b75f1-6691-457e-8315-f1f48d15f7ab,2025-01-26,32,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pokemon-Azumarill-Town-No-Map-Unlimited-Japanese-Holo-Rare-026-PSA-9-/286271777500?nordt=true
 018b75f1-6691-457e-8315-f1f48d15f7ab,2024-04-21,39.88,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pokemon-Azumarill-Town-No-Map-Unlimited-Japanese-Holo-Rare-026-PSA-9-/285811056511?nordt=true
-0122fe1a-89a0-4204-8a49-96aa93822a87,2026-11-26,389.58,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/128101603949?nordt=true
+0122fe1a-89a0-4204-8a49-96aa93822a87,2026-11-26,384.04,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/128101603949?nordt=true
 0122fe1a-89a0-4204-8a49-96aa93822a87,2026-10-22,403.26,eBay,BEST_OFFER,LISTING_PRICE,0,https://www.ebay.com/itm/336840085199?nordt=true
 0122fe1a-89a0-4204-8a49-96aa93822a87,2026-10-21,399,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/800693515063?nordt=true
 0122fe1a-89a0-4204-8a49-96aa93822a87,2026-10-04,167.7,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287599870009?nordt=true
@@ -1099,3 +1099,4 @@ asset_id,date,price,source,sale_type,status,outlier,url
 01eca420-08cb-4732-b331-fea6b82cb718,2026-10-29,19.95,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/117311703359?nordt=true
 014dc993-543d-4b33-b99f-737a4ce4609f,2026-10-30,19.95,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/298518563259?nordt=true
 0129ebf2-cdd9-4ba3-9f7c-0e00e6f61329,2026-11-22,20.7,eBay,AUCTION,ok,0,https://www.ebay.com/itm/257855682482?nordt=true
+01ac7d1b-ce88-4686-a29b-d7e1ca12be25,2026-12-03,36,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307301172189?nordt=true

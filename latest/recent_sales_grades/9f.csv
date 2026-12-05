@@ -204,8 +204,8 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9f2c488b-e27f-4937-89c7-2d139439efc3,7.0,2026-08-13,29.52,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117331400969?nordt=true
 9f2c488b-e27f-4937-89c7-2d139439efc3,7.0,2025-05-26,10,eBay,AUCTION,ok,0,https://www.ebay.com/itm/306309630171?nordt=true
 9f2c488b-e27f-4937-89c7-2d139439efc3,8.0,2026-07-15,17,eBay,AUCTION,ok,0,https://www.ebay.com/itm/147425014128?nordt=true
-9f2c488b-e27f-4937-89c7-2d139439efc3,8.0,2022-03-10,11.05,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2020-Pokemon-SWSH-Vivid-Voltage-132-Lugia-Holo-PSA-10-GEM-MINT-/384764131852?nordt=true
-9f2c488b-e27f-4937-89c7-2d139439efc3,8.0,2022-02-21,9.51,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2020-Pokemon-SWSH-Vivid-Voltage-132-Lugia-Holo-PSA-10-GEM-MINT-/373931870003?nordt=true
+9f2c488b-e27f-4937-89c7-2d139439efc3,8.0,2022-03-10,11.05,eBay,AUCTION,WRONG_GRADE,0,https://www.ebay.com/itm/2020-Pokemon-SWSH-Vivid-Voltage-132-Lugia-Holo-PSA-10-GEM-MINT-/384764131852?nordt=true
+9f2c488b-e27f-4937-89c7-2d139439efc3,8.0,2022-02-21,9.51,eBay,AUCTION,WRONG_GRADE,0,https://www.ebay.com/itm/2020-Pokemon-SWSH-Vivid-Voltage-132-Lugia-Holo-PSA-10-GEM-MINT-/373931870003?nordt=true
 9f30b05d-98ba-4028-ba79-5f7ae7cef521,7.0,2025-05-05,6.83,eBay,AUCTION,ok,0,https://www.ebay.com/itm/297255110865?nordt=true
 9f30b05d-98ba-4028-ba79-5f7ae7cef521,8.0,2024-01-05,5.51,eBay,AUCTION,ok,0,https://www.ebay.com/itm/PSA-8-MN-MT-Mightyena-Full-Art-Rare-CHR-072-067-Japanese-/355330946736?nordt=true
 9f34c05f-0a2d-4dc0-9a82-c2ac6670d613,6.0,2025-02-02,11.85,eBay,AUCTION,ok,0,https://www.ebay.com/itm/TORNADUS-HOLO-LEGENDARY-TREASURES-POKEMON-BLACK-WHITE-2013-108-PSA-6-/135513639247?nordt=true
@@ -350,7 +350,7 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9f4d27e9-dd52-45cd-98b1-b76ecfdf0126,8.0,2024-12-25,19,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/2004-Pokemon-Japanese-Promo-011-PCG-P-Deoxys-Meiji-Chocolate-PSA-8-NM-Mint-/275618464428?nordt=true
 9f4d27e9-dd52-45cd-98b1-b76ecfdf0126,8.0,2024-09-26,38,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2004-POKEMON-JPN-PROMO-MEIJI-CHOCOLATE-011-DEOXYS-PSA-8-/305791540603?nordt=true
 9f4d27e9-dd52-45cd-98b1-b76ecfdf0126,8.0,2024-04-08,7.35,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Psa-8-Pokemon-Card-Deoxys-011-ADV-P-Non-Holo-Meiji-Promo-Japanese-7979-/395310530137?nordt=true
-9f553ebd-b1b1-4a52-98c6-531ae8ad7b08,6.0,2022-05-09,8.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2020-Pokemon-Sword-Shield-Champions-Path-15-73-Full-Art-Drednaw-Vmax-PSA-5-/304474568337?nordt=true
+9f553ebd-b1b1-4a52-98c6-531ae8ad7b08,6.0,2022-05-09,8.5,eBay,AUCTION,WRONG_GRADE,0,https://www.ebay.com/itm/2020-Pokemon-Sword-Shield-Champions-Path-15-73-Full-Art-Drednaw-Vmax-PSA-5-/304474568337?nordt=true
 9f553ebd-b1b1-4a52-98c6-531ae8ad7b08,6.0,2022-01-09,10,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2020-Pokemon-SWSH-Champions-Path-069-Drednaw-V-Full-art-PSA-6-graded-card-/384658007486?nordt=true
 9f553ebd-b1b1-4a52-98c6-531ae8ad7b08,6.0,2021-12-10,11.69,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/2020-Pokemon-Sword-Shield-Champions-Path-69-73-Full-Art-Drednaw-V-PSA-6-/275030861518?nordt=true
 9f553ebd-b1b1-4a52-98c6-531ae8ad7b08,7.0,2024-04-10,9.01,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2020-Pokemon-SWSH-Champions-Path-069-Drednaw-V-FA-PSA-7-NM-/386905298663?nordt=true
@@ -884,6 +884,7 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,6.0,2025-02-17,79.9,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/2009-POKEMON-RISING-RIVALS-LUXRAY-GL-LV-X-109-ULTRA-RARE-PSA-6-EX-80553104-/296119511607?nordt=true
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,6.0,2024-01-10,30,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/2009-Pokemon-Platinum-Rising-Rivals-Luxray-GL-Lv-X-109-111-PSA-6-/355342705048?nordt=true
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,6.0,2022-10-09,63.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/Rising-Rivals-109-Luxray-GL-LV-X-Holo-PSA-6-/353786887382?nordt=true
+9fa7aa10-f2a4-478a-9ed3-41d26a83e412,7.0,2026-12-03,290,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/900143648868?nordt=true
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,7.0,2026-11-15,300,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/a1b17a52-d79c-11f1-8a23-06ffcf62622d
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,7.0,2026-10-08,730,eBay,AUCTION,ok,0,https://www.ebay.com/itm/298722323580?nordt=true
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,7.0,2026-09-27,700,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/318884568594?nordt=true
@@ -893,7 +894,6 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,7.0,2026-05-04,179.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/168336037403?nordt=true
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,7.0,2024-12-23,69.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/Rising-Rivals-109-Luxray-GL-LV-X-Holo-PSA-7-/353786887405?nordt=true
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,7.0,2024-12-23,69.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/Rising-Rivals-109-Luxray-GL-LV-X-Holo-PSA-7-/353786887400?nordt=true
-9fa7aa10-f2a4-478a-9ed3-41d26a83e412,7.0,2024-12-23,69.99,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/Rising-Rivals-109-Luxray-GL-LV-X-Holo-PSA-7-/353786887396?nordt=true
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,8.0,2026-11-19,492,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=b62c0fbc-907e-487d-9200-3627238500b2
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,8.0,2026-11-19,470,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800909945545?nordt=true
 9fa7aa10-f2a4-478a-9ed3-41d26a83e412,8.0,2026-11-14,900,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/377618556440?nordt=true
@@ -921,7 +921,7 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9fa82a72-db04-463f-92a1-2326460fbeef,4.0,2026-10-27,36,eBay,AUCTION,ok,0,https://www.ebay.com/itm/960093771421?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,4.0,2026-07-25,35,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/187484655047?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,4.0,2025-02-05,7.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2001-Pokemon-Neo-Discovery-Poliwrath-9-HOLO-PSA-4-VG-EX-RARE-TCG-CARD-/156662273572?nordt=true
-9fa82a72-db04-463f-92a1-2326460fbeef,4.0,2024-06-21,14.43,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/2001-Neo-Discovery-9-Poliwrath-Holo-PSA-6-/395466026919?nordt=true
+9fa82a72-db04-463f-92a1-2326460fbeef,4.0,2024-06-21,14.43,eBay,BEST_OFFER,WRONG_GRADE,0,https://www.ebay.com/itm/2001-Neo-Discovery-9-Poliwrath-Holo-PSA-6-/395466026919?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,4.0,2024-01-09,15,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/Pokemon-Neo-Discovery-1st-Edition-Poliwrath-HOLO-9-PSA-4v-/115982749230?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,4.0,2023-06-29,8.4,Goldin Auctions,AUCTION,ok,0,https://goldin.co/item/2001-pokemon-neo-discovery-9-poliwrath-holo-psa-41mv6s
 9fa82a72-db04-463f-92a1-2326460fbeef,4.0,2023-05-25,10.8,Goldin Auctions,AUCTION,ok,0,https://goldin.co/item/2001-p-m-neo-discovery-holofoil-9-poliwrath-psa-vg-ex-4suwyo
@@ -956,6 +956,7 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9fa82a72-db04-463f-92a1-2326460fbeef,7.0,2026-05-22,75,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/298336903724?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,7.0,2026-05-16,54.55,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/406895775391?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,7.0,2026-04-19,27,eBay,AUCTION,ok,0,https://www.ebay.com/itm/157829388192?nordt=true
+9fa82a72-db04-463f-92a1-2326460fbeef,8.0,2026-12-03,94.8,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=394b289d-f1d8-45f9-b838-3cd94f872457
 9fa82a72-db04-463f-92a1-2326460fbeef,8.0,2026-11-22,90,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/307294226153?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,8.0,2026-11-01,102.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/960115711300?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,8.0,2026-10-22,104.46,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/287543732732?nordt=true
@@ -965,7 +966,6 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9fa82a72-db04-463f-92a1-2326460fbeef,8.0,2026-10-03,65,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/227550596755?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,8.0,2026-09-26,116,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/298498721417?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,8.0,2026-09-24,95,eBay,AUCTION,ok,0,https://www.ebay.com/itm/318872253339?nordt=true
-9fa82a72-db04-463f-92a1-2326460fbeef,8.0,2026-09-11,95,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/178388293504?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,8.5,2024-02-16,35,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pokemon-TCG-Poliwrath-Neo-Discovery-PSA-NM-MT-8-5-Holo-Unlimited-Holo-Rare-/156053858604?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,8.5,2021-09-12,61,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/Pokemon-Poliwrath-9-75-Holo-Neo-Discovery-Psa-8-5-/114983124106?nordt=true
 9fa82a72-db04-463f-92a1-2326460fbeef,8.5,2021-04-14,38,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2001-NEO-DISCOVERY-SET-POLIWRATH-HOLO-PSA-8-5-/154406295113?nordt=true
@@ -1129,6 +1129,7 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9fc04266-cf93-4427-a18b-99d29c998313,7.0,2026-08-28,192.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307137553689?nordt=true
 9fc04266-cf93-4427-a18b-99d29c998313,7.0,2026-08-23,132.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/287524902255?nordt=true
 9fc04266-cf93-4427-a18b-99d29c998313,7.0,2026-08-18,172.19,eBay,AUCTION,ok,0,https://www.ebay.com/itm/188779127100?nordt=true
+9fc04266-cf93-4427-a18b-99d29c998313,8.0,2026-12-03,643.2,Alt,AUCTION,PENDING,0,https://alt.xyz/exchange/select-listing?ids=6d65703e-d089-424a-b7c1-a1ee383d1c63
 9fc04266-cf93-4427-a18b-99d29c998313,8.0,2026-12-02,810,eBay,AUCTION,ok,0,https://www.ebay.com/itm/800947476555?nordt=true
 9fc04266-cf93-4427-a18b-99d29c998313,8.0,2026-11-19,634.8,Alt,AUCTION,ok,0,https://alt.xyz/exchange/select-listing?ids=cf6e1332-3315-4fdb-8b95-8a33063857a2
 9fc04266-cf93-4427-a18b-99d29c998313,8.0,2026-11-09,1125,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/880090012501?nordt=true
@@ -1138,7 +1139,6 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9fc04266-cf93-4427-a18b-99d29c998313,8.0,2026-10-18,990,PWCC Weekly Auctions,AUCTION,ok,0,https://www.fanaticscollect.com/weekly/e867641a-c3e3-11f1-ab38-02fffb96cfc9
 9fc04266-cf93-4427-a18b-99d29c998313,8.0,2026-10-14,1100,eBay,AUCTION,ok,0,https://www.ebay.com/itm/307216563889?nordt=true
 9fc04266-cf93-4427-a18b-99d29c998313,8.0,2026-10-05,635.44,eBay,BEST_OFFER,ok,0,https://www.ebay.com/itm/366712899776?nordt=true
-9fc04266-cf93-4427-a18b-99d29c998313,8.0,2026-09-08,594.89,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/298637168555?nordt=true
 9fc04266-cf93-4427-a18b-99d29c998313,8.5,2026-07-08,598.55,eBay,BEST_OFFER,ok,1,https://www.ebay.com/itm/398116521809?nordt=true
 9fc04266-cf93-4427-a18b-99d29c998313,8.5,2024-12-15,35,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2009-Pokemon-Platinum-Giratina-Holo-PSA-8-5-/226480761411?nordt=true
 9fc0fa7a-94f3-48a1-8542-de5be004ea0c,6.0,2026-04-12,7.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/117123890666?nordt=true
@@ -1192,7 +1192,7 @@ asset_id,grade,date,price,source,sale_type,status,outlier,url
 9fdeedb8-6216-4c3f-b21b-1b37de07e9c6,6.0,2026-10-16,50,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/117431991259?nordt=true
 9fdeedb8-6216-4c3f-b21b-1b37de07e9c6,6.0,2026-10-04,11,eBay,AUCTION,ok,0,https://www.ebay.com/itm/227539354762?nordt=true
 9fdeedb8-6216-4c3f-b21b-1b37de07e9c6,6.0,2026-09-02,16.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/158227045395?nordt=true
-9fdeedb8-6216-4c3f-b21b-1b37de07e9c6,6.0,2024-11-13,9.57,eBay,AUCTION,ok,0,https://www.ebay.com/itm/Pikachu-SM183-Black-Star-Promo-PSA-Graded-8-Black-Star-Promo-/326329563537?nordt=true
+9fdeedb8-6216-4c3f-b21b-1b37de07e9c6,6.0,2024-11-13,9.57,eBay,AUCTION,WRONG_GRADE,0,https://www.ebay.com/itm/Pikachu-SM183-Black-Star-Promo-PSA-Graded-8-Black-Star-Promo-/326329563537?nordt=true
 9fdeedb8-6216-4c3f-b21b-1b37de07e9c6,6.0,2024-09-01,7.5,eBay,AUCTION,ok,0,https://www.ebay.com/itm/2019-Pokemon-SM-Blk-Str-Promo-UB-SNGL-BLST-Pikachu-Holo-PSA-6-/387329430338?nordt=true
 9fdeedb8-6216-4c3f-b21b-1b37de07e9c6,6.0,2024-08-07,8.5,eBay,AUCTION,RELISTED,0,https://www.ebay.com/itm/2019-Pokemon-SM-Blk-Str-Promo-UB-SNGL-BLST-Pikachu-Holo-PSA-6-/387253105258?nordt=true
 9fdeedb8-6216-4c3f-b21b-1b37de07e9c6,6.0,2024-07-31,10,eBay,BUY_IT_NOW,ok,0,https://www.ebay.com/itm/2019-Pokemon-Pikachu-Holo-SM183-PSA-6-EX-MT-Unbroken-Bonds-Blister-Black-Star-/276487755909?nordt=true
