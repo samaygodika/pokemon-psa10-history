@@ -116,6 +116,36 @@ def test_candidates():
         print("candidates ok")
 
 
+def test_lower_candidates():
+    """PSA 1 - 8.5 (2026-12-05): a grades/ row with last_sale_unconfirmed = 1 puts its newest completed eBay sale
+    from recent_sales_grades/ in the queue, merged with the PSA 10 / 9 ones by date."""
+    with tempfile.TemporaryDirectory() as tmp:
+        latest = Path(tmp) / "latest"
+        _write(latest / "cards.csv", ["asset_id", "last_sale_unconfirmed", "psa9_last_sale_unconfirmed"], [
+            {"asset_id": A, "last_sale_unconfirmed": "1"}])
+        rc = ["asset_id", "date", "price", "source", "sale_type", "status", "outlier", "outlier_side", "url"]
+        _write(latest / "recent_sales" / "0a.csv", rc, [
+            {"asset_id": A, "date": "2026-10-18", "price": "9000", "status": "ok", "outlier": "1", "outlier_side": "high", "url": "https://www.ebay.com/itm/100000000001"}])
+        gc = ["asset_id", "grading_company", "grade", "last_sale_unconfirmed"]
+        _write(latest / "grades" / "0a.csv", gc, [
+            {"asset_id": A, "grade": "8.0", "last_sale_unconfirmed": "1"},
+            {"asset_id": A, "grade": "7.0", "last_sale_unconfirmed": "0"},          # not held
+            {"asset_id": B, "grade": "8.5", "last_sale_unconfirmed": "1"}])
+        _write(latest / "grades" / "1c.csv", gc, [{"asset_id": C, "grade": "5.0", "last_sale_unconfirmed": "1"}])
+        sc = ["asset_id", "grade", "date", "price", "source", "sale_type", "status", "outlier", "outlier_side", "url"]
+        _write(latest / "recent_sales_grades" / "0a.csv", sc, [
+            {"asset_id": A, "grade": "8.0", "date": "2026-10-19", "price": "40", "status": "NOT_PAID", "url": "https://www.ebay.com/itm/200000000009"},
+            {"asset_id": A, "grade": "8.0", "date": "2026-10-19", "price": "900", "status": "ok", "outlier": "1", "outlier_side": "high", "url": "https://www.ebay.com/itm/200000000001"},
+            {"asset_id": A, "grade": "8.0", "date": "2026-10-02", "price": "90", "status": "ok", "url": "https://www.ebay.com/itm/200000000002"},
+            {"asset_id": A, "grade": "7.0", "date": "2026-10-20", "price": "700", "status": "ok", "outlier": "1", "url": "https://www.ebay.com/itm/200000000003"},
+            {"asset_id": B, "grade": "8.5", "date": "2026-10-17", "price": "60", "status": "ok", "outlier": "1", "outlier_side": "low", "url": "https://www.ebay.com/itm/200000000004"}])
+        # C's grades shard has no recent_sales_grades shard: nothing to ask
+        got = stc.candidates(latest, {})
+        assert [(t[0], t[1], t[2]) for t in got] == [("200000000001", A, "8.0"), ("100000000001", A, "10.0"), ("200000000004", B, "8.5")], got
+        assert [t[0] for t in stc.candidates(latest, {("200000000001", A, "8.0"): {}})] == ["100000000001", "200000000004"], "on file: skipped"
+        print("lower-grade candidates ok")
+
+
 class Resp(io.BytesIO):
     def __enter__(self): return self
     def __exit__(self, *a): return False
@@ -204,5 +234,6 @@ def test_check_apply_and_metrics():
 if __name__ == "__main__":
     test_judge()
     test_candidates()
+    test_lower_candidates()
     test_check_apply_and_metrics()
     print("all sale-title-check checks passed")

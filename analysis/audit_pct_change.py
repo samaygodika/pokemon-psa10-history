@@ -65,6 +65,10 @@ Definitions audited (README, "The data PokeSniper gets"):
                    grade, day, price to the cent and, when both sides have a URL, the same listing
                    (the eBay item id for eBay links, so ?nordt=true does not matter). Read here
                    straight from that file, not through history/flagged_sales.py.
+  WRONG_GRADE      (2026-12-05) an eBay sale whose URL still carries the title, and the title names one PSA
+                   grade that is not the sale's (a "PSA 9" listing stored as PSA 8): treated exactly like
+                   REMOVED. "PSA-8-5" reads as 8 or 8.5; a grade that is the slug's last word may have been
+                   cut short (1 -> 10, 8 -> 8.5); two grades with nothing in common hold nothing.
   last_sale_newer_price / _date  (2026-10-20) when last_sale_status is pending / unpaid / relisted,
                    the price and date of the newest-day sale in that state (the dearest on a tie);
                    blank otherwise. psa9_ pair the same over the PSA 9 sales.
@@ -105,7 +109,37 @@ STATUS = {"PENDING": "pending", "PAYMENT_INITIATED": "pending", "NOT_PAID": "unp
 MIRRORS = ("fanaticscollect.com", "pwccmarketplace.com")
 EBAY_RX = re.compile(r"ebay\.[a-z.]+/itm/(?:[^/?#]+/)?(\d{9,})")   # the eBay legacy item id in a sale URL (2026-10-20)
 TITLE_CHECKS = STORE / "sale_title_checks.csv"
-NOT_LISTED = ("REMOVED", "FLAGGED")
+NOT_LISTED = ("REMOVED", "FLAGGED", "WRONG_GRADE")
+# (2026-12-05) An eBay link that still carries the listing's title, ebay.com/itm/<Title-Words>/<id>, names a PSA
+# grade after the word PSA ("PSA-9", "PSA9", "PSA-GEM-MT-10"). Read here with regexes of its own, not through
+# history/title_grade.py.
+SLUG_TITLE_RX = re.compile(r"ebay\.[a-z.]+/itm/([^/?#]*[a-z][^/?#]*)/\d+", re.I)
+PSA_GRADE_RX = re.compile(r"(?:^|-)psa(?:(?:-(?:gem|gm|mint|mt|nm|near|ex|vg|graded|grade|pristine|good|fair|poor|pr|fr|gd|exmt|nmmt)){0,3}-|)(10|[1-9])(-5)?(?=-|$)")
+GRADE_BEFORE_RX = re.compile(r"(?:^|-)(?:gem|gm|mint|mt|nm)-(10|[1-9])-psa-(?:10|[1-9])(?=-|$)")
+
+
+def slug_wrong_grade(url, grade):
+    """WRONG_GRADE: the slug's PSA grades agree (one reading in common) and none of them is the sale's."""
+    if not url or "psa" not in url.lower():
+        return False
+    m = SLUG_TITLE_RX.search(url)
+    if not m:
+        return False
+    slug = "-".join(w for w in re.split(r"[^a-z0-9]+", m.group(1).lower()) if w)
+    readings = []
+    for x in PSA_GRADE_RX.finditer(slug):
+        g = int(x.group(1))
+        r = {float(g)}
+        if x.group(2) and g < 10:
+            r.add(g + 0.5)
+        if x.end() == len(slug):                 # cut short by eBay at the end of the slug?
+            r |= {10.0} if g == 1 else ({g + 0.5} if g < 10 else set())
+        readings.append(r)
+    for x in GRADE_BEFORE_RX.finditer(slug):
+        readings.append({float(x.group(1))})
+    if not readings or not set.intersection(*readings):
+        return False
+    return float(grade) not in set.union(*readings)
 
 
 def _cents(price):
@@ -183,6 +217,8 @@ def load_sales():
                 status = s["skipped_reason"] or ""
                 if flags and is_flagged(flags, s["asset_id"], s["grade"], s["date"], price, s["url"] or ""):
                     status = "FLAGGED"
+                elif status != "REMOVED" and slug_wrong_grade(s["url"], s["grade"]):
+                    status = "WRONG_GRADE"
                 rows[s["grade"]].append((s["asset_id"], date.fromisoformat(s["date"][:10]), price, s["source"] or "",
                                          status, mirror_of(s["url"] or ""), s["url"] or ""))
     return {g: _dedupe_buy_now(_dedupe_mirrors(rows[g])) for g in GRADES}

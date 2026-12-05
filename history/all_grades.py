@@ -110,6 +110,7 @@ sys.path.insert(0, str(HERE))
 import flags  # noqa: E402
 import metrics  # noqa: E402
 import flagged_sales  # noqa: E402
+import title_grade  # noqa: E402
 from ingest import GRADE_LIVE, GRADE_LIVE_META, GRADE_POPS, POP_GRADES, grade_pops_row, pop_col  # noqa: E402
 import manifest  # noqa: E402
 
@@ -136,6 +137,9 @@ EVERY_RECENT_N = metrics.RECENT_N
 # Live listings at PSA 1 - 8.5 (2026-12-04): cards.csv's PSA 10 listing columns, same rules, from one bulk pull of
 # alt.xyz's listing index (history/live_listings_grades.csv, ingest.ingest_grade_listings), at the end of grades/ rows
 EVERY_LIVE_COLS = metrics.LIVE_COLS + ["lowest_bin_first_seen", "next_auction_bid_suspect", "lowest_bin_suspect"]
+# eBay's title of a held newest sale (history/sale_title_check.py), as cards.csv last_sale_title_check: the last column
+# of every grades/ row (2026-12-05, Sid: "Can the eBay title check cover grades 1 to 8.5 too?")
+EVERY_CHECK_COLS = ["last_sale_title_check"]
 EVERY_AUCTIONS = "live_auctions_grades.csv"   # every running auction at PSA 1 - 8.5, live_auctions.csv's columns
 
 
@@ -175,6 +179,8 @@ def load_sales(store, assets, grades=GRADES):
                 status = s.get("skipped_reason") or "ok"
                 if flags and flagged_sales.match(flags, s["asset_id"], s["grade"], s["date"], price, s.get("url") or ""):
                     status = flagged_sales.FLAGGED
+                elif status != "REMOVED" and title_grade.wrong_grade(s.get("url"), s["grade"]):
+                    status = title_grade.WRONG_GRADE   # the URL slug names another PSA grade (metrics.load_sales, 2026-12-05)
                 raw[s["grade"]][s["asset_id"]].append((metrics.d(s["date"]), price, s.get("source") or "", s.get("sale_type") or "",
                                                        status, s.get("url") or ""))
     return {g: metrics.clean_grade(g, raw[g]) for g in grades}
@@ -382,6 +388,7 @@ def build_every_card(store=HERE, latest=LATEST.parent, today=None):
               "(no --every-grade run), latest/grades/ not written")
         return None
     by_grade = load_sales(store, None, EVERY_GRADES)
+    title_checks = metrics.load_title_checks(store)
     with_sales = {aid for g in EVERY_GRADES for aid in by_grade[g][3]}
     live, live_checked = load_grade_live(store)
     with_listings = {aid for aid, _ in live} & set(assets)   # a listing on a record the feed doesn't know: no row
@@ -401,7 +408,9 @@ def build_every_card(store=HERE, latest=LATEST.parent, today=None):
             row = grade_row(ident, g, card_pops, clean, raw, held_high.get(aid, []), single_high.get(aid, set()),
                             outliers.get(aid, 0), today)
             row.update(grade_live_cols(row, live_checked, listings, clean, today))
-            rows[aid[:2]].append([row[c] for c in EVERY_COLS + EVERY_LIVE_COLS])
+            ok = [t for t in raw if t[4] == "ok"]
+            row["last_sale_title_check"] = metrics.title_check(max(ok) if ok else None, aid, g, title_checks)
+            rows[aid[:2]].append([row[c] for c in EVERY_COLS + EVERY_LIVE_COLS + EVERY_CHECK_COLS])
             n_rows += 1
             n_listing_only += not raw and not (newest_pop and metrics.to_int(newest_pop.get(pop_col(g))))
             filled["rows_with_live_auction"] += bool(row["live_auction_count"])
@@ -417,7 +426,7 @@ def build_every_card(store=HERE, latest=LATEST.parent, today=None):
                 recent[aid[:2]].append([aid, g, sd.isoformat(), metrics.fmt(price), src, stype, status, outlier,
                                         metrics.sale_link(url)])
                 n_recent += 1
-    write_shards(latest / EVERY_DIR, EVERY_COLS + EVERY_LIVE_COLS, rows)
+    write_shards(latest / EVERY_DIR, EVERY_COLS + EVERY_LIVE_COLS + EVERY_CHECK_COLS, rows)
     write_shards(latest / EVERY_SALES_DIR, SALE_COLS, recent)
     auctions.sort(key=lambda a: (a["asset_id"], -float(a["grade"]), metrics.when(a["end"])))
     with open(latest / EVERY_AUCTIONS, "w", newline="", encoding="utf-8") as f:

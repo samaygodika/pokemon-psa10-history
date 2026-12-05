@@ -379,6 +379,7 @@ from ingest import utc_iso, when   # noqa: E402  (the store's UTC time form; Car
 from ebay_verify import item_id as ebay_item_id   # noqa: E402  (the eBay item id in a sale URL, for the title check)
 from ebay_verify import sale_link   # noqa: E402  (eBay sale links get ?nordt=true in latest/, 2026-11-23)
 import flagged_sales   # noqa: E402  (Sid's flagged sales, 2026-10-28)
+import title_grade   # noqa: E402  (an eBay sale whose URL slug names another PSA grade, 2026-12-05)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -447,7 +448,7 @@ PSA9_WINDOW_COLS = ([f"psa9_price_chg_{w}_pct" for w in ("60d", "90d", "180d", "
 SINGLE_COLS = ["last_sale_single", "psa9_last_sale_single", "last_sale_status", "psa9_last_sale_status"]   # 2026-10-18, the last columns
 SALE_STATUS = {"ok": "completed", "PENDING": "pending", "PAYMENT_INITIATED": "pending", "NOT_PAID": "unpaid", "RELISTED": "relisted"}
 NOT_COMPLETED = ("PENDING", "PAYMENT_INITIATED", "NOT_PAID", "RELISTED")   # same-day tie order: the state the user most needs first
-NOT_LISTED = ("REMOVED", flagged_sales.FLAGGED)   # ingest's mark for a sale alt.xyz dropped outright: not listed, so never the newest listed sale (2026-10-20); a sale Sid flagged, the same (2026-10-28)
+NOT_LISTED = ("REMOVED", flagged_sales.FLAGGED, title_grade.WRONG_GRADE)   # ingest's mark for a sale alt.xyz dropped outright: not listed, so never the newest listed sale (2026-10-20); a sale Sid flagged, the same (2026-10-28); an eBay sale titled another PSA grade, the same (2026-12-05)
 NEWER_COLS = ["last_sale_newer_price", "last_sale_newer_date", "psa9_last_sale_newer_price", "psa9_last_sale_newer_date"]   # 2026-10-20
 TITLE_COLS = ["last_sale_title_check", "psa9_last_sale_title_check"]   # 2026-10-20, the last columns
 TITLE_CHECKS = "sale_title_checks.csv"   # history/sale_title_check.py's answers: (item_id, asset_id, grade) -> status
@@ -550,7 +551,8 @@ def load_sales(store):
     filter still holds back on the high side (drop_outliers); single_high =
     {asset_id: {(date, price), ...}} the subset of those at which the filter was in
     its stale or thin band (last_sale_single, 2026-10-18). A sale Sid flagged (history/flagged_sales.csv)
-    gets the status FLAGGED (2026-10-28)."""
+    gets the status FLAGGED (2026-10-28). An eBay sale whose URL slug names one other PSA grade gets the
+    status WRONG_GRADE (history/title_grade.py, 2026-12-05); a REMOVED sale keeps that mark."""
     raw = {g: defaultdict(list) for g in GRADES}
     flags, hit = flagged_sales.load(store), set()
     for p in sorted((store / "sales").glob("*.csv")):
@@ -569,6 +571,8 @@ def load_sales(store):
                 if f:
                     status = flagged_sales.FLAGGED
                     hit.add((s["asset_id"], s["grade"], f))
+                elif status != "REMOVED" and title_grade.wrong_grade(s.get("url"), s["grade"]):
+                    status = title_grade.WRONG_GRADE
                 raw[s["grade"]][s["asset_id"]].append((d(s["date"]), price, s.get("source") or "", s.get("sale_type") or "", status, s.get("url") or ""))
     if flags:
         print(f"  flagged sales: {len(hit)} of {flagged_sales.n_flags(flags)} flag(s) matched a stored PSA 10 / 9 sale", file=sys.stderr)

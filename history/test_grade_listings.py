@@ -193,7 +193,7 @@ def test_ingest_and_build():
         auctions = _read(latest / all_grades.EVERY_AUCTIONS)
         assert [(r["asset_id"], r["grade"], r["bid"], r["url"]) for r in auctions] == [(A, "8", "40", "https://www.ebay.com/itm/200000001")]
         man = json.load(open(latest / "grades" / "manifest.json"))
-        assert man["columns"] == all_grades.EVERY_COLS + all_grades.EVERY_LIVE_COLS
+        assert man["columns"] == all_grades.EVERY_COLS + all_grades.EVERY_LIVE_COLS + all_grades.EVERY_CHECK_COLS
         summary = json.load(open(latest / "grades" / "summary.json"))
         assert (summary["listings_checked_at"], summary["rows_with_live_auction"], summary["rows_with_bin_listing"],
                 summary["rows_listing_only"], summary["live_auctions"]) == ("2026-12-04T03:00:00+00:00", 1, 2, 1, 1), summary

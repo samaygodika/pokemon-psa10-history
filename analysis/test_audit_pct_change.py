@@ -145,7 +145,24 @@ def test_audit_fails_a_feed_that_ignored_the_flag():
         assert "--- volume_90d" in out and "--- volume_1y" in out and "--- clean_last_sale_date" in out, out
 
 
+def test_slug_rule_matches_feed():
+    """(2026-12-05) the audit's own slug reader agrees with history/title_grade.py on every case it covers."""
+    import title_grade
+    E = "https://www.ebay.com/itm/"
+    slugs = ["Erikas-Clefable-3-132-PSA-9-MINT-", "Computer-Search-Base-Set-2-PSA9-", "Pokemon-PSA-GEM-MT-10-Pikachu-",
+             "Moltres-Holo-1st-Edition-NEAR-MINT-MINT-PSA-8-5-", "hidden-fates-secret-rare-psa-1-", "Pokemon-Mint-9-PSA-3-70-",
+             "Pokemon-PSA-9-and-PSA-10-lot-", "PSA-1st-Edition-Holographic-Vaporeon-", "Charizard-Holo-PSA-9-PSA-9-",
+             "Charizard-PSA-09-", "Charizard-PSA-100-", "PSA-7-5-Dragonite-4-HOLO-Fossil-", "Pikachu-psa-10-gem-mint-", "Gervon-Dexter-Red-Auto-RC-PSA-GD1-Florida-Gators-", "pikachu-vmax-psa-9-and-10-"]
+    for slug in slugs:
+        for g in ("10.0", "9.0", "8.5", "8.0", "7.5", "7.0", "3.0", "1.0"):
+            u = f"{E}{slug}/123456789012"
+            assert audit.slug_wrong_grade(u, g) == title_grade.wrong_grade(u, g), (slug, g)
+    assert not audit.slug_wrong_grade(f"{E}123456789012", "8.0")
+    print("slug rule: audit == feed ok")
+
+
 if __name__ == "__main__":
+    test_slug_rule_matches_feed()
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for t in tests:
         t()

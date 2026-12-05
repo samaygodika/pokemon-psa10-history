@@ -3,7 +3,8 @@
 check on far-out sales (catches mislabeled listings)").
 
 When a card's newest sale is one the outlier filter holds back (last_sale_unconfirmed = 1 in
-latest/cards.csv, psa9_last_sale_unconfirmed for PSA 9) and it is an eBay item, ask eBay's Browse
+latest/cards.csv, psa9_last_sale_unconfirmed for PSA 9, and since 2026-12-05 last_sale_unconfirmed in a
+latest/grades/ row for PSA 1 - 8.5) and it is an eBay item, ask eBay's Browse
 API for the sold item's own record (getItemByLegacyId: the call, keyset and daily budget of
 ebay_verify.py) and judge its TITLE against the card record alt.xyz attached the sale to. alt.xyz
 pairs eBay sales to its card records by text: on the 1st Edition Base Set Charizard it lists more
@@ -24,7 +25,8 @@ check    picks up to --budget (item, card, grade) triples not yet on file, newes
          calls off that verify's budget). Nothing in history/ changes.
 apply    folds DIR/title_results.csv into history/sale_title_checks.csv. Idempotent; a verdict on
          file is kept (a sold item's title never changes). metrics.py reads that file into
-         cards.csv last_sale_title_check / psa9_last_sale_title_check for the newest sale.
+         cards.csv last_sale_title_check / psa9_last_sale_title_check for the newest sale, and
+         all_grades.py into the grades/ rows' last_sale_title_check (PSA 1 - 8.5, 2026-12-05).
 rejudge  after a change to judge(): every stored title is judged again (unavailable rows stay).
 
 Verdicts (judge):
@@ -74,6 +76,7 @@ STATUSES = ("ok", "mismatch", "unclear", "unavailable")
 DEFAULT_BUDGET = 400                   # eBay calls per run: ~1,300 held eBay sales to ask about once (2026-10-20), then a few dozen a day
 # grade -> (the cards.csv flag that says the newest sale at that grade is held, the shard dir with the sale's URL)
 HELD_COLS = {"10.0": ("last_sale_unconfirmed", "recent_sales"), "9.0": ("psa9_last_sale_unconfirmed", "recent_sales_psa9")}
+LOWER_DIRS = ("grades", "recent_sales_grades")   # PSA 1 - 8.5: the rows (last_sale_unconfirmed) and their last 10 sales (2026-12-05)
 FRACTION_RX = re.compile(r"(?<![a-z0-9])#?([a-z]{0,2}\d{1,3})\s?/\s?([a-z]{0,2}\d{1,3})(?![a-z0-9/])")   # "4/102", "#17/17", "H28/H32"; not a date's "12/25/2024"
 
 
@@ -157,7 +160,31 @@ def candidates(latest, checks):
                 iid = ebay_verify.item_id(r["url"])
                 if iid and (iid, aid, g) not in checks:
                     out.append((iid, aid, g, r["date"], ingest.to_float(r["price"]) or 0.0))
+    out += lower_candidates(latest, checks)
     out.sort(key=lambda t: (t[3], t[4]), reverse=True)
+    return out
+
+
+def lower_candidates(latest, checks):
+    """candidates() at PSA 1 - 8.5 (2026-12-05, Sid on PR #1: "Can the eBay title check cover grades 1 to 8.5
+    too?"): every latest/grades/ row whose last_sale_unconfirmed is 1, its newest completed sale read off
+    latest/recent_sales_grades/ (newest first per card and grade, as recent_sales/)."""
+    out = []
+    gdir, sdir = Path(latest) / LOWER_DIRS[0], Path(latest) / LOWER_DIRS[1]
+    for gp in sorted(gdir.glob("*.csv")):
+        held = {(r["asset_id"], r["grade"]) for r in ingest.read_csv(gp) if r.get("last_sale_unconfirmed") == "1"}
+        sp = sdir / gp.name
+        if not held or not sp.exists():
+            continue
+        seen = set()
+        for r in ingest.read_csv(sp):
+            k = (r["asset_id"], r["grade"])
+            if k not in held or k in seen or r["status"] != "ok":
+                continue
+            seen.add(k)
+            iid = ebay_verify.item_id(r["url"])
+            if iid and (iid, k[0], k[1]) not in checks:
+                out.append((iid, k[0], k[1], r["date"], ingest.to_float(r["price"]) or 0.0))
     return out
 
 
