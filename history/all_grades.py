@@ -123,7 +123,7 @@ GRADE_COLS = (IDENTITY + ["grading_company", "grade", "pop", "pop_date", "pop_30
                           "cap_price"] + [f"cap_price_{w}_ago" for w in metrics.CAP_WINDOWS]
               + [f"volume_{w}" for w in metrics.CAP_WINDOWS] + [f"price_chg_{w}_pct" for w in metrics.CAP_WINDOWS]
               + ["chg_held_windows", "highest_sale", "lowest_sale", "sales_first_date", "outliers_excluded"])
-SALE_COLS = ["asset_id", "grade", "date", "price", "source", "sale_type", "status", "outlier", "url"]
+SALE_COLS = ["asset_id", "grade", "date", "price", "source", "sale_type", "status", "outlier", "outlier_side", "url"]   # outlier_side 2026-12-05
 # Every card (build_every_card, 2026-11-25): the grades cards.csv does not carry, and where they go
 EVERY_GRADES = [g for g in GRADES if g not in ("9.0", "10.0")]   # 1.0 .. 8.5
 EVERY_DIR, EVERY_SALES_DIR = "grades", "recent_sales_grades"
@@ -275,9 +275,10 @@ def build(store=HERE, out=LATEST, today=None):
             rows.append(grade_row(ident, g, pops.get(aid), clean, raw, held_high.get(aid, []), single_high.get(aid, set()),
                                   outliers.get(aid, 0), today))
             clean_keys = {(t[0], t[1]) for t in clean}
+            high_keys = {(t[0], t[1]) for t in held_high.get(aid, [])}
             for sd, price, src, stype, status, url in sorted(raw, reverse=True):
-                outlier = 1 if (status == "ok" and (sd, price) not in clean_keys) else 0
-                sale_rows.append([aid, g, sd.isoformat(), metrics.fmt(price), src, stype, status, outlier,
+                outlier, side = metrics.held_side(status, sd, price, clean_keys, high_keys)
+                sale_rows.append([aid, g, sd.isoformat(), metrics.fmt(price), src, stype, status, outlier, side,
                                   metrics.sale_link(url)])
                 n_sales += 1
     out.mkdir(parents=True, exist_ok=True)
@@ -421,9 +422,10 @@ def build_every_card(store=HERE, latest=LATEST.parent, today=None):
                                              metrics.ref_price(clean, today))
             n_clean += row["sales_total"]
             clean_keys = {(t[0], t[1]) for t in clean}
+            high_keys = {(t[0], t[1]) for t in held_high.get(aid, [])}
             for sd, price, src, stype, status, url in sorted(raw, reverse=True)[:EVERY_RECENT_N]:
-                outlier = 1 if (status == "ok" and (sd, price) not in clean_keys) else 0
-                recent[aid[:2]].append([aid, g, sd.isoformat(), metrics.fmt(price), src, stype, status, outlier,
+                outlier, side = metrics.held_side(status, sd, price, clean_keys, high_keys)
+                recent[aid[:2]].append([aid, g, sd.isoformat(), metrics.fmt(price), src, stype, status, outlier, side,
                                         metrics.sale_link(url)])
                 n_recent += 1
     write_shards(latest / EVERY_DIR, EVERY_COLS + EVERY_LIVE_COLS + EVERY_CHECK_COLS, rows)

@@ -396,7 +396,7 @@ DERIVED_COLS = ["clean_last_sale_price", "clean_last_sale_date", "clean_last_sal
                 "volume_30d", "volume_90d", "volume_1y", "pop_30d_ago", "pop_chg_30d",
                 "median_last_3", "sales_first_date", "sales_total", "history_days"]
 SERIES_COLS = ["asset_id", "week_start", "n_sales", "median_price", "low", "high"]
-RECENT_COLS = ["asset_id", "date", "price", "source", "sale_type", "status", "outlier", "url"]
+RECENT_COLS = ["asset_id", "date", "price", "source", "sale_type", "status", "outlier", "outlier_side", "url"]   # outlier_side 2026-12-05
 RECENT_N = 10
 CLEAN_SALES_COLS = ["asset_id", "grade", "sales"]
 
@@ -1114,18 +1114,31 @@ def ebay_verified_at(row, ebay_live, prefix=""):
     return {prefix + "lowest_bin_verified_at": ebay_live.get(iid, "") if iid else ""}
 
 
-def write_recent(recent_dir, raw_sales, sales):
+def held_side(status, sd, price, clean_keys, high_keys):
+    """(outlier, outlier_side) of one sale in recent_sales/ (and the every-grade sale files): outlier 1 = a
+    completed sale the outlier filter holds back, 0 otherwise; outlier_side = "high" when it is held above
+    the band (drop_outliers' held_high), "low" when below, blank when not held (2026-12-05, Sid: say which
+    side, as the sale-history release does). clean_keys / high_keys = {(date, price)} of the card's
+    accepted and held-high sales at that grade."""
+    if status != "ok" or (sd, price) in clean_keys:
+        return 0, ""
+    return 1, ("high" if (sd, price) in high_keys else "low")
+
+
+def write_recent(recent_dir, raw_sales, sales, held_high=None):
     recent_dir.mkdir(parents=True, exist_ok=True)
     for old_f in recent_dir.glob("*.csv"):
         old_f.unlink()
     rshards = defaultdict(list)
     n_recent = 0
+    held_high = held_high or {}
     for aid, lst in raw_sales.items():
         clean_keys = {(t[0], t[1]) for t in sales.get(aid, [])}
+        high_keys = {(t[0], t[1]) for t in held_high.get(aid, [])}
         lst.sort(reverse=True)
         for sd, price, src, stype, status, url in lst[:RECENT_N]:
-            outlier = 1 if (status == "ok" and (sd, price) not in clean_keys) else 0
-            rshards[aid[:2]].append([aid, sd.isoformat(), fmt(price), src, stype, status, outlier, sale_link(url)])
+            outlier, side = held_side(status, sd, price, clean_keys, high_keys)
+            rshards[aid[:2]].append([aid, sd.isoformat(), fmt(price), src, stype, status, outlier, side, sale_link(url)])
             n_recent += 1
     for shard, rows_ in rshards.items():
         with open(recent_dir / f"{shard}.csv", "w", newline="", encoding="utf-8") as f:
@@ -1363,11 +1376,11 @@ def build(store=HERE, out=LATEST):
             w.writerows(rows_)
 
     # Last RECENT_N sales per asset, newest first, flagged rows included with
-    # their status, held-back rows marked outlier=1 — for the app's "last 10
+    # their status, held-back rows marked outlier=1 and outlier_side high / low — for the app's "last 10
     # sales" dropdown. Sharded like series/. PSA 9 gets the same files under
     # recent_sales_psa9/.
-    n_recent = write_recent(out / "recent_sales", raw_sales, sales)
-    n_recent9 = write_recent(out / "recent_sales_psa9", raw_sales9, sales9)
+    n_recent = write_recent(out / "recent_sales", raw_sales, sales, held_high)
+    n_recent9 = write_recent(out / "recent_sales_psa9", raw_sales9, sales9, held_high9)
     # Every clean sale, by month, with a manifest (see the module doc).
     n_clean_months, n_clean = write_clean_sales(out / "clean_sales", {"10": sales, "9": sales9})
 

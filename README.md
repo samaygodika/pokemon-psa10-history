@@ -83,9 +83,9 @@ alt.xyz listed twice shows once: its NOT_PAID / RELISTED copy when it has one (2
 carries `?nordt=true` (2026-11-23, here and in `all_grades/sales.csv`): without it eBay sends a
 browser on an ended listing to a catalog "for sale" page of other listings; with it the sold
 listing shows, for about 90 days after the sale (then eBay drops the page). The store keeps the
-plain URL. The eight columns never change (PokeSniper reads everything after the 7th comma as the URL); when `cards.csv` says `last_sale_single` = 1, the `outlier` = 1 row whose date and price equal `last_sale_*` is that single sale (2026-10-18).
-`latest/recent_sales_psa9/<xx>.csv` is the same for PSA 9 sales: the same eight columns
-(`asset_id, date, price, source, sale_type, status, outlier, url`), each card's last 10 PSA 9
+plain URL. `outlier_side` (2026-12-05, Sid's ask) says which side a held sale is on: `high` (above the filter's band, held until a second sale confirms it) or `low` (below it); blank when `outlier` is 0. `outlier` stays 0/1. The URL is always the last column and may hold commas: read the header to find it (before 2026-12-05 there were eight columns and the URL was the 8th). When `cards.csv` says `last_sale_single` = 1, the `outlier` = 1 row whose date and price equal `last_sale_*` is that single sale (2026-10-18).
+`latest/recent_sales_psa9/<xx>.csv` is the same for PSA 9 sales: the same nine columns
+(`asset_id, date, price, source, sale_type, status, outlier, outlier_side, url`), each card's last 10 PSA 9
 sales newest first, only for cards whose PSA 9 sales have been collected (`psa9_scraped_date`),
 with `outlier` judged by the PSA 9 run of the same filter. Each of the three shard directories
 carries a `manifest.json` (2026-10-17) listing every shard with its `sha256`, `bytes` and
@@ -161,7 +161,7 @@ last column `pops_by_grade`), the sales land in the store like any other, and:
 - `latest/all_grades/sales.csv`: **every** sale alt.xyz lists for those cards at every grade,
   newest first within a card and grade: `asset_id`, `grade`, `date`, `price`, `source`,
   `sale_type`, `status` (`ok`, alt.xyz's `RELISTED` / `NOT_PAID` / `PENDING`, `REMOVED`, or `FLAGGED`),
-  `outlier` (1 = an `ok` sale the filter holds back), `url`. PWCC mirror copies and Fanatics Buy Now
+  `outlier` (1 = an `ok` sale the filter holds back), `outlier_side` (`high` / `low` for a held sale, 2026-12-05), `url`. PWCC mirror copies and Fanatics Buy Now
   copies dropped, like `recent_sales/`. The first run collects each grade's full history (alt.xyz returns every sale).
 - `latest/all_grades/summary.json`: cards, grade rows, sales, the pops' date range,
   `generated_at`. Both CSVs are hashed into `latest/summary.json` `files`.
@@ -218,7 +218,7 @@ goes back to the old requests. What changes where:
 - **`latest/recent_sales_grades/<xx>.csv`** (new, sharded, `manifest.json`): the last 10 sales
   per card and grade 1–8.5 (~518k rows, ~75 MB projected), newest first, flagged and held-back ones included, with
   `all_grades/sales.csv`'s columns (`asset_id`, `grade`, `date`, `price`, `source`, `sale_type`,
-  `status`, `outlier`, `url`).
+  `status`, `outlier`, `outlier_side` (2026-12-05), `url`).
 - `latest/grades/summary.json`: cards, grade rows, clean sales, recent rows, pops' date range; since
   2026-12-04 also the listings' check time and counts (below).
 - `latest/all_grades/` (the Gold Star files) is unchanged: same cards, same rows.

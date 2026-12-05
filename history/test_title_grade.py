@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Checks for history/title_grade.py (2026-12-05): which eBay URL slugs hold a
+"""Checks for history/title_grade.py (2026-12-05) and the outlier_side column: which eBay URL slugs hold a
 sale as WRONG_GRADE, that metrics.load_sales / all_grades.load_sales give that status and keep the sale out
-of the clean sales.
+of the clean sales, and that recent_sales/ says which side a held sale is on.
 
     python3 history/test_title_grade.py
 
@@ -57,7 +57,7 @@ def _store(tmp, sales):
 
 def test_load_sales_and_recent():
     """A PSA 8 sale whose slug says PSA 9 is WRONG_GRADE in both loaders: out of the clean sales, never the newest
-    listed sale."""
+    listed sale, still in recent_sales/ with that status. outlier_side says high / low for held sales."""
     sales = [("2026-10-01", "100", "8.0", f"{E}Charizard-4-102-PSA-8-/100000000001", ""),
              ("2026-10-02", "105", "8.0", f"{E}100000000002", ""),
              ("2026-10-03", "98", "8.0", f"{E}100000000003", ""),
@@ -78,7 +78,18 @@ def test_load_sales_and_recent():
             assert [(t[0].isoformat(), t[1]) for t in held_high[A]] == [("2026-10-07", 2000.0)], held_high
             status, newer = metrics.newest_listed(raw[A])
             assert newer is None and status == "completed", (status, newer)
-        print("load_sales ok")
+            out = Path(tmp) / "recent"
+            metrics.write_recent(out, {A: list(raw[A])}, clean, held_high)
+            with open(out / "0a.csv", newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            assert list(rows[0]) == metrics.RECENT_COLS and metrics.RECENT_COLS[7] == "outlier_side"
+            by_day = {r["date"]: r for r in rows}
+            assert (by_day["2026-10-07"]["outlier"], by_day["2026-10-07"]["outlier_side"]) == ("1", "high")
+            assert (by_day["2026-10-08"]["outlier"], by_day["2026-10-08"]["outlier_side"]) == ("1", "low")
+            assert (by_day["2026-10-06"]["status"], by_day["2026-10-06"]["outlier"], by_day["2026-10-06"]["outlier_side"]) == (tg.WRONG_GRADE, "0", "")
+            assert (by_day["2026-10-05"]["outlier"], by_day["2026-10-05"]["outlier_side"]) == ("0", "")
+            assert by_day["2026-10-05"]["url"].startswith(E), "the URL stays the last column"
+        print("load_sales + recent_sales outlier_side ok")
 
 
 if __name__ == "__main__":
